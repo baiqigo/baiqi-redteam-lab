@@ -45,23 +45,23 @@ AI 会自动读取仓库内的 [AI-INSTALL.md](AI-INSTALL.md)（安装协议）�
 
 ## 快速开始
 
+### macOS / Linux / WSL
+
+```bash
+git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
+cd Open-tgtylab
+bash tgtylab-files/install.sh
+```
+
 ### Windows
 
-双击 `启动.bat` 一键部署。
-
-### macOS
-
 ```bash
-chmod +x tgtylab-files/install.sh
-./tgtylab-files/install.sh
+git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
+cd Open-tgtylab
+powershell -ExecutionPolicy Bypass -File tgtylab-files\deploy.ps1
 ```
 
-### Linux
-
-```bash
-chmod +x tgtylab-files/linux-install.sh
-./tgtylab-files/linux-install.sh
-```
+> 💡 推荐使用上方的一键安装提示词——自动装好两个项目、互相连接、并验证。
 
 ### 使用
 
@@ -140,11 +140,11 @@ cases/        → 轻量索引
 
 ## 其他操作
 
-| 操作 | Windows | macOS / Linux |
-|------|---------|---------------|
-| 卸载 | 双击 `卸载.bat` | `./tgtylab-files/uninstall.sh` |
-| 验证 | 双击 `验证.bat` | 检查 `~/.claude/CLAUDE.md` 是否存在 |
-| 恢复 | 双击 `恢复备份.bat` | 手动复制 `~/.claude/backups/tgtylab-*` |
+| 操作 | 命令 |
+|------|------|
+| 验证 | 在 AI 会话里输入 `tgty`，或检查 `~/.claude/CLAUDE.md` 是否存在 |
+| 卸载 | `bash tgtylab-files/uninstall.sh` (macOS/Linux) |
+| 更新 | 两个仓库 `git pull` 后重跑 install.sh |
 
 ## 备份位置
 
@@ -156,9 +156,7 @@ cases/        → 轻量索引
 
 ```
 open-tgtylab/
-├── 启动.bat                       Windows 一键部署
-├── 启动.command                   macOS 一键部署
-├── 卸载.bat / 验证.bat / 恢复备份.bat
+├── AI-INSTALL.md                  AI 安装协议（全新/升级/补全/更新）
 ├── tgtylab-files/
 │   ├── deploy.ps1                 Windows 部署引擎
 │   ├── install_tools.ps1          逆向工具下载器

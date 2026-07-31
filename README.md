@@ -46,23 +46,23 @@ AI 会自动读取仓库内的 [AI-INSTALL.md](AI-INSTALL.md)（安装协议）�
 
 ## Quick Start
 
+### macOS / Linux / WSL
+
+```bash
+git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
+cd Open-tgtylab
+bash tgtylab-files/install.sh
+```
+
 ### Windows
 
-Double-click `启动.bat`.
-
-### macOS
-
 ```bash
-chmod +x tgtylab-files/install.sh
-./tgtylab-files/install.sh
+git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
+cd Open-tgtylab
+powershell -ExecutionPolicy Bypass -File tgtylab-files\deploy.ps1
 ```
 
-### Linux
-
-```bash
-chmod +x tgtylab-files/linux-install.sh
-./tgtylab-files/linux-install.sh
-```
+> 💡 The one-click AI prompt above is the recommended way — it installs both projects, wires them together, and verifies everything automatically.
 
 ### Usage
 
@@ -141,11 +141,11 @@ cases/        → Lightweight index
 
 ## Other Operations
 
-| Action | Windows | macOS / Linux |
-|--------|---------|---------------|
-| Uninstall | Double-click `卸载.bat` | `./tgtylab-files/uninstall.sh` |
-| Verify | Double-click `验证.bat` | Check `~/.claude/CLAUDE.md` exists |
-| Restore | Double-click `恢复备份.bat` | Copy `~/.claude/backups/tgtylab-*` |
+| Action | Command |
+|--------|---------|
+| Verify | `tgty` in your agent session, or check `~/.claude/CLAUDE.md` exists |
+| Uninstall | `bash tgtylab-files/uninstall.sh` (macOS/Linux) |
+| Update | `git pull` in both repos + re-run install.sh |
 
 ## Hunter MCP Integration
 
@@ -179,9 +179,7 @@ It clones or updates Hunter, removes the legacy `hunter` registration, resolves 
 
 ```
 open-tgtylab/
-├── 启动.bat                       Windows one-click deploy
-├── 启动.command                   macOS one-click deploy
-├── 卸载.bat / 验证.bat / 恢复备份.bat
+├── AI-INSTALL.md                  AI install protocol (全新/升级/补全/更新)
 ├── tgtylab-files/
 │   ├── deploy.ps1                 Windows deploy engine
 │   ├── install_tools.ps1          Reverse engineering tool downloader

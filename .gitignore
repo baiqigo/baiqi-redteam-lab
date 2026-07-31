@@ -37,9 +37,6 @@ notes/
 reports/
 .agents/
 
-# GUI installer (not yet published)
-installer.py
-installer.bat
 
 # Auto-downloaded tools (too large for git, install_tools.ps1 downloads them)
 tools/common/ghidra_*/
