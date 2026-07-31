@@ -22,9 +22,21 @@ set -uo pipefail
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; CYAN='\033[0;36m'; GRAY='\033[0;37m'; NC='\033[0m'
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-# 仓库根（install.sh 在 tgtylab-files/ 下）
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." 2>/dev/null && pwd)"
+
+# ── 管道执行自举 ─────────────────────────────────────────────────────────────
+# `curl | bash` 时 $0 是 bash，SCRIPT_DIR 解析错误 → REPO_ROOT 不含仓库内容。
+# 检测到缺 config-bundle 时，clone 自己到临时目录并转交执行。
+if [ ! -d "$REPO_ROOT/tgtylab-files/config-bundle" ]; then
+    echo "[*] 检测到远程执行 — 先 clone OpenTgtyLab 仓库..."
+    BOOT_TMP="$(mktemp -d "${TMPDIR:-/tmp}/opentgtylab-boot.XXXXXX")"
+    git clone --depth 1 "https://github.com/GeniusHu-tgty/Open-tgtylab.git" "$BOOT_TMP/Open-tgtylab" >/dev/null 2>&1 \
+        || { echo "[ERR] clone 失败"; exit 1; }
+    echo "[*] 仓库已就绪，继续安装..."
+    exec bash "$BOOT_TMP/Open-tgtylab/tgtylab-files/install.sh" "$@"
+fi
+
 CLAUDE_DIR="$HOME/.claude"
 HUNTER_DIR="$HOME/.agents/skills/hunter"
 BIN_DIR="$HOME/hunter-bin"
