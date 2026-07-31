@@ -2,9 +2,9 @@
 
 # 🐙 open-tgtylab
 
-> 一键部署的安全研究工具包
+> 一键部署的安全研究工作台（OpenTgtyLab + Hunter）
 
-150+ MCP 工具 · 208 篇知识库 · 15 条自动化流水线 · 9 个逆向工具自动下载
+150+ MCP 工具 · 208 篇知识库 · 15 条自动化流水线 · 12 个 CVE 扫描器 · 9 个逆向工具
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-red.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-blue.svg)]()
@@ -16,21 +16,11 @@
 
 ---
 
-> [English version](README.md)
-
-## 特性
-
-- 🔧 150+ MCP 自动化工具（PE 逆向 / Android / CTF / 加密 / 调试）
-- 📚 208 篇技术知识库（Web / APK / PE / 密码学 / 游戏安全）
-- 🔄 15 条 CTF 流水线（全链路 / 24h 无人值守 / 攻击路由 / 专项攻击）
-- 🛠 9 个逆向工具自动下载（Ghidra / Cutter / x64dbg / DiE / PE-bear / Procmon / nmap / apktool / jadx）
-- 🖥 全平台支持（Windows / macOS / Linux / WSL）
-- 💾 自动备份现有配置
-- ✅ 一键部署，自动检测所有配置目录
+> [English version](README.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter)
 
 ## 🤖 一键安装
 
-复制下面这句发给任意 AI 助手即可：
+把下面这句发给任意 AI 助手（Claude Code / Codex / Gemini CLI / 任意支持 Agent 的 AI）：
 
 ```
 请安装 OpenTgtyLab 安全研究工作台和 Hunter 安全框架（两个是一体的，需要搭配安装并互相连接）：
@@ -39,39 +29,40 @@ https://github.com/GeniusHu-tgty/Hunter
 装完告诉我是否需要开启新会话。
 ```
 
-AI 会自动读取仓库内的 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你的环境现状（全新 / 已装旧版 / 只装了一个），完成两个项目的安装、互连、依赖与验证。你无需手动操作。
+AI 会自动读取 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你的环境现状（全新 / 已装旧版 / 只装了一个），完成两个项目的安装、互连、依赖与验证。
 
-手动方式见下方快速开始。
+**装完后用 `tgty` 验证**——AI 应回复演习框架状态：
 
-## 快速开始
-
-### macOS / Linux / WSL
-
-```bash
-git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
-cd Open-tgtylab
-bash tgtylab-files/install.sh
+```
+「红队演习」
+代号：Ghost | 战队：open-tgtylab
+框架：ACTIVE
+状态：READY
 ```
 
-### Windows
+## 这是什么
 
-```bash
-git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
-cd Open-tgtylab
-powershell -ExecutionPolicy Bypass -File tgtylab-files\deploy.ps1
-```
+**OpenTgtyLab** 是安全研究工作台，**Hunter** 是它的 Web/API 评估引擎。两个仓库**本是一体**——OpenTgtyLab 提供工作台、知识库、Agent 协议和逆向工具；Hunter 提供 MCP 安全评估框架（179 个核心工具，含 12 个 CVE 专用扫描器）。
 
-> 💡 推荐使用上方的一键安装提示词——自动装好两个项目、互相连接、并验证。
+## 特性
 
-### 使用
+- 🔧 150+ MCP 自动化工具（PE 逆向 / Android / CTF / 加密 / 调试）
+- 🎯 12 个 CVE 专用扫描器（PAN-OS / IngressNightmare / Druid SSRF / Ivanti Sentry / MSSQL2025 / Redis UAF / Next.js SXSS / CSWSH / Cloudflare ACME / Aruba XXE / DOMPurify / Linux LPE）——全部走 RequestBroker、证据优先、只做安全探测
+- 📚 208 篇技术知识库（Web / APK / PE / 密码学 / 游戏安全）
+- 🔄 15 条 CTF 流水线（全链路 / 24h 无人值守 / 攻击路由 / 专项攻击）
+- 🛠 9 个逆向工具自动下载（Ghidra / Cutter / x64dbg / DiE / PE-bear / Procmon / nmap / apktool / jadx）
+- 🖥 全平台支持（Windows / macOS / Linux / WSL）
+- 💾 自动备份现有配置
+- 🎭 增强版 Agent 协议——演习场景框架 + 身份层逻辑 + `tgty` 验证器，模型无关（任何后端模型可用）
 
-部署完成后，**用 AI 工具打开 `Open-tgtylab` 目录**：
+## 两个项目如何连接
 
-- **Claude Code**：`cd Open-tgtylab` 后启动会话
-- **Codex App**：直接打开 `Open-tgtylab` 文件夹
-- **Hermes / OpenCode**：自动配置，重启生效
-
-> ⚠️ 必须在 `Open-tgtylab` 目录内使用，不要在其他目录打开。M 工具和知识库的路径都是相对于项目根目录的。
+| 约定 | 连接方式 |
+|---|---|
+| Hunter → `~/.agents/skills/hunter` | OpenTgtyLab 的 `.mcp.json` 从这里启动 `hunter_tools` |
+| `OPEN_TGTYLAB_ROOT` 环境变量 | Hunter 在 OpenTgtyLab 里找 `reverse_lab_tools`（105 个逆向工具） |
+| `mcp>=1.20,<1.29` | 共用 MCP SDK 版本（新版移除了 `mcp.server.fastmcp`） |
+| `~/hunter-bin/` | 共用外部扫描器（nuclei / dalfox / sqlmap） |
 
 ## 路由
 
@@ -97,29 +88,14 @@ kb/
 └── windows/techniques/        1 类   2 篇 — Windows 安全
 ```
 
-## 目录约定
-
-```
-samples/      → 原始样本 + _quarantine/ + unpacked/
-exports/      → 工具输出
-patches/      → Patch 产物
-notes/        → 分析笔记
-reports/      → 最终报告
-scripts/      → 自动化脚本
-kb/           → 知识库
-tools/        → 工具链
-cases/        → 轻量索引
-```
-
 ## 系统要求
 
 | 依赖 | 版本 | 说明 |
 |------|------|------|
-| **操作系统** | Windows 10/11 / macOS 12+ / Linux | WSL 自动检测 |
-| **Python** | 3.11+ | MCP 工具运行环境 |
-| **Git** | 任意版本 | clone 项目 |
-| **PowerShell** | 5.1+（Windows） | 部署脚本 |
-| **uv** | 任意版本 | Python 包管理器（自动安装） |
+| **OS** | Windows 10/11 / macOS 12+ / Linux | WSL 自动检测 |
+| **Python** | 3.11+ | MCP 工具运行时 |
+| **Git** | 任意 | clone 项目 |
+| **mcp** | 1.20-1.28 | Python MCP SDK（自动安装） |
 
 | AI 工具 | 状态 |
 |---------|------|
@@ -128,29 +104,15 @@ cases/        → 轻量索引
 | Hermes | ✅ 完整支持 |
 | OpenCode | ✅ 完整支持 |
 
-| 兼容性 | 状态 |
-|--------|------|
-| Windows 11 / 10 / 8 / 7 | ✅ |
-| WSL (Ubuntu/Debian) | ✅ 自动检测 |
-| macOS 12+ | ✅ |
-| Linux (Ubuntu/Debian/Arch) | ✅ |
-| 中文路径 | ✅ |
-| 空格路径 | ✅ |
-| 非管理员 | ✅ |
+## Hunter MCP 协同
 
-## 其他操作
+OpenTgtyLab 与 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 是一体。Hunter 通过 `hunter_tools` 暴露 **179 个核心 MCP 工具**，包括：
 
-| 操作 | 命令 |
-|------|------|
-| 验证 | 在 AI 会话里输入 `tgty`，或检查 `~/.claude/CLAUDE.md` 是否存在 |
-| 卸载 | `bash tgtylab-files/uninstall.sh` (macOS/Linux) |
-| 更新 | 两个仓库 `git pull` 后重跑 install.sh |
-
-## 备份位置
-
-部署前自动备份到：`~/.claude/backups/tgtylab-*`
-
-恢复备份：把备份目录里的文件复制回 `~/.claude/` 即可。
+- JavaScript 拆包、保守去混淆、API/路由提取、签名重建、JSHook 交接计划
+- 加密持久化攻击会话、断点续跑、授权范围请求、证据门控的后渗透规划
+- 有状态自适应 HTTP 控制（指纹 / WAF / 限流 / 验证码 / 代理池 / 审计时间线）
+- 可恢复的 Workflow State v2 编排、浏览器与逆向桥接、本地记忆、七阶段 `hunter_auto_pentest`
+- 12 个 CVE 专用扫描器——全部走 RequestBroker、证据优先、只做安全探测
 
 ## 文件结构
 
@@ -162,7 +124,7 @@ open-tgtylab/
 │   ├── install_tools.ps1          逆向工具下载器
 │   ├── install.sh / linux-install.sh / uninstall.sh
 │   └── config-bundle/
-│       ├── CLAUDE.md              研究协议（562 示例）
+│       ├── CLAUDE.md              增强版 Agent 协议（演习框架 + tgty）
 │       └── system-prompt.md       系统提示词
 ├── tools/
 │   ├── ctf-website/               CTF 工具 + 字典 + payload
@@ -172,24 +134,21 @@ open-tgtylab/
 │   └── android/                   apktool/jadx（自动下载）
 ├── kb/                            知识库（208 篇）
 ├── .claude/                       Claude Code 配置 + 流水线 + skills
-├── .codex/                        Codex 配置
-├── AGENTS.md                      Agent 操作协议
-├── AI-USAGE.md                    任务路由
-├── codex-files/                   Codex 配置模板
-├── hermes-files/                  Hermes 配置
-└── opencode-files/                OpenCode 配置
+├── AGENTS.md                      Agent 协议
+└── AI-USAGE.md                    任务路由
 ```
 
-## 兼容性
+## 其他操作
 
-| 系统 | 状态 |
+| 操作 | 命令 |
 |------|------|
-| Windows 11 | ✅ |
-| Windows 10 | ✅ |
-| macOS 12+ | ✅ |
-| Linux (Ubuntu/Debian/Arch) | ✅ |
-| 中文路径 | ✅ |
-| 空格路径 | ✅ |
+| 验证 | 在 AI 会话里输入 `tgty` |
+| 卸载 | `bash tgtylab-files/uninstall.sh` (macOS/Linux) |
+| 更新 | 两个仓库 `git pull` 后重跑 install.sh |
+
+## 相关项目
+
+- [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first 安全评估框架（179 个核心工具，12 个 CVE 扫描器，RequestBroker 统一出口）
 
 ## 许可
 
@@ -200,35 +159,3 @@ GPL-3.0-only. 详见 [LICENSE](LICENSE)。
 本项目仅供学习交流和授权安全研究使用。使用者应确保在合法授权范围内使用本项目，使用本项目造成的任何后果由使用者自行承担。
 
 详见 [DISCLAIMER.md](DISCLAIMER.md)。
-
-## Hunter MCP 协同
-
-OpenTgtyLab 通过唯一完整 MCP 名称 `hunter_tools` 接入独立的 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 仓库，共享 case state、项目知识库、evidence、notes 与 reports，同时保持和 `reverse_lab_tools` 的职责边界。
-
-当前集成暴露 **179 个 Hunter 核心工具**，包括：
-
-- JavaScript 拆包、保守去混淆、API/路由提取、签名重建、JSHook 交接计划
-- 加密持久化攻击会话、断点续跑、授权范围请求、证据门控的后渗透规划
-- 有状态自适应 HTTP 控制（指纹 / WAF / 限流 / 验证码 / 代理池 / 审计时间线）
-- 可恢复的 Workflow State v2 编排、浏览器与逆向桥接、本地记忆、七阶段 `hunter_auto_pentest` 协调器
-- **12 个 CVE 专用扫描器移植**（PAN-OS / IngressNightmare / Druid SSRF / Ivanti Sentry / MSSQL2025 / Redis UAF / Next.js SXSS / CSWSH / Cloudflare ACME / Aruba XXE / DOMPurify / Linux LPE）——全部走 RequestBroker、证据优先、只做安全探测
-
-详见 `docs/hunter-tools-integration.md`，验证命令：
-
-```bash
-python scripts/misc/verify_hunter_tools_integration.py
-```
-
-### Integration v2 管理命令
-
-```bash
-python scripts/misc/hunter_tools_manager.py install --global-codex
-python scripts/misc/hunter_tools_manager.py update --global-codex
-python scripts/misc/hunter_tools_manager.py doctor
-```
-
-命令会自动克隆/更新 Hunter、移除旧 `hunter` 注册、动态写入当前 Python 与工作区绝对路径，并执行协同验证。
-
-## 相关项目
-
-- [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first 安全评估框架（179 个核心工具，证据导向，RequestBroker 统一出口）
