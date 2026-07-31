@@ -20,7 +20,15 @@
 
 ## 🤖 一键安装
 
-把下面这句发给任意 AI 助手（Claude Code / Codex / Gemini CLI / 任意支持 Agent 的 AI）：
+**方式 A — 单条命令（推荐，无需 AI 审阅）：**
+
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/GeniusHu-tgty/Open-tgtylab/main/tgtylab-files/install.sh)
+```
+
+自动安装 OpenTgtyLab 和 Hunter、互相连接、并验证——全自动。你可以自己在终端运行，或让任意 AI 助手执行。
+
+**方式 B — AI 提示词（aihot 风格）：**
 
 ```
 请安装 OpenTgtyLab 安全研究工作台和 Hunter 安全框架（两个是一体的，需要搭配安装并互相连接）：

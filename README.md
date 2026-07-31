@@ -20,7 +20,15 @@
 
 ## 🤖 One-Click Install
 
-Paste this into any AI assistant (Claude Code / Codex / Gemini CLI / any Agent-capable AI):
+**Option A — single command (recommended, no AI review needed):**
+
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/GeniusHu-tgty/Open-tgtylab/main/tgtylab-files/install.sh)
+```
+
+This installs both OpenTgtyLab and Hunter, wires them together, and verifies everything — fully automated. You can run it yourself in a terminal, or ask any AI assistant to run it.
+
+**Option B — AI prompt (aihot-style):**
 
 ```
 Install the OpenTgtyLab security research workbench and the Hunter security framework (they are one system, install and connect them together):
