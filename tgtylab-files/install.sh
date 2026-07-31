@@ -86,6 +86,10 @@ detect_env() {
 install_hunter() {
     if [ -f "$HUNTER_DIR/mcp_server.py" ]; then
         ok "Hunter 已存在: $HUNTER_DIR"
+        # 确保 edu_ip.db 已构建（gz → db）
+        if [ -f "$HUNTER_DIR/core/edu/data/edu_ip.db.gz" ] && [ ! -f "$HUNTER_DIR/core/edu/data/edu_ip.db" ]; then
+            (cd "$HUNTER_DIR" && "$PYTHON" core/edu/build_edu_db.py >/dev/null 2>&1) && ok "edu_ip.db 已构建" || warn "edu_ip.db 构建失败"
+        fi
         return 0
     fi
     log "安装 Hunter → $HUNTER_DIR"
@@ -93,6 +97,10 @@ install_hunter() {
     git clone --depth 1 "$HUNTER_URL" "$HUNTER_DIR" >/dev/null 2>&1 \
         || fail "Hunter clone 失败，检查网络"
     ok "Hunter 已安装"
+    # 构建 edu_ip.db
+    if [ -f "$HUNTER_DIR/core/edu/data/edu_ip.db.gz" ]; then
+        (cd "$HUNTER_DIR" && "$PYTHON" core/edu/build_edu_db.py >/dev/null 2>&1) && ok "edu_ip.db 已构建" || warn "edu_ip.db 构建失败"
+    fi
 }
 
 # ── 3. 部署配置 → ~/.claude/ ────────────────────────────────────────────────
