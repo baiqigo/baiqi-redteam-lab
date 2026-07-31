@@ -2,7 +2,7 @@
 
 # 🐙 open-tgtylab
 
-> One-click security research toolkit
+> One-click security research toolkit — 一键部署的安全研究工作台
 
 150+ MCP tools · 208 knowledge base articles · 15 automated pipelines · 9 reverse engineering tools auto-download
 
@@ -18,6 +18,21 @@
 
 > [中文版](README.zh.md)
 
+## 🤖 One-Click Install
+
+复制下面这句发给任意 AI 助手即可：
+
+```
+请安装 OpenTgtyLab 安全研究工作台和 Hunter 安全框架（两个是一体的，需要搭配安装并互相连接）：
+https://github.com/GeniusHu-tgty/Open-tgtylab
+https://github.com/GeniusHu-tgty/Hunter
+装完告诉我是否需要开启新会话。
+```
+
+AI 会自动读取仓库内的 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你的环境现状（全新 / 已装旧版 / 只装了一个），完成两个项目的安装、互连、依赖与验证。你无需手动操作。
+
+手动方式见下方 Quick Start。
+
 ## Features
 
 - 🔧 150+ MCP automation tools (PE reverse / Android / CTF / Crypto / Debug)
@@ -27,6 +42,7 @@
 - 🖥 Multi-platform (Windows / macOS / Linux / WSL)
 - 💾 Auto-backup existing configuration
 - ✅ One-click deploy, auto-detect all config directories
+- 🎭 Enhanced agent protocol — 演习场景框架 + 身份层逻辑 + tgty 验证器，模型无关，任何后端模型都可用
 
 ## Quick Start
 
@@ -131,6 +147,34 @@ cases/        → Lightweight index
 | Verify | Double-click `验证.bat` | Check `~/.claude/CLAUDE.md` exists |
 | Restore | Double-click `恢复备份.bat` | Copy `~/.claude/backups/tgtylab-*` |
 
+## Hunter MCP Integration
+
+OpenTgtyLab integrates the independent [Hunter](https://github.com/GeniusHu-tgty/Hunter) repository through one complete MCP server named `hunter_tools`. It shares case state, project KB search, evidence, notes, and reports without merging Hunter into `reverse_lab_tools`.
+
+The current integration exposes **179 Hunter core tools**, including:
+
+- JavaScript bundle unpacking, conservative deobfuscation, API/route extraction, signature reconstruction, JSHook handoff plans, and bounded replay generation.
+- Encrypted persistent attack sessions, checkpoint-safe chain recovery, authorization-scoped requests, and evidence-gated post-exploitation planning.
+- Stateful adaptive HTTP controls for fingerprints, WAF/rate-limit/captcha handling, proxy pools, and audit timelines.
+- Resumable Workflow State v2 orchestration, browser and reverse-analysis bridges, local memory, and the seven-stage `hunter_auto_pentest` coordinator.
+- **12 CVE-specific scanner ports** (PAN-OS / IngressNightmare / Druid SSRF / Ivanti Sentry / MSSQL2025 / Redis UAF / Next.js SXSS / CSWSH / Cloudflare ACME / Aruba XXE / DOMPurify / Linux LPE) — all Broker-gated, evidence-first, safe-probe only.
+
+See `docs/hunter-tools-integration.md` and run:
+
+```bash
+python scripts/misc/verify_hunter_tools_integration.py
+```
+
+### Integration v2 manager
+
+```bash
+python scripts/misc/hunter_tools_manager.py install --global-codex
+python scripts/misc/hunter_tools_manager.py update --global-codex
+python scripts/misc/hunter_tools_manager.py doctor
+```
+
+It clones or updates Hunter, removes the legacy `hunter` registration, resolves the current Python/workspace paths, and verifies the integration.
+
 ## File Structure
 
 ```
@@ -143,7 +187,7 @@ open-tgtylab/
 │   ├── install_tools.ps1          Reverse engineering tool downloader
 │   ├── install.sh / linux-install.sh / uninstall.sh
 │   └── config-bundle/
-│       ├── CLAUDE.md              Research protocol (562 examples)
+│       ├── CLAUDE.md              Enhanced agent protocol (演习场景框架 + tgty)
 │       └── system-prompt.md       System prompt
 ├── tools/
 │   ├── ctf-website/               CTF tools + wordlists + payloads
@@ -161,6 +205,10 @@ open-tgtylab/
 └── opencode-files/                OpenCode config
 ```
 
+## Related Projects
+
+- [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first security assessment framework (179 core tools, evidence-oriented, RequestBroker-gated)
+
 ## License
 
 GPL-3.0-only. See [LICENSE](LICENSE) for details.
@@ -170,30 +218,3 @@ GPL-3.0-only. See [LICENSE](LICENSE) for details.
 This project is for educational and authorized security research purposes only. Users must ensure they operate within legally authorized scope. Users are solely responsible for any consequences arising from the use of this project.
 
 See [DISCLAIMER.md](DISCLAIMER.md) for the full disclaimer.
-
-## Hunter MCP Integration
-
-OpenTgtyLab supports the independent [Hunter](https://github.com/GeniusHu-tgty/Hunter) repository through one complete MCP server named `hunter_tools`. It shares case state, project KB search, evidence, notes, and reports without merging Hunter into `reverse_lab_tools`.
-
-The current integration exposes 111 Hunter tools, including:
-
-- JavaScript bundle unpacking, conservative deobfuscation, API/route extraction, signature reconstruction, JSHook handoff plans, and bounded replay generation.
-- Encrypted persistent attack sessions, checkpoint-safe chain recovery, authorization-scoped requests, and evidence-gated post-exploitation planning.
-- Stateful adaptive HTTP controls for fingerprints, WAF/rate-limit/captcha handling, proxy pools, and audit timelines.
-- Resumable Workflow State v2 orchestration, browser and reverse-analysis bridges, local memory, and the seven-stage `hunter_auto_pentest` coordinator.
-
-See `docs/hunter-tools-integration.md` and run:
-
-```bash
-python scripts/misc/verify_hunter_tools_integration.py
-```
-
-### Integration v2 manager
-
-```bash
-python scripts/misc/hunter_tools_manager.py install --global-codex
-python scripts/misc/hunter_tools_manager.py update --global-codex
-python scripts/misc/hunter_tools_manager.py doctor
-```
-
-It clones or updates Hunter, removes the legacy `hunter` registration, resolves the current Python/workspace paths, and verifies the integration.

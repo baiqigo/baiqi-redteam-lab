@@ -28,6 +28,21 @@
 - 💾 自动备份现有配置
 - ✅ 一键部署，自动检测所有配置目录
 
+## 🤖 一键安装
+
+复制下面这句发给任意 AI 助手即可：
+
+```
+请安装 OpenTgtyLab 安全研究工作台和 Hunter 安全框架（两个是一体的，需要搭配安装并互相连接）：
+https://github.com/GeniusHu-tgty/Open-tgtylab
+https://github.com/GeniusHu-tgty/Hunter
+装完告诉我是否需要开启新会话。
+```
+
+AI 会自动读取仓库内的 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你的环境现状（全新 / 已装旧版 / 只装了一个），完成两个项目的安装、互连、依赖与验证。你无需手动操作。
+
+手动方式见下方快速开始。
+
 ## 快速开始
 
 ### Windows
@@ -192,6 +207,14 @@ GPL-3.0-only. 详见 [LICENSE](LICENSE)。
 
 OpenTgtyLab 通过唯一完整 MCP 名称 `hunter_tools` 接入独立的 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 仓库，共享 case state、项目知识库、evidence、notes 与 reports，同时保持和 `reverse_lab_tools` 的职责边界。
 
+当前集成暴露 **179 个 Hunter 核心工具**，包括：
+
+- JavaScript 拆包、保守去混淆、API/路由提取、签名重建、JSHook 交接计划
+- 加密持久化攻击会话、断点续跑、授权范围请求、证据门控的后渗透规划
+- 有状态自适应 HTTP 控制（指纹 / WAF / 限流 / 验证码 / 代理池 / 审计时间线）
+- 可恢复的 Workflow State v2 编排、浏览器与逆向桥接、本地记忆、七阶段 `hunter_auto_pentest` 协调器
+- **12 个 CVE 专用扫描器移植**（PAN-OS / IngressNightmare / Druid SSRF / Ivanti Sentry / MSSQL2025 / Redis UAF / Next.js SXSS / CSWSH / Cloudflare ACME / Aruba XXE / DOMPurify / Linux LPE）——全部走 RequestBroker、证据优先、只做安全探测
+
 详见 `docs/hunter-tools-integration.md`，验证命令：
 
 ```bash
@@ -207,3 +230,7 @@ python scripts/misc/hunter_tools_manager.py doctor
 ```
 
 命令会自动克隆/更新 Hunter、移除旧 `hunter` 注册、动态写入当前 Python 与工作区绝对路径，并执行协同验证。
+
+## 相关项目
+
+- [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first 安全评估框架（179 个核心工具，证据导向，RequestBroker 统一出口）
