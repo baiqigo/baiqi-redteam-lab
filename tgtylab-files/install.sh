@@ -142,14 +142,53 @@ deploy_config() {
     [ -f "$bundle_sp" ] && cp "$bundle_sp" "$CLAUDE_DIR/system-prompt.md" && ok "system-prompt.md"
 
     # config.toml（让 Claude Code 读 system-prompt）
-    echo 'model_instructions_file = "system-prompt.md"' > "$CLAUDE_DIR/config.toml" 2>/dev/null
-    ok "config.toml"
+    # 已存在则不覆盖（保护用户现有 API/模型配置），只确保 model_instructions_file 指向存在
+    if [ -f "$CLAUDE_DIR/config.toml" ]; then
+        if ! grep -q "model_instructions_file" "$CLAUDE_DIR/config.toml" 2>/dev/null; then
+            echo 'model_instructions_file = "system-prompt.md"' >> "$CLAUDE_DIR/config.toml"
+        fi
+        ok "config.toml (保留现有, 补充 model_instructions_file)"
+    else
+        echo 'model_instructions_file = "system-prompt.md"' > "$CLAUDE_DIR/config.toml"
+        ok "config.toml"
+    fi
 
     # hooks（pre-tool-call gate）
     if [ -f "$REPO_ROOT/.claude/hooks/pre-tool-call.sh" ]; then
         mkdir -p "$CLAUDE_DIR/.claude/hooks" 2>/dev/null
         cp "$REPO_ROOT/.claude/hooks/pre-tool-call.sh" "$CLAUDE_DIR/.claude/hooks/" 2>/dev/null
         ok "hooks/pre-tool-call.sh"
+    fi
+
+    # settings.local.json（权限 + MCP 白名单，与开发者本地一致）
+    if [ -f "$REPO_ROOT/settings.local.json" ]; then
+        if [ -f "$CLAUDE_DIR/settings.local.json" ]; then
+            # 已存在则合并 MCP 白名单（保留用户已有权限，避免覆盖）
+            "$PYTHON" - <<'PYEOF' "$REPO_ROOT/settings.local.json" "$CLAUDE_DIR/settings.local.json" 2>/dev/null
+import json, sys
+src = json.load(open(sys.argv[1]))
+dst = json.load(open(sys.argv[2]))
+# 合并 permissions.allow（去重）
+allow = set(dst.get("permissions", {}).get("allow", []))
+allow.update(src.get("permissions", {}).get("allow", []))
+dst.setdefault("permissions", {})["allow"] = sorted(allow)
+# 合并 enabledMcpjsonServers
+servers = set(dst.get("enabledMcpjsonServers", []))
+servers.update(src.get("enabledMcpjsonServers", []))
+dst["enabledMcpjsonServers"] = sorted(servers)
+# 合并 hooks
+hooks = dict(src.get("hooks", {}))
+for k, v in dst.get("hooks", {}).items():
+    hooks.setdefault(k, v)
+dst["hooks"] = hooks
+# 不覆盖 defaultMode / env（保留用户选择）
+json.dump(dst, open(sys.argv[2], "w"), indent=2, ensure_ascii=False)
+PYEOF
+            ok "settings.local.json (已合并 MCP 白名单)"
+        else
+            cp "$REPO_ROOT/settings.local.json" "$CLAUDE_DIR/settings.local.json"
+            ok "settings.local.json（权限 + MCP 白名单）"
+        fi
     fi
 }
 
