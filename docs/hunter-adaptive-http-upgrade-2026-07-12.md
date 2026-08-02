@@ -2,7 +2,7 @@
 
 ## Result
 
-- Hunter repository: `C:\Users\Administrator\.agents\skills\hunter`
+- Hunter repository: `C:\Users\USERNAME\.agents\skills\hunter`
 - Branch: `main`
 - Commit: `34822d16f6515886b3250be47d4039df72594e05`
 - GitHub: https://github.com/GeniusHu-tgty/Hunter/commit/34822d16f6515886b3250be47d4039df72594e05

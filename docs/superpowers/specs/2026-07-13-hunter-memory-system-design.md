@@ -5,7 +5,7 @@
 ## Architecture
 
 The memory system is split into four focused Python modules under
-`C:\Users\Administrator\.agents\skills\hunter\core\memory\`:
+`C:\Users\USERNAME\.agents\skills\hunter\core\memory\`:
 
 - `target_memory.py` owns the SQLite schema and target-scoped CRUD/regression
   operations.

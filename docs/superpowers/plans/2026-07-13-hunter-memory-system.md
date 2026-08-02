@@ -13,7 +13,7 @@
 ### Task 1: RED tests
 
 **Files:**
-- Create: `C:\Users\Administrator\.agents\skills\hunter\tests\test_memory.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_memory.py`
 
 - [ ] Write tests for schema creation, target query, regression, technique ranking, pattern matching, fingerprint seed counts, and five MCP tools.
 - [ ] Run `python -m pytest tests/test_memory.py -q`; confirm collection fails because `core.memory` is missing.
@@ -21,9 +21,9 @@
 ### Task 2: Target and technique persistence
 
 **Files:**
-- Create: `C:\Users\Administrator\.agents\skills\hunter\core\memory\__init__.py`
-- Create: `C:\Users\Administrator\.agents\skills\hunter\core\memory\target_memory.py`
-- Create: `C:\Users\Administrator\.agents\skills\hunter\core\memory\technique_memory.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\core\memory\__init__.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\core\memory\target_memory.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\core\memory\technique_memory.py`
 
 - [ ] Implement idempotent schema initialization at `D:\Open-tgtylab\data\targets.db`.
 - [ ] Implement target/fingerprint/endpoint/vulnerability/history CRUD and regression comparison.
@@ -33,7 +33,7 @@
 ### Task 3: Pattern engine
 
 **Files:**
-- Create: `C:\Users\Administrator\.agents\skills\hunter\core\memory\pattern_engine.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\core\memory\pattern_engine.py`
 
 - [ ] Implement parameter-to-vulnerability associations, response indicators, stack-to-strategy recommendations, and history-driven extraction.
 - [ ] Return confidence and evidence strings for every recommendation.
@@ -42,7 +42,7 @@
 ### Task 4: Fingerprint database
 
 **Files:**
-- Create: `C:\Users\Administrator\.agents\skills\hunter\core\memory\fingerprint_database.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\core\memory\fingerprint_database.py`
 
 - [ ] Seed at least 30 WAF, 50 CMS, 30 framework, and common API signatures.
 - [ ] Implement case-insensitive header/body/path/favicon matching with confidence scores.
@@ -51,12 +51,12 @@
 ### Task 5: MCP integration and contract
 
 **Files:**
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\mcp_server.py`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\integration-contract.json`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\hunter_tools_facade.py`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\README.md`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\TOOLS.md`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\SKILL.md`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\mcp_server.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\integration-contract.json`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\hunter_tools_facade.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\README.md`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\TOOLS.md`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\SKILL.md`
 
 - [ ] Add memory store lifecycle and five MCP wrappers.
 - [ ] Add five required tools to the contract and capabilities.

@@ -4,17 +4,17 @@
 
 ## 正式 Git 仓库
 
-- Hunter（正式工作树 / 已推送 main）：`C:\Users\Administrator\.agents\skills\hunter`
+- Hunter（正式工作树 / 已推送 main）：`C:\Users\USERNAME\.agents\skills\hunter`
 - Open-tgtylab（正式 Git 工作树 / 已推送 main）：`D:\Open-tgtylab-repo`
 - Open-tgtylab（本机运行工作区、cases/KB/exports）：`D:\Open-tgtylab`
 
 ## 核心实现
 
-- Hunter MCP 入口：`C:\Users\Administrator\.agents\skills\hunter\mcp_server.py`
-- Hunter Workflow Kernel：`C:\Users\Administrator\.agents\skills\hunter\core\workflow`
-- Hunter 集成契约：`C:\Users\Administrator\.agents\skills\hunter\integration-contract.json`
-- Hunter Skill：`C:\Users\Administrator\.agents\skills\hunter\SKILL.md`
-- Hunter 测试：`C:\Users\Administrator\.agents\skills\hunter\tests`
+- Hunter MCP 入口：`C:\Users\USERNAME\.agents\skills\hunter\mcp_server.py`
+- Hunter Workflow Kernel：`C:\Users\USERNAME\.agents\skills\hunter\core\workflow`
+- Hunter 集成契约：`C:\Users\USERNAME\.agents\skills\hunter\integration-contract.json`
+- Hunter Skill：`C:\Users\USERNAME\.agents\skills\hunter\SKILL.md`
+- Hunter 测试：`C:\Users\USERNAME\.agents\skills\hunter\tests`
 
 - Workflow State v2 Schema：`D:\Open-tgtylab-repo\schemas\workflow-state-v2.schema.json`
 - Workflow Event v1 Schema：`D:\Open-tgtylab-repo\schemas\workflow-event-v1.schema.json`
@@ -26,9 +26,9 @@
 
 ## 本机运行与配置
 
-- Codex 全局配置：`C:\Users\Administrator\.codex\config.toml`
-- Codex 全局目录：`C:\Users\Administrator\.codex`
-- 全局 Agent Skills：`C:\Users\Administrator\.agents\skills`
+- Codex 全局配置：`C:\Users\USERNAME\.codex\config.toml`
+- Codex 全局目录：`C:\Users\USERNAME\.codex`
+- 全局 Agent Skills：`C:\Users\USERNAME\.agents\skills`
 - Open-tgtylab 项目 Codex 配置：`D:\Open-tgtylab\.codex\config.toml`
 - Open-tgtylab 项目 MCP 配置：`D:\Open-tgtylab\.mcp.json`
 - Open-tgtylab 项目 Skills：`D:\Open-tgtylab\.codex\skills`
@@ -49,7 +49,7 @@
 
 - codex-session-patcher：`D:\external-research\codex-session-patcher`
 - ReiPenFlow：`D:\external-research\ReiPenFlow`
-- reverse-flow-skill 只读副本：`C:\Users\Administrator\AppData\Local\Temp\hunter-readonly-research\reverse-flow-skill`
+- reverse-flow-skill 只读副本：`C:\Users\USERNAME\AppData\Local\Temp\hunter-readonly-research\reverse-flow-skill`
 
 ## GitHub
 
@@ -60,5 +60,5 @@
 
 1. `D:\Open-tgtylab\AGENTS.md`
 2. `D:\Open-tgtylab\cases\<slug>\state.json`
-3. `C:\Users\Administrator\.agents\skills\hunter\SKILL.md`
+3. `C:\Users\USERNAME\.agents\skills\hunter\SKILL.md`
 4. `D:\Open-tgtylab-repo\docs\hunter-unified-workflow.md`

@@ -21,9 +21,9 @@ FastMCP registry introspection, JSON/TOML, pytest, GitHub Actions.
 ### Task 1: Hunter Concurrent Workflow Locking
 
 **Files:**
-- Create: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\locking.py`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:39-95`
-- Test: `C:\Users\Administrator\.agents\skills\hunter\tests\test_workflow_kernel.py`
+- Create: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\locking.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:39-95`
+- Test: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_workflow_kernel.py`
 
 - [ ] **Step 1: Write failing concurrent-writer tests**
 
@@ -95,9 +95,9 @@ git commit -m "fix: serialize workflow event transactions"
 ### Task 2: Checkpoint Tail Recovery
 
 **Files:**
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:248-332`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\tests\test_orchestrator.py`
-- Test: `C:\Users\Administrator\.agents\skills\hunter\tests\test_workflow_kernel.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:248-332`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_orchestrator.py`
+- Test: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_workflow_kernel.py`
 
 - [ ] **Step 1: Write an invalid UTF-8 recovery test**
 
@@ -147,9 +147,9 @@ git commit -m "fix: recover checkpoints from binary event tails"
 ### Task 3: Action-Bound Approval Model
 
 **Files:**
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:123-170`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:392-610`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\tests\test_orchestrator.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:123-170`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:392-610`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_orchestrator.py`
 
 - [ ] **Step 1: Write failing approval tests**
 
@@ -225,10 +225,10 @@ git commit -m "fix: bind approvals to exact confirmation actions"
 ### Task 4: Evidence Completion Transaction
 
 **Files:**
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:237-247`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:632-665`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:757-797`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\tests\test_orchestrator.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:237-247`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:632-665`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:757-797`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_orchestrator.py`
 
 - [ ] **Step 1: Write failure-and-resume tests**
 
@@ -285,10 +285,10 @@ git commit -m "fix: complete evidence stages transactionally"
 ### Task 5: Workflow Generations and Policy Updates
 
 **Files:**
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\core\workflow\kernel.py:444-514`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\mcp_server.py:3089-3191`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\tests\test_orchestrator.py`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\tests\test_workflow_mcp.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\core\workflow\kernel.py:444-514`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\mcp_server.py:3089-3191`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_orchestrator.py`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\tests\test_workflow_mcp.py`
 
 - [ ] **Step 1: Write failing MCP behavior tests**
 
@@ -479,10 +479,10 @@ git commit -m "fix: verify the complete hunter integration"
 ### Task 8: Configuration and Repository Hygiene
 
 **Files:**
-- Modify: `C:\Users\Administrator\.codex\config.toml`
-- Restore: `C:\Users\Administrator\.agents\skills\hunter\payloads\file-upload\file-upload-bypass.md`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\.gitignore`
-- Modify: `C:\Users\Administrator\.agents\skills\hunter\SKILL.md`
+- Modify: `C:\Users\USERNAME\.codex\config.toml`
+- Restore: `C:\Users\USERNAME\.agents\skills\hunter\payloads\file-upload\file-upload-bypass.md`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\.gitignore`
+- Modify: `C:\Users\USERNAME\.agents\skills\hunter\SKILL.md`
 - Modify: `D:\Open-tgtylab-repo\.codex\config.toml`
 - Modify: `D:\Open-tgtylab-repo\README.md`
 - Modify: `D:\Open-tgtylab-repo\docs\hunter-tools-integration.md`
