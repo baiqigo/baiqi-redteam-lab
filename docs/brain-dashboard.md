@@ -1,4 +1,4 @@
-# OpenTgtyLab Brain Dashboard
+# baiqi-redteam-lab Brain Dashboard
 
 `feat/multi-agent-attack-brain` now ships a local browser control plane for the **actually available** case/event system and supervised local workers.
 

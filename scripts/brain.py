@@ -131,7 +131,7 @@ def run(command: list[str]) -> int:
 def doctor() -> int:
     from brain_backend.app.domain import CaseRepository
     from brain_backend.app.runtime import RuntimeSupervisor
-    print("OpenTgtyLab Brain capability report")
+    print("baiqi-redteam-lab Brain capability report")
     print(f"  repository: {ROOT}")
     print(f"  python: {sys.version.split()[0]}")
     for capability in RuntimeSupervisor(CaseRepository(ROOT)).capabilities():
@@ -193,7 +193,7 @@ def execute(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OpenTgtyLab Brain local control plane")
+    parser = argparse.ArgumentParser(description="baiqi-redteam-lab Brain local control plane")
     parser.add_argument("--base-url")
     parser.add_argument("--token")
     parser.add_argument("--timeout", type=float, default=30)

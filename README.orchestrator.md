@@ -1,6 +1,22 @@
-# OpenTgtyLab Multi-Agent Attack Brain
+# baiqi-redteam-lab — Multi-Agent Attack Brain
 
-OpenTgtyLab now includes an event-sourced multi-agent orchestration layer and an AI-readable hybrid attack graph. The system is designed for repeatable CTF and lab workflows: one master agent plans and replans, independent CLI workers execute capability-scoped tasks, and every accepted observation and proof is linked to an immutable Case event log.
+This is the multi-agent orchestration layer of the localized `baiqi-redteam-lab` main repository. It provides an event-sourced Brain control plane, browser cockpit, complete CLI lifecycle, and the provider-neutral LangGraph/Temporal worker core.
+
+## Brain CLI lifecycle
+
+```powershell
+python scripts/brain.py doctor
+python scripts/brain.py serve
+python scripts/brain.py create https://target.example --name demo --objective "prove the bounded chain"
+python scripts/brain.py start demo --adapter orchestrator --idempotency-key demo-start-001
+python scripts/brain.py status demo --view runs
+python scripts/brain.py events demo --cursor 0 --json
+python scripts/brain.py cancel demo
+python scripts/brain.py run https://target.example --name demo-run --adapter orchestrator --json
+```
+
+`run` performs create → start → poll until terminal. Use `BRAIN_BASE_URL` or global `--base-url` to select the API, and `BRAIN_TOKEN` or `--token` for bearer authentication. `--json` emits machine-readable output. `events --cursor N` resumes from the server event revision. The CLI is the HTTP client for this repository's Brain API; it is separate from the older local `scripts/orchestrator_cli.py`.
+
 
 ## Architecture
 
