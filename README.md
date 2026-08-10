@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🐙 open-tgtylab
+# 🐙 baiqi-redteam-lab
 
-> One-click security research workbench — 安全研究工作台（OpenTgtyLab + Hunter）
+> Baiqi-maintained OpenTgtyLab distribution — full security research lab with Hunter, Kali, multi-agent orchestration, and hybrid attack-graph knowledge
 
 Web-first MCP stack · 208 knowledge base articles · 15 automated pipelines · 12 CVE-specific scanners
 
@@ -16,7 +16,7 @@ Web-first MCP stack · 208 knowledge base articles · 15 automated pipelines · 
 
 ---
 
-> [中文版](README.zh.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter) · [Multi-Agent Attack Brain](README.orchestrator.md)
+> [中文版](README.zh.md) · [Source & Attribution](SOURCE.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter) · [Multi-Agent Attack Brain](README.orchestrator.md)
 
 > **New:** Pi master-agent host + LangGraph supervisor + Temporal durable CLI workers + Qdrant/Neo4j multi-hop attack graph. See the [architecture, Kali requirements, privacy boundaries, and quick start](README.orchestrator.md).
 

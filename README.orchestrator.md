@@ -67,45 +67,7 @@ opentgtylab-neo4j       attack graph storage
 opentgtylab-temporal    durable workflow runtime
 ```
 
-## Brain CLI lifecycle
-
-The Brain CLI is the HTTP client for the FastAPI control plane. It is separate from the older local `scripts/orchestrator_cli.py`.
-
-```powershell
-python scripts/brain.py serve
-python scripts/brain.py create https://target.example --name demo --objective "prove the bounded chain"
-python scripts/brain.py start demo --adapter orchestrator --idempotency-key demo-start-001
-python scripts/brain.py status demo
-python scripts/brain.py status demo --view runs
-python scripts/brain.py events demo --cursor 0 --json
-python scripts/brain.py cancel demo
-python scripts/brain.py run https://target.example --name demo-run --adapter orchestrator --json
-```
-
-Set `BRAIN_BASE_URL` to override the default `http://127.0.0.1:8765/api/v1`, and `BRAIN_TOKEN` for a local bearer token. Use global `--json` for machine-readable output. `run` performs create → start → poll until a terminal state; `--max-wait` controls the wait budget. Exit code `0` means success, `1` a failed/cancelled terminal run, `2` CLI/API contract errors, `3` timeout or connection interruption, and `4` server errors.
-
-`events` reads the SSE event stream once by default. Pass `--cursor N` to resume from a revision. The CLI preserves the server event IDs and does not treat local output as Case state.
-
-
-### Fastest path: browser control plane
-
-For the shipped local dashboard and a verifiable end-to-end runtime loop, start with the Brain control plane rather than Pi/Temporal:
-
-```powershell
-python -m pip install -r requirements-orchestrator.txt
-python scripts/brain.py doctor
-python scripts/brain.py serve
-```
-
-In a second terminal:
-
-```powershell
-cd brain_frontend
-npm install
-npm run dev
-```
-
-Open `http://127.0.0.1:5173`, create a Case, and select **Start synthetic run**. The synthetic worker is a local supervised fixture: its PID, log output, completion state and event timeline are all visible live. Optional Hunter, workflow-host and JSReverser capabilities appear as ready/deferred/unavailable based on the actual machine configuration. See [`docs/brain-dashboard.md`](docs/brain-dashboard.md).
+## Quick start
 
 ### 1. Start the knowledge services
 

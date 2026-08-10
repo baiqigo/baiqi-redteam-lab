@@ -1,0 +1,7 @@
+{
+  "distribution": "baiqi-redteam-lab",
+  "source_repository": "https://github.com/GeniusHu-tgty/Open-tgtylab",
+  "source_snapshot": "4b85327e65f7a542166b4f4f0039fe86fb7a9793",
+  "core_feature_commit": "a3a22dc20af0f2a8cdc9d60d03e55e49cf58a31d",
+  "history_policy": "privacy-reviewed snapshot without upstream local-history artifacts"
+}
