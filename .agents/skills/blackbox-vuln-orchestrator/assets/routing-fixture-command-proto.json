@@ -1,0 +1,31 @@
+{
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": [],
+  "case_id": "fixture-command-proto",
+  "observations": [
+    "command_like_input",
+    "job_runner",
+    "prototype_merge",
+    "deep_merge"
+  ],
+  "capabilities": [
+    "baseline_ready",
+    "controlled_execution_marker",
+    "owned_test_object"
+  ]
+}

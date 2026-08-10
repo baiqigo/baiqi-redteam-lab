@@ -1,0 +1,40 @@
+{
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "VALIDATION_RUNNING",
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [
+    {
+      "id": "ssrf",
+      "result": "DISPROVEN",
+      "reopen_if": "new controlled OAST evidence establishes a reachable authorized consumer"
+    },
+    {
+      "id": "command-injection",
+      "result": "EXHAUSTED",
+      "reopen_if": "a new isolated task boundary with a harmless marker is observed"
+    }
+  ],
+  "blockers": [],
+  "case_id": "fixture-chain-guard",
+  "observations": [
+    "confirmed_primitive",
+    "ssrf_confirmed",
+    "source_read"
+  ],
+  "capabilities": [
+    "baseline_ready",
+    "evidence_saved"
+  ]
+}

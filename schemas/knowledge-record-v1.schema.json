@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.local/schemas/knowledge-record-v1.schema.json",
+  "title": "OpenTgtyLab Knowledge Record v1",
+  "type": "object",
+  "required": ["record_id", "kind", "title", "content", "status", "provenance", "license_status"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "kind": {"type": "string"},
+    "title": {"type": "string"},
+    "content": {"type": "string"},
+    "status": {"enum": ["reference", "observation", "blocker", "candidate", "confirmed", "diagnostic"]},
+    "provenance": {"$ref": "provenance-v1.schema.json"},
+    "source_path": {"type": "string"},
+    "signals": {"type": "array", "items": {"type": "string"}},
+    "priority": {"type": "integer"},
+    "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "license_status": {"enum": ["allowed", "restricted", "unknown"]},
+    "metadata": {"type": "object"}
+  }
+}

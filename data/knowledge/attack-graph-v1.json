@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "ontology_version": "1.0",
+  "nodes": [
+    {
+      "node_id": "kind:asset",
+      "kind": "asset",
+      "label": "Asset",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:endpoint",
+      "kind": "endpoint",
+      "label": "Endpoint",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:evidence",
+      "kind": "evidence",
+      "label": "Evidence",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:hypothesis",
+      "kind": "hypothesis",
+      "label": "Hypothesis",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:observation",
+      "kind": "observation",
+      "label": "Observation",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:primitive",
+      "kind": "primitive",
+      "label": "Primitive",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:proof_condition",
+      "kind": "proof_condition",
+      "label": "ProofCondition",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:target",
+      "kind": "target",
+      "label": "Target",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "kind:technology",
+      "kind": "technology",
+      "label": "Technology",
+      "properties": {},
+      "evidence_ids": []
+    },
+    {
+      "node_id": "skill:evidence.verifier",
+      "kind": "technique",
+      "label": "Evidence Verifier",
+      "properties": {
+        "skill_id": "evidence.verifier",
+        "skill_digest": "7aec5da2dca6619815584e206b8520e1f3e5bf4696c6c0bd3f666ac4190d2720",
+        "semantic_score": 0.8
+      },
+      "evidence_ids": []
+    },
+    {
+      "node_id": "skill:web.recon",
+      "kind": "technique",
+      "label": "Web Recon",
+      "properties": {
+        "skill_id": "web.recon",
+        "skill_digest": "a4bd3c735d44a32c949ae60557c4165f9fbd5395669588c5aa6cbe7add0c190e",
+        "semantic_score": 0.8
+      },
+      "evidence_ids": []
+    },
+    {
+      "node_id": "skill:web.sqli-validation",
+      "kind": "technique",
+      "label": "SQL Injection Validation",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "skill_digest": "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d",
+        "semantic_score": 0.8
+      },
+      "evidence_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "attack-edge-00cf9f477cc9ea2f1f2c",
+      "source": "kind:target",
+      "target": "skill:web.recon",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.recon",
+        "verification_capability": "web.recon.surface"
+      },
+      "evidence_ids": [
+        "a4bd3c735d44a32c949ae60557c4165f9fbd5395669588c5aa6cbe7add0c190e"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-27b6da6167dfa4160eae",
+      "source": "skill:web.recon",
+      "target": "kind:asset",
+      "relation": "APPLICABLE_TO",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.recon",
+        "verification_capability": "web.recon.surface"
+      },
+      "evidence_ids": [
+        "a4bd3c735d44a32c949ae60557c4165f9fbd5395669588c5aa6cbe7add0c190e"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-408a5a0f931b6108e805",
+      "source": "kind:asset",
+      "target": "skill:web.recon",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.recon",
+        "verification_capability": "web.recon.surface"
+      },
+      "evidence_ids": [
+        "a4bd3c735d44a32c949ae60557c4165f9fbd5395669588c5aa6cbe7add0c190e"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-61fa88aad9f01b581120",
+      "source": "skill:web.sqli-validation",
+      "target": "kind:observation",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-690054518f3f2ef82485",
+      "source": "kind:endpoint",
+      "target": "skill:web.sqli-validation",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-69ad330cfa5bfcbf5a66",
+      "source": "skill:web.sqli-validation",
+      "target": "skill:web.recon",
+      "relation": "REQUIRES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-85b11ad0687abe9b4c34",
+      "source": "kind:observation",
+      "target": "skill:evidence.verifier",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "evidence.verifier",
+        "verification_capability": "evidence.verify"
+      },
+      "evidence_ids": [
+        "7aec5da2dca6619815584e206b8520e1f3e5bf4696c6c0bd3f666ac4190d2720"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-922bab26f7a957e70975",
+      "source": "kind:primitive",
+      "target": "skill:evidence.verifier",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "evidence.verifier",
+        "verification_capability": "evidence.verify"
+      },
+      "evidence_ids": [
+        "7aec5da2dca6619815584e206b8520e1f3e5bf4696c6c0bd3f666ac4190d2720"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-98db0c9477eff8ebe1fe",
+      "source": "skill:web.sqli-validation",
+      "target": "kind:endpoint",
+      "relation": "APPLICABLE_TO",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-9dc1e543a0702d3692ff",
+      "source": "skill:evidence.verifier",
+      "target": "kind:observation",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "evidence.verifier",
+        "verification_capability": "evidence.verify"
+      },
+      "evidence_ids": [
+        "7aec5da2dca6619815584e206b8520e1f3e5bf4696c6c0bd3f666ac4190d2720"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-9f9f28787f447da937dd",
+      "source": "skill:evidence.verifier",
+      "target": "kind:evidence",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "evidence.verifier",
+        "verification_capability": "evidence.verify"
+      },
+      "evidence_ids": [
+        "7aec5da2dca6619815584e206b8520e1f3e5bf4696c6c0bd3f666ac4190d2720"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-bfa9f8d2313c8a4aac63",
+      "source": "skill:web.sqli-validation",
+      "target": "kind:evidence",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-c57daabba64ded4889ea",
+      "source": "skill:web.recon",
+      "target": "kind:observation",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.recon",
+        "verification_capability": "web.recon.surface"
+      },
+      "evidence_ids": [
+        "a4bd3c735d44a32c949ae60557c4165f9fbd5395669588c5aa6cbe7add0c190e"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-c5cea82c634a80f07ae5",
+      "source": "kind:observation",
+      "target": "skill:web.sqli-validation",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-d3069314fc718f5f0eda",
+      "source": "kind:evidence",
+      "target": "skill:evidence.verifier",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "evidence.verifier",
+        "verification_capability": "evidence.verify"
+      },
+      "evidence_ids": [
+        "7aec5da2dca6619815584e206b8520e1f3e5bf4696c6c0bd3f666ac4190d2720"
+      ]
+    },
+    {
+      "edge_id": "attack-edge-e97112e9b81c595cea40",
+      "source": "skill:web.sqli-validation",
+      "target": "kind:primitive",
+      "relation": "ENABLES",
+      "confidence": 0.8,
+      "status": "imported",
+      "properties": {
+        "skill_id": "web.sqli-validation",
+        "verification_capability": "web.sqli.validate"
+      },
+      "evidence_ids": [
+        "78b5dc0f642057624ad8325875888bf092e48d01f5bef5e89d72f249783a3e8d"
+      ]
+    }
+  ]
+}

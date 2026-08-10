@@ -1,0 +1,23 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1",
+  "kind": "SkillManifest",
+  "metadata": {"id": "evidence.verifier", "version": "1.0.0", "title": "Evidence Verifier", "description": "Verify artifact integrity, provenance, reproduction, and proof links before graph promotion.", "owners": ["open-tgtylab"], "tags": ["evidence", "validation"], "license": "project", "sourceRefs": ["scripts/misc/evidence_manifest.py", ".claude/skills/evidence-hygiene/SKILL.md"]},
+  "capabilities": [{"id": "evidence.verify", "lane": "mixed", "phase": "evidence", "priority": 110, "synonyms": ["proof-review"], "requires": [], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": ["evidence_refs", "claimed_relations"], "optional": ["proof_conditions"], "sensitive": ["artifacts.credentials", "artifacts.tokens", "artifacts.cookies"]},
+  "preconditions": [{"id": "evidence-present", "field": "input.evidence_refs", "operator": "exists", "value": true, "severity": "block", "evidenceRequired": true}],
+  "allowedTools": [{"id": "artifact.read", "mode": "read", "bindings": {"claude-code": "Read", "codex": "read_file", "opencode": "read", "generic": "read"}, "maxCalls": 100}],
+  "procedure": [
+    {"stepId": "integrity", "action": "Resolve case-confined artifact paths and verify declared SHA-256 and byte counts.", "completion": "Every artifact is verified or rejected with a concrete integrity reason.", "toolRefs": ["artifact.read"], "timeoutSeconds": 120, "retryLimit": 0},
+    {"stepId": "provenance", "action": "Check producing run, task, case revision, redaction status, and claimed observation links.", "completion": "Every accepted claim has an unbroken provenance path.", "toolRefs": ["artifact.read"], "timeoutSeconds": 120, "retryLimit": 0},
+    {"stepId": "proof", "action": "Evaluate reproducibility and whether evidence supports each claimed graph edge or proof condition.", "completion": "Each claim is accepted, blocked, or rejected with evidence IDs and confidence.", "toolRefs": [], "timeoutSeconds": 60, "retryLimit": 0}
+  ],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["verification_report"]},
+  "evidence": {"required": ["artifact-hash", "provenance-chain"], "redaction": "Reject unredacted credentials; retain only classification and artifact hash.", "sha256": true},
+  "stopConditions": [{"id": "all-claims-resolved", "field": "result.unresolved_claims", "operator": "equals", "value": 0, "status": "DONE"}],
+  "graph": {"consumes": ["Evidence", "Observation", "Primitive", "ProofCondition"], "produces": ["Evidence", "Observation"], "relations": ["VALIDATED_BY", "EVIDENCE_FOR", "CONTRADICTS", "SATISFIES"]},
+  "compatibleWorkers": [
+    {"cli": "claude-code", "adapterVersion": "1", "entrypoint": "evidence-verifier", "promptRef": "procedure.md"},
+    {"cli": "codex", "adapterVersion": "1", "entrypoint": "evidence-verifier", "promptRef": "procedure.md"},
+    {"cli": "generic", "adapterVersion": "1", "entrypoint": "evidence-verifier", "promptRef": "procedure.md"}
+  ]
+}

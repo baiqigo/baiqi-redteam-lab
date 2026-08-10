@@ -1,0 +1,24 @@
+{
+  "case_id": "synthetic-cors-csrf",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "cors_header",
+    "origin_reflection",
+    "access_control_allow_credentials",
+    "state_changing_endpoint",
+    "cookie_authenticated"
+  ],
+  "capabilities": [
+    "two_authorized_identities",
+    "controlled_callback_domain",
+    "browser_session_available",
+    "owned_test_account",
+    "owned_test_object",
+    "rollback_available"
+  ],
+  "attempted_hypotheses": []
+}

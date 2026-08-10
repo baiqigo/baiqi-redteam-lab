@@ -1,0 +1,44 @@
+[mcp_servers.hunter_tools]
+type = "stdio"
+command = "python"
+args = ["scripts/misc/mcp_stdio_launcher.py", "hunter"]
+startup_timeout_sec = 60
+
+[mcp_servers.hunter_tools.env]
+OPEN_TGTYLAB_ROOT = "."
+
+[mcp_servers.kali_docker_tools]
+type = "stdio"
+command = "python"
+args = ["scripts/misc/mcp_stdio_launcher.py", "kali"]
+startup_timeout_sec = 60
+
+[mcp_servers.kali_docker_tools.env]
+KALI_DOCKER_CONTAINER = "kali-tools"
+OPEN_TGTYLAB_ROOT = "."
+KALI_DOCKER_HTTP_PROXY = "http://host.docker.internal:17890"
+KALI_DOCKER_NO_PROXY = "localhost,127.0.0.1,::1,host.docker.internal"
+
+[mcp_servers.burp_mcp]
+type = "stdio"
+command = "python"
+args = ["scripts/misc/mcp_stdio_launcher.py", "burp"]
+startup_timeout_sec = 60
+
+[mcp_servers.burp_mcp.env]
+BURP_MCP_SSE_URL = "http://127.0.0.1:9876"
+
+[mcp_servers.chrome_mcp]
+type = "stdio"
+command = "python"
+args = ["scripts/misc/mcp_stdio_launcher.py", "chrome"]
+startup_timeout_sec = 30
+
+[mcp_servers.knowledge_database]
+type = "stdio"
+command = "python"
+args = ["scripts/knowledge_mcp.py"]
+startup_timeout_sec = 60
+
+[mcp_servers.knowledge_database.env]
+OPEN_TGTYLAB_ROOT = "."

@@ -1,0 +1,20 @@
+{
+  "case_id": "synthetic-mass-assignment",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "mass_assignment_candidate",
+    "writable_sensitive_field",
+    "openapi_schema"
+  ],
+  "capabilities": [
+    "owned_test_object",
+    "two_authorized_identities",
+    "rollback_available",
+    "authoritative_state_read"
+  ],
+  "attempted_hypotheses": []
+}

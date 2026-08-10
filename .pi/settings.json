@@ -1,0 +1,4 @@
+{
+  "skills": ["../.agents/skills", "../.claude/skills"],
+  "enableSkillCommands": true
+}

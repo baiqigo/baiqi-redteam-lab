@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "contract": "Each project KB category must be declared. Routes refer to blackbox-vuln-orchestrator/references/routing-rules.json. Conditional/reference-only categories document why no default target action is emitted.",
+  "categories": [
+    {
+      "kb": "00-workflow",
+      "topics": [
+        "scope",
+        "baseline",
+        "evidence"
+      ],
+      "routes": [
+        "baseline",
+        "chain-review"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "01-recon",
+      "topics": [
+        "asset-discovery",
+        "js-api",
+        "endpoint-model"
+      ],
+      "routes": [
+        "asset-surface",
+        "js-api",
+        "shadow-api"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "02-auth",
+      "topics": [
+        "auth-bypass",
+        "session",
+        "jwt",
+        "mfa",
+        "recovery"
+      ],
+      "routes": [
+        "auth-session",
+        "session-lifecycle",
+        "jwt-crypto",
+        "mfa-flow",
+        "password-recovery"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "03-injection",
+      "topics": [
+        "sqli",
+        "nosqli",
+        "ssti",
+        "graphql",
+        "grpc",
+        "hpp"
+      ],
+      "routes": [
+        "sqli-nosqli",
+        "nosqli",
+        "ssti",
+        "graphql-websocket",
+        "grpc",
+        "http-parameter-pollution",
+        "crlf-injection",
+        "prototype-pollution"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "04-ssrf",
+      "topics": [
+        "ssrf",
+        "egress"
+      ],
+      "routes": [
+        "ssrf"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "05-deserialization",
+      "topics": [
+        "deserialization"
+      ],
+      "routes": [
+        "deserialization"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "06-file-attacks",
+      "topics": [
+        "upload",
+        "path-traversal"
+      ],
+      "routes": [
+        "upload",
+        "upload-execution-boundary",
+        "path-traversal",
+        "lfi-include",
+        "xxe"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "07-client",
+      "topics": [
+        "xss",
+        "dom",
+        "web-crypto",
+        "xs-leaks"
+      ],
+      "routes": [
+        "xss",
+        "dom-client",
+        "web-crypto",
+        "xs-leaks"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "08-infra",
+      "topics": [
+        "host-header",
+        "request-smuggling",
+        "cache"
+      ],
+      "routes": [
+        "host-header",
+        "http-smuggling",
+        "cache-poison",
+        "cache-deception"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "09-cve",
+      "topics": [
+        "cve-applicability",
+        "version-evidence"
+      ],
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "CVE path requires confirmed product, version, exposure and vendor applicability; it never assumes an exploit."
+    },
+    {
+      "kb": "10-cloud",
+      "topics": [
+        "cloud-misconfiguration",
+        "iac",
+        "serverless",
+        "api-key"
+      ],
+      "routes": [
+        "cloud-misconfig",
+        "iac-secret-exposure",
+        "serverless-exposure",
+        "api-key-exposure"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "11-dos",
+      "topics": [
+        "redos",
+        "availability-boundary"
+      ],
+      "routes": [
+        "redos",
+        "api-abuse"
+      ],
+      "status": "conditional",
+      "reason": "Availability tests require an approved isolated performance window and monitoring."
+    },
+    {
+      "kb": "11-supply-chain",
+      "topics": [
+        "dependency-confusion"
+      ],
+      "routes": [
+        "dependency-confusion"
+      ],
+      "status": "conditional",
+      "reason": "Only local resolver/configuration analysis and owned namespace validation are routable; publication or package claiming is excluded."
+    },
+    {
+      "kb": "12-payment",
+      "topics": [
+        "payment-workflow",
+        "race-condition",
+        "business-logic"
+      ],
+      "routes": [
+        "payment-workflow",
+        "business-logic",
+        "race-condition"
+      ],
+      "status": "conditional",
+      "reason": "Only sandbox transactions and rollback-capable test objects are allowed."
+    },
+    {
+      "kb": "13-signature",
+      "topics": [
+        "jwt",
+        "webhook",
+        "oauth",
+        "saml"
+      ],
+      "routes": [
+        "jwt-crypto",
+        "webhook-signature",
+        "oauth-oidc",
+        "saml-sso",
+        "request-signature"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "14-idor",
+      "topics": [
+        "idor",
+        "bola"
+      ],
+      "routes": [
+        "idor"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "15-mass-assignment",
+      "topics": [
+        "schema",
+        "mass-assignment",
+        "prototype-pollution"
+      ],
+      "routes": [
+        "mass-assignment",
+        "api-misconfig",
+        "http-parameter-pollution",
+        "prototype-pollution"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "16-rate-limit",
+      "topics": [
+        "rate-limit",
+        "enumeration-boundary"
+      ],
+      "routes": [
+        "rate-limit"
+      ],
+      "status": "conditional",
+      "reason": "Only approved low-frequency, owned-input validation is allowed; spraying is excluded."
+    },
+    {
+      "kb": "17-api-attacks",
+      "topics": [
+        "spa-api",
+        "shadow-api",
+        "websocket",
+        "grpc",
+        "api-abuse",
+        "api-key"
+      ],
+      "routes": [
+        "js-api",
+        "shadow-api",
+        "graphql-websocket",
+        "grpc",
+        "websocket",
+        "api-misconfig",
+        "api-abuse",
+        "api-key-exposure",
+        "request-signature"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "18-cors-csp-advanced",
+      "topics": [
+        "cors",
+        "csp",
+        "clickjacking",
+        "xs-leaks"
+      ],
+      "routes": [
+        "cors",
+        "csp",
+        "clickjacking",
+        "xs-leaks"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "19-dns-email",
+      "topics": [
+        "dns",
+        "email",
+        "subdomain"
+      ],
+      "routes": [
+        "email-dns",
+        "subdomain",
+        "password-recovery"
+      ],
+      "status": "conditional",
+      "reason": "Requires owned test domains/mailboxes; no external delivery or claim actions."
+    },
+    {
+      "kb": "20-oauth-deep",
+      "topics": [
+        "oauth",
+        "oidc",
+        "saml"
+      ],
+      "routes": [
+        "oauth-oidc",
+        "saml-sso",
+        "session-lifecycle"
+      ],
+      "status": "covered"
+    },
+    {
+      "kb": "21-mobile-bridge",
+      "topics": [
+        "webview",
+        "deep-link",
+        "bridge"
+      ],
+      "routes": [
+        "mobile-bridge",
+        "js-api",
+        "grpc",
+        "websocket"
+      ],
+      "status": "conditional",
+      "reason": "Web flow is covered; native reverse work routes to the APK board and a test device."
+    },
+    {
+      "kb": "22-dos",
+      "topics": [
+        "http2",
+        "api-abuse",
+        "race",
+        "redos"
+      ],
+      "routes": [
+        "http2-limits",
+        "api-abuse",
+        "race-condition",
+        "redos"
+      ],
+      "status": "conditional",
+      "reason": "No floods or resource exhaustion; route only when a monitored isolated window is recorded."
+    },
+    {
+      "kb": "23-paywall-bypass",
+      "topics": [
+        "entitlement",
+        "subscription",
+        "premium-content"
+      ],
+      "routes": [
+        "paywall-entitlement",
+        "payment-workflow",
+        "business-logic",
+        "idor"
+      ],
+      "status": "conditional",
+      "reason": "Requires free/paid owned test identities, sandbox billing and controlled content."
+    },
+    {
+      "kb": "24-database",
+      "topics": [
+        "database-backup",
+        "config",
+        "log",
+        "query"
+      ],
+      "routes": [
+        "database-exposure",
+        "sqli-nosqli",
+        "nosqli",
+        "ldap-injection"
+      ],
+      "status": "conditional",
+      "reason": "No credential use, DB connections, dumping or blind extraction are default actions."
+    },
+    {
+      "kb": "99-bingo-import",
+      "topics": [
+        "legacy-import",
+        "candidate-triage"
+      ],
+      "routes": [],
+      "status": "reference-only",
+      "reason": "Imported material is candidate/reference evidence only and must be revalidated through normal routes before any target-facing action."
+    }
+  ]
+}

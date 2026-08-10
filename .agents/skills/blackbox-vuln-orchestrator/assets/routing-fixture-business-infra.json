@@ -1,0 +1,25 @@
+{
+  "case_id": "synthetic-business-infra",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "webhook_endpoint",
+    "signature_header",
+    "checkout_flow",
+    "payment_callback",
+    "kubernetes_marker",
+    "k8s_api_endpoint"
+  ],
+  "capabilities": [
+    "owned_sender_receiver",
+    "no_op_callback",
+    "safe_test_data",
+    "owned_test_account",
+    "rollback_available",
+    "payment_sandbox"
+  ],
+  "attempted_hypotheses": []
+}

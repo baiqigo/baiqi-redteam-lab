@@ -1,0 +1,1199 @@
+{
+  "_config": {
+    "container": "kali-tools",
+    "description": "Curated, argument-safe command catalog for an already-running Kali Docker container",
+    "risk_policy": {
+      "high_risk_default": "blocked",
+      "enable_high_risk_env": "KALI_DOCKER_ALLOW_HIGH_RISK=1",
+      "file_transfer_roots": [
+        "/tmp",
+        "/workspace",
+        "/data",
+        "/root",
+        "/opt"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "nmap_scan",
+      "description": "Port/service discovery with Nmap",
+      "category": "network",
+      "binary": "nmap",
+      "risk": "medium",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "ports": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "-p",
+          "{ports}"
+        ],
+        [
+          "{target}"
+        ]
+      ]
+    },
+    {
+      "name": "tcpdump_capture",
+      "description": "Bounded packet capture",
+      "category": "network",
+      "binary": "tcpdump",
+      "risk": "medium",
+      "params": {
+        "interface": {
+          "required": true
+        },
+        "filter": {},
+        "count": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-i",
+          "{interface}"
+        ],
+        [
+          "{flags}"
+        ],
+        [
+          "{filter}"
+        ],
+        [
+          "-c",
+          "{count}"
+        ],
+        [
+          "-n"
+        ]
+      ]
+    },
+    {
+      "name": "netcat_connect",
+      "description": "TCP/UDP client or listener",
+      "category": "network",
+      "binary": "nc",
+      "risk": "medium",
+      "params": {
+        "host": {},
+        "port": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{host}"
+        ],
+        [
+          "{port}"
+        ]
+      ]
+    },
+    {
+      "name": "curl_fetch",
+      "description": "Fetch an HTTP(S) URL and print response headers",
+      "category": "web",
+      "binary": "curl",
+      "risk": "low",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-sL"
+        ],
+        [
+          "-D",
+          "-"
+        ],
+        [
+          "{flags}"
+        ],
+        [
+          "{url}"
+        ]
+      ]
+    },
+    {
+      "name": "sqlmap_scan",
+      "description": "SQL injection assessment on authorized targets",
+      "category": "web",
+      "binary": "sqlmap",
+      "risk": "medium",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-u",
+          "{url}"
+        ],
+        [
+          "{flags}"
+        ],
+        [
+          "--batch"
+        ],
+        [
+          "--random-agent"
+        ]
+      ]
+    },
+    {
+      "name": "ffuf_fuzz",
+      "description": "Content/parameter/vhost discovery fuzzing",
+      "category": "web",
+      "binary": "ffuf",
+      "risk": "medium",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "wordlist": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-u",
+          "{url}"
+        ],
+        [
+          "-w",
+          "{wordlist}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "wpscan",
+      "description": "WordPress fingerprint and vulnerability assessment",
+      "category": "web",
+      "binary": "wpscan",
+      "risk": "medium",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "--url",
+          "{url}"
+        ],
+        [
+          "{flags}"
+        ],
+        [
+          "--no-banner"
+        ]
+      ]
+    },
+    {
+      "name": "wafw00f_detect",
+      "description": "Detect web application firewalls",
+      "category": "web",
+      "binary": "wafw00f",
+      "risk": "low",
+      "params": {
+        "target": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "{target}"
+        ]
+      ]
+    },
+    {
+      "name": "msf_search",
+      "description": "Search Metasploit modules without launching an exploit",
+      "category": "exploit-research",
+      "binary": "msfconsole",
+      "risk": "low",
+      "params": {
+        "keyword": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "-q",
+          "-x",
+          "search {keyword}; exit"
+        ]
+      ]
+    },
+    {
+      "name": "searchsploit",
+      "description": "Search the local Exploit-DB index",
+      "category": "exploit-research",
+      "binary": "searchsploit",
+      "risk": "low",
+      "params": {
+        "keyword": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{keyword}"
+        ]
+      ]
+    },
+    {
+      "name": "strings_extract",
+      "description": "Extract printable strings from a file",
+      "category": "reverse",
+      "binary": "strings",
+      "risk": "low",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "min_len": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "-n",
+          "{min_len}"
+        ],
+        [
+          "{file}"
+        ]
+      ]
+    },
+    {
+      "name": "objdump_disasm",
+      "description": "Disassemble or inspect an object file/binary",
+      "category": "reverse",
+      "binary": "objdump",
+      "risk": "low",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{file}"
+        ]
+      ]
+    },
+    {
+      "name": "radare2_analyze",
+      "description": "Run bounded radare2 analysis commands",
+      "category": "reverse",
+      "binary": "r2",
+      "risk": "medium",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "commands": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "-q",
+          "-c",
+          "{commands}"
+        ],
+        [
+          "{file}"
+        ]
+      ]
+    },
+    {
+      "name": "binwalk_extract",
+      "description": "Identify and optionally extract embedded content",
+      "category": "reverse",
+      "binary": "binwalk",
+      "risk": "medium",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{file}"
+        ]
+      ]
+    },
+    {
+      "name": "exiftool_read",
+      "description": "Read file metadata",
+      "category": "forensics",
+      "binary": "exiftool",
+      "risk": "low",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{file}"
+        ]
+      ]
+    },
+    {
+      "name": "foremost_carve",
+      "description": "Bounded file carving",
+      "category": "forensics",
+      "binary": "foremost",
+      "risk": "medium",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "output_dir": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "-i",
+          "{file}"
+        ],
+        [
+          "-o",
+          "{output_dir}"
+        ]
+      ]
+    },
+    {
+      "name": "volatility_analyze",
+      "description": "Run a Volatility 3 memory-forensics plugin",
+      "category": "forensics",
+      "binary": "vol.py",
+      "risk": "low",
+      "params": {
+        "file": {
+          "required": true
+        },
+        "plugin": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-f",
+          "{file}"
+        ],
+        [
+          "{plugin}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "openssl_analyze",
+      "description": "Inspect an SSL/TLS endpoint handshake and certificate",
+      "category": "crypto-network",
+      "binary": "openssl",
+      "risk": "low",
+      "params": {
+        "host": {
+          "required": true
+        },
+        "port": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "s_client",
+          "-connect",
+          "{host}:{port}",
+          "-servername",
+          "{host}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "subfinder_enum",
+      "description": "Passive subdomain enumeration",
+      "category": "recon",
+      "binary": "subfinder",
+      "risk": "low",
+      "params": {
+        "domain": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-d",
+          "{domain}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "httpx_probe",
+      "description": "Probe live HTTP hosts and detect technologies",
+      "category": "recon",
+      "binary": "httpx",
+      "risk": "low",
+      "params": {
+        "input": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-u",
+          "{input}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "dnsx_resolve",
+      "description": "Resolve DNS records",
+      "category": "recon",
+      "binary": "dnsx",
+      "risk": "low",
+      "params": {
+        "host": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-d",
+          "{host}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "katana_crawl",
+      "description": "Crawl an authorized web target",
+      "category": "recon",
+      "binary": "katana",
+      "risk": "medium",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-u",
+          "{url}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "gau_urls",
+      "description": "Collect known URLs from public archives",
+      "category": "recon",
+      "binary": "gau",
+      "risk": "low",
+      "params": {
+        "domain": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{domain}"
+        ]
+      ]
+    },
+    {
+      "name": "dig_query",
+      "description": "DNS query with dig",
+      "category": "recon",
+      "binary": "dig",
+      "risk": "low",
+      "params": {
+        "name": {
+          "required": true
+        },
+        "record_type": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{name}"
+        ],
+        [
+          "{record_type}"
+        ]
+      ]
+    },
+    {
+      "name": "whois_lookup",
+      "description": "WHOIS lookup",
+      "category": "recon",
+      "binary": "whois",
+      "risk": "low",
+      "params": {
+        "target": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "{target}"
+        ]
+      ]
+    },
+    {
+      "name": "nuclei_scan",
+      "description": "Template-based vulnerability scan",
+      "category": "vulnerability-assessment",
+      "binary": "nuclei",
+      "risk": "medium",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-u",
+          "{target}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "python_exec",
+      "description": "Run a short Python 3 expression inside Kali; gated escape hatch",
+      "category": "scripting",
+      "binary": "python3",
+      "risk": "high",
+      "params": {
+        "code": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "-c",
+          "{code}"
+        ]
+      ]
+    },
+    {
+      "name": "shell_exec",
+      "description": "Run a shell command inside Kali; disabled unless explicitly enabled",
+      "category": "scripting",
+      "binary": "sh",
+      "risk": "high",
+      "params": {
+        "command": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "-lc",
+          "{command}"
+        ]
+      ]
+    },
+    {
+      "name": "msf_exploit",
+      "description": "Launch a Metasploit exploit job; disabled unless explicitly enabled",
+      "category": "exploitation",
+      "binary": "msfconsole",
+      "risk": "high",
+      "params": {
+        "exploit": {
+          "required": true
+        },
+        "target": {
+          "required": true
+        },
+        "payload": {
+          "required": true
+        },
+        "lhost": {
+          "required": true
+        },
+        "lport": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "-q",
+          "-x",
+          "use {exploit}; set RHOSTS {target}; set PAYLOAD {payload}; set LHOST {lhost}; set LPORT {lport}; exploit -j; exit"
+        ]
+      ]
+    },
+    {
+      "name": "hydra_brute",
+      "description": "Credential auditing with Hydra; disabled unless explicitly enabled",
+      "category": "credential-audit",
+      "binary": "hydra",
+      "risk": "high",
+      "params": {
+        "service": {
+          "required": true
+        },
+        "target": {
+          "required": true
+        },
+        "userlist": {
+          "required": true
+        },
+        "passlist": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "-L",
+          "{userlist}"
+        ],
+        [
+          "-P",
+          "{passlist}"
+        ],
+        [
+          "{target}"
+        ],
+        [
+          "{service}"
+        ]
+      ]
+    },
+    {
+      "name": "john_crack",
+      "description": "Offline password-hash audit with John; disabled unless explicitly enabled",
+      "category": "credential-audit",
+      "binary": "john",
+      "risk": "high",
+      "params": {
+        "hashfile": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{hashfile}"
+        ]
+      ]
+    },
+    {
+      "name": "hashcat_crack",
+      "description": "Offline password-hash audit with Hashcat; disabled unless explicitly enabled",
+      "category": "credential-audit",
+      "binary": "hashcat",
+      "risk": "high",
+      "params": {
+        "mode": {},
+        "hashfile": {
+          "required": true
+        },
+        "mask": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-m",
+          "{mode}"
+        ],
+        [
+          "{flags}"
+        ],
+        [
+          "{hashfile}"
+        ],
+        [
+          "{mask}"
+        ]
+      ]
+    },
+    {
+      "name": "weevely_gen",
+      "description": "Generate a PHP webshell; disabled unless explicitly enabled",
+      "category": "webshell",
+      "binary": "weevely",
+      "risk": "high",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "password": {
+          "required": true
+        },
+        "output": {
+          "required": true
+        }
+      },
+      "argv_groups": [
+        [
+          "generate",
+          "{url}",
+          "{password}",
+          "{output}"
+        ]
+      ]
+    },
+    {
+      "name": "weevely_connect",
+      "description": "Connect to a Weevely session; disabled unless explicitly enabled",
+      "category": "webshell",
+      "binary": "weevely",
+      "risk": "high",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "password": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{url}",
+          "{password}"
+        ]
+      ]
+    },
+    {
+      "name": "masscan_scan",
+      "description": "Fast TCP port discovery for an authorized target",
+      "category": "network",
+      "binary": "masscan",
+      "risk": "medium",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "ports": {
+          "required": true
+        },
+        "rate": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{target}"
+        ],
+        [
+          "-p",
+          "{ports}"
+        ],
+        [
+          "--rate",
+          "{rate}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "amass_enum",
+      "description": "Passive or active subdomain and attack-surface enumeration",
+      "category": "recon",
+      "binary": "amass",
+      "risk": "medium",
+      "params": {
+        "domain": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "enum"
+        ],
+        [
+          "-d",
+          "{domain}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "gobuster_dir",
+      "description": "Authorized web content discovery with Gobuster",
+      "category": "web",
+      "binary": "gobuster",
+      "risk": "medium",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "wordlist": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "dir"
+        ],
+        [
+          "-u",
+          "{url}"
+        ],
+        [
+          "-w",
+          "{wordlist}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "nikto_scan",
+      "description": "Web server configuration and known-issue checks",
+      "category": "web",
+      "binary": "nikto",
+      "risk": "medium",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-h",
+          "{target}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "bbot_scan",
+      "description": "Event-driven recursive external attack-surface discovery; use only within an authorized scope",
+      "category": "recon",
+      "binary": "bbot",
+      "risk": "medium",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-t",
+          "{target}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "naabu_scan",
+      "description": "Fast TCP port discovery for hosts; feeds ProjectDiscovery pipelines",
+      "category": "recon",
+      "binary": "naabu",
+      "risk": "medium",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "ports": {},
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-host",
+          "{target}"
+        ],
+        [
+          "-p",
+          "{ports}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "whatweb_fingerprint",
+      "description": "Deep web technology and server fingerprinting",
+      "category": "recon",
+      "binary": "whatweb",
+      "risk": "low",
+      "params": {
+        "target": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "{flags}"
+        ],
+        [
+          "{target}"
+        ]
+      ]
+    },
+    {
+      "name": "uncover_search",
+      "description": "Search configured internet-wide engines for exposed hosts",
+      "category": "recon",
+      "binary": "uncover",
+      "risk": "medium",
+      "params": {
+        "query": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-q",
+          "{query}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "gowitness_screenshot",
+      "description": "Capture a visual screenshot of a reachable web URL",
+      "category": "recon",
+      "binary": "gowitness",
+      "risk": "low",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "scan",
+          "single",
+          "--url",
+          "{url}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "arjun_params",
+      "description": "Discover hidden HTTP parameters on an authorized URL",
+      "category": "recon",
+      "binary": "arjun",
+      "risk": "medium",
+      "params": {
+        "url": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-u",
+          "{url}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    },
+    {
+      "name": "asnmap_enum",
+      "description": "Map an organization/domain to ASN and routed CIDR ranges",
+      "category": "recon",
+      "binary": "asnmap",
+      "risk": "low",
+      "params": {
+        "domain": {
+          "required": true
+        },
+        "flags": {
+          "type": "args"
+        }
+      },
+      "argv_groups": [
+        [
+          "-d",
+          "{domain}"
+        ],
+        [
+          "{flags}"
+        ]
+      ]
+    }
+  ]
+}

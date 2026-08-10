@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "owned_skill_source": ".claude/skills",
+  "owned_skill_destination": ".agents/skills",
+  "shared_resources": ["kb", "schemas", "scripts/misc/session_checkpoint.py"],
+  "excluded_runtime_paths": ["cases", "exports", "notes", "reports", "data/knowledge"],
+  "identical_files": [
+    [".codex/AGENTS.md", "codex-files/codex-config-bundle/AGENTS.md", "codex-files/codex-config-bundle/instructions.txt"]
+  ],
+  "translated_documents": [
+    {
+      "files": ["AGENTS.md", ".codex/AGENTS.md"],
+      "reason": "Claude and Codex use different instruction entry points, but both must route to shared KB, case, checkpoint, and evidence conventions."
+    }
+  ],
+  "required_codex_mcp_servers": ["hunter_tools", "knowledge_database"]
+}

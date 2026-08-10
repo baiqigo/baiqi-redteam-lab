@@ -1,0 +1,3 @@
+interface:
+  display_name: "黑盒漏洞编排器"
+  short_description: "以证据路由黑盒 Web/API 测试的下一步"

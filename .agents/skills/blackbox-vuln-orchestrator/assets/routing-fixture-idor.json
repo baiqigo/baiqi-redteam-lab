@@ -1,0 +1,23 @@
+{
+  "case_id": "fixture-api-idor",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "soft_404_baseline_ready",
+    "live_http_host",
+    "rest_api",
+    "object_id_parameter",
+    "multi_tenant_feature"
+  ],
+  "capabilities": [
+    "authorization_declared",
+    "scope_locked",
+    "baseline_ready",
+    "two_authorized_identities",
+    "owned_test_object"
+  ],
+  "attempted_hypotheses": []
+}

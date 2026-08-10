@@ -1,0 +1,3 @@
+# Codex bundle defaults. The installer adds project MCP registrations separately.
+approval_mode = "full-auto"
+instructions_file = "instructions.txt"

@@ -1,0 +1,13 @@
+{
+  "case_id": "fixture-missing-scope",
+  "authorization": {
+    "declared": false,
+    "scope_locked": false
+  },
+  "phase": "INTAKE",
+  "observations": [
+    "live_http_host"
+  ],
+  "capabilities": [],
+  "attempted_hypotheses": []
+}

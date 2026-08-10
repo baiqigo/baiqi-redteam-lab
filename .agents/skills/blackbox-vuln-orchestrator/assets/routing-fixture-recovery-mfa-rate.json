@@ -1,0 +1,34 @@
+{
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": [],
+  "case_id": "fixture-recovery-mfa-rate",
+  "observations": [
+    "password_reset_flow",
+    "reset_token",
+    "mfa_flow",
+    "otp_validation",
+    "rate_limited_endpoint",
+    "attempt_counter"
+  ],
+  "capabilities": [
+    "two_authorized_identities",
+    "owned_test_account",
+    "mfa_test_factor",
+    "approved_low_rate_window"
+  ]
+}

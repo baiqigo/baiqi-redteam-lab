@@ -1,0 +1,22 @@
+{
+  "case_id": "synthetic-business-data-ready",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "paywall_gate",
+    "database_backup",
+    "api_key_hint"
+  ],
+  "capabilities": [
+    "owned_test_account",
+    "payment_sandbox",
+    "controlled_content_canary",
+    "asset_ownership_confirmed",
+    "readonly_artifact_scope",
+    "controlled_cloud_canary"
+  ],
+  "attempted_hypotheses": []
+}

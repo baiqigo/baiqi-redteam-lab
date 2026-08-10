@@ -1,0 +1,6 @@
+interface:
+  display_name: "Path Traversal"
+  short_description: "验证受控文件路径与根目录边界"
+  default_prompt: "Use $hunt-path-traversal to plan an evidence-gated path-traversal validation with controlled marker files."
+policy:
+  allow_implicit_invocation: true

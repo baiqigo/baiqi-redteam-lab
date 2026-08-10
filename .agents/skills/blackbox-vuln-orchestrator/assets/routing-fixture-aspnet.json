@@ -1,0 +1,29 @@
+{
+  "case_id": "fixture-aspnet",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "aspnet_marker",
+    "iis_marker",
+    "viewstate",
+    "aspx_endpoint"
+  ],
+  "capabilities": [
+    "baseline_ready"
+  ],
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": []
+}

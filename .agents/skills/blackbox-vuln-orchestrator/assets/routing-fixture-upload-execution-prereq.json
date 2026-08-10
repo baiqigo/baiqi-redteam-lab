@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-upload-execution-prereq",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "file_upload",
+    "upload_execution_candidate",
+    "upload_path_disclosed"
+  ],
+  "capabilities": [
+    "owned_test_account"
+  ],
+  "attempted_hypotheses": []
+}

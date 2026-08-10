@@ -1,0 +1,21 @@
+{
+  "case_id": "synthetic-client-crypto-xs",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "web_crypto_api",
+    "signature_in_browser",
+    "xs_leak_hint",
+    "cross_origin_frame"
+  ],
+  "capabilities": [
+    "owned_test_account",
+    "browser_session_available",
+    "two_authorized_identities",
+    "controlled_callback_domain"
+  ],
+  "attempted_hypotheses": []
+}

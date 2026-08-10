@@ -1,0 +1,22 @@
+{
+  "case_id": "fixture-session-oauth",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "session_cookie",
+    "logout_flow",
+    "oauth_flow",
+    "callback_endpoint",
+    "pkce"
+  ],
+  "capabilities": [
+    "browser_session_available",
+    "two_authorized_identities",
+    "owned_test_account",
+    "controlled_callback_domain"
+  ],
+  "attempted_hypotheses": []
+}

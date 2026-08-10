@@ -1,0 +1,21 @@
+{
+  "case_id": "synthetic-request-signature",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "api_signature_header",
+    "canonical_request_hint",
+    "timestamp_header",
+    "nonce_header"
+  ],
+  "capabilities": [
+    "owned_test_account",
+    "controlled_api_client",
+    "server_audit_available",
+    "safe_test_data"
+  ],
+  "attempted_hypotheses": []
+}

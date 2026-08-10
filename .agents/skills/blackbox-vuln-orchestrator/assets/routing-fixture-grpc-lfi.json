@@ -1,0 +1,19 @@
+{
+  "case_id": "fixture-grpc-lfi",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "grpc_web",
+    "grpc_gateway",
+    "file_path_input",
+    "download_parameter"
+  ],
+  "capabilities": [
+    "request_baseline",
+    "owned_test_file_fixture"
+  ],
+  "attempted_hypotheses": []
+}

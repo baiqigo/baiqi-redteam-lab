@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.dev/schemas/session-bootstrap-v1.schema.json",
+  "title": "OpenTgtyLab Session Bootstrap v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "session_epoch", "case_id", "case_revision", "case_state_hash", "lab_context", "objective", "scope", "worker_policy", "evidence_policy", "required_skill_ids"],
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "session_epoch": {"type": "integer", "minimum": 1},
+    "case_id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "case_revision": {"type": "integer", "minimum": 0},
+    "case_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "lab_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "scope_ref"],
+      "properties": {
+        "type": {"enum": ["ctf", "lab", "training"]},
+        "scope_ref": {"type": "string", "minLength": 1},
+        "authorization_ref": {"type": "string"}
+      }
+    },
+    "objective": {"type": "object"},
+    "scope": {"type": "object"},
+    "worker_policy": {"type": "object"},
+    "evidence_policy": {"type": "object"},
+    "current_plan_ref": {"type": "string"},
+    "assigned_task": {"type": "object"},
+    "required_skill_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "required_skill_digests": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+  }
+}

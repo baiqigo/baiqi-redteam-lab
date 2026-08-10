@@ -1,0 +1,6 @@
+interface:
+  display_name: "Paywall Entitlement"
+  short_description: "以证据门控的黑盒专项验证流程"
+  default_prompt: "Use $hunt-paywall-entitlement to plan an evidence-gated, authorized validation path."
+policy:
+  allow_implicit_invocation: true

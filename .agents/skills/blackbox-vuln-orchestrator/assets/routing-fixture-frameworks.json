@@ -1,0 +1,20 @@
+{
+  "case_id": "fixture-frameworks",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "nextjs_marker",
+    "next_build_id",
+    "springboot_marker",
+    "actuator_endpoint",
+    "laravel_marker",
+    "signed_url"
+  ],
+  "capabilities": [
+    "baseline_ready"
+  ],
+  "attempted_hypotheses": []
+}

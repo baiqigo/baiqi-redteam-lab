@@ -1,0 +1,12 @@
+[project]
+name = "kali-docker-tools-mcp"
+version = "0.1.0"
+description = "Auditable MCP bridge for authorized security tools in a Dockerized Kali container"
+license = "GPL-3.0-only"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.20,<1.29",
+]
+
+[tool.uv]
+package = false
