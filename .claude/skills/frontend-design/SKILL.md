@@ -7,7 +7,6 @@ description: >-
   create a responsive layout, implement frontend design patterns, or
   improve AI-generated UI quality with design-system-level controls.
 license: Apache-2.0
-compatibility: "No special requirements"
 metadata:
   author: terminal-skills
   version: "1.0.0"
@@ -18,6 +17,7 @@ metadata:
     - "Create dashboard layouts with data visualization and navigation"
     - "Build responsive, accessible UI components with clean styling"
   agents: [claude-code, openai-codex, gemini-cli, cursor]
+  compatibility: "No special requirements"
 ---
 
 # Frontend Design

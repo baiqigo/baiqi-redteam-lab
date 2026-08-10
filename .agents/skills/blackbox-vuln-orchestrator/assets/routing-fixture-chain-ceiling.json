@@ -1,0 +1,29 @@
+{
+  "case_id": "fixture-chain-ceiling",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "WAIT_FOR_NEW_SIGNAL",
+  "observations": [
+    "confirmed_primitive",
+    "ssrf_confirmed",
+    "source_read"
+  ],
+  "capabilities": [
+    "evidence_saved"
+  ],
+  "attempted_hypotheses": [
+    {
+      "id": "ssrf",
+      "result": "PROVEN",
+      "reason": "controlled callback confirms fetch"
+    },
+    {
+      "id": "rce-via-config-consumer",
+      "result": "DISPROVEN",
+      "reason": "no confirmed consumer/execution boundary",
+      "reopen_if": "a controlled consumer or explicit execution interface is evidenced"
+    }
+  ]
+}

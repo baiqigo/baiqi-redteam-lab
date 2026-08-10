@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mass Assignment"
+  short_description: "验证 API 批量赋值与字段 allowlist 边界"
+  default_prompt: "Use $hunt-mass-assignment to plan an evidence-gated, authorized mass-assignment validation."
+policy:
+  allow_implicit_invocation: true

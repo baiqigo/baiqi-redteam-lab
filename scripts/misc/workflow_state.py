@@ -231,6 +231,10 @@ def _ensure_orchestrator_defaults(state):
     state.setdefault("attack_queue", [])
     state.setdefault("learning_updates", [])
     state.setdefault("report_path", "")
+    state.setdefault("supervisor", {})
+    state.setdefault("blackboard", {})
+    state.setdefault("retrieval", {})
+    state.setdefault("proof_materializations", [])
     return state
 
 
@@ -329,6 +333,8 @@ def materialize_events(events: list[dict[str, Any]]) -> dict[str, Any]:
             state["hypotheses"].append(deepcopy(payload["hypothesis"]))
         elif event_type == "policy.changed":
             state["policy"] = deepcopy(payload["policy"])
+        elif event_type == "objective.updated":
+            state["objective"] = deepcopy(payload.get("objective", payload))
         elif event_type == "decision.recorded":
             state["decisions"].append(deepcopy(payload["decision"]))
         elif event_type == "tool_run.recorded":
@@ -423,6 +429,16 @@ def materialize_events(events: list[dict[str, Any]]) -> dict[str, Any]:
             state["orchestrator"]["current_stage"] = "complete"
             if payload.get("complete"):
                 state["status"] = "complete"
+        elif event_type == "supervisor.updated":
+            state["supervisor"] = deepcopy(payload.get("supervisor", payload))
+        elif event_type == "blackboard.updated":
+            state["blackboard"] = deepcopy(payload.get("blackboard", payload))
+        elif event_type == "retrieval.completed":
+            state["retrieval"] = deepcopy(payload.get("retrieval", payload))
+        elif event_type == "proof.materialized":
+            materialization = deepcopy(payload.get("proof_materialization", payload))
+            state["proof_materializations"].append(materialization)
+            state["last_proof_materialization"] = materialization
         else:
             handled = False
 

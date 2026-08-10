@@ -1,0 +1,19 @@
+{
+  "case_id": "fixture-spa-shadow",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "SURFACE_MODELED",
+  "observations": [
+    "javascript_bundle",
+    "xhr_fetch",
+    "api_version_path",
+    "swagger_openapi"
+  ],
+  "capabilities": [
+    "browser_session_available",
+    "baseline_ready"
+  ],
+  "attempted_hypotheses": []
+}

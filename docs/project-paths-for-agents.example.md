@@ -31,7 +31,7 @@
 - 全局 Agent Skills：`C:\Users\Administrator\.agents\skills`
 - Open-tgtylab 项目 Codex 配置：`D:\Open-tgtylab\.codex\config.toml`
 - Open-tgtylab 项目 MCP 配置：`D:\Open-tgtylab\.mcp.json`
-- Open-tgtylab 项目 Skills：`D:\Open-tgtylab\.codex\skills`
+- Open-tgtylab 项目 Skills：`D:\Open-tgtylab\.agents\skills`
 - 当前 Hunter Case：`D:\Open-tgtylab\cases\hunter-skill\state.json`
 - 当前架构设计笔记：`D:\Open-tgtylab\notes\hunter-unified-ctf-reverse-pentest-workflow.md`
 

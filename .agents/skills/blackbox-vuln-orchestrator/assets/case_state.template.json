@@ -1,0 +1,16 @@
+{
+  "case_id": "example-authorized-api",
+  "authorization": {"declared": true, "scope_locked": true, "note": "Replace with the user-approved scope statement."},
+  "phase": "BASELINE_READY",
+  "observations": ["soft_404_baseline_ready", "live_http_host", "javascript_bundle", "xhr_fetch"],
+  "capabilities": ["authorization_declared", "scope_locked", "browser_session_available", "baseline_ready"],
+  "surface": {
+    "hosts": ["https://target.example"],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": []
+}

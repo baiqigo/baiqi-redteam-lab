@@ -16,6 +16,28 @@ HUNTER_REPO = "https://github.com/GeniusHu-tgty/Hunter.git"
 DEFAULT_HUNTER_DIR = Path.home() / ".agents" / "skills" / "hunter"
 
 
+def resolve_hunter_python(
+    hunter_dir: Path,
+    explicit: str | None = None,
+) -> str:
+    """Prefer Hunter's venv, while preserving explicit interpreter overrides."""
+    candidates: list[str] = []
+    if explicit:
+        candidates.append(explicit)
+    env_python = os.environ.get("HUNTER_TOOLS_PYTHON", "").strip()
+    if env_python:
+        candidates.append(env_python)
+    candidates.append(
+        str(hunter_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+    )
+    candidates.append(sys.executable)
+    for candidate in candidates:
+        path = Path(candidate).expanduser()
+        if path.is_file():
+            return str(path.resolve())
+    return str(Path(candidates[-1]).expanduser())
+
+
 def result_failed(result: Mapping[str, Any]) -> bool:
     status = result.get("status")
     if status == "error":
@@ -45,7 +67,7 @@ class HunterToolsManager:
     def __init__(self, root: Path, hunter_dir: Path = DEFAULT_HUNTER_DIR, python: str | None = None):
         self.root = Path(root).expanduser().resolve()
         self.hunter_dir = Path(hunter_dir).expanduser().resolve()
-        self.python = str(Path(python).resolve()) if python and Path(python).exists() else (python or sys.executable)
+        self.python = resolve_hunter_python(self.hunter_dir, python)
         self.entrypoint = self.hunter_dir / "mcp_server.py"
 
     def _git(self, *args: str) -> subprocess.CompletedProcess[str]:
@@ -126,8 +148,7 @@ class HunterToolsManager:
 
 
 def main() -> int:
-    parser=argparse.ArgumentParser(); parser.add_argument("action",choices=["install","update","configure","doctor","status"])
-    parser.add_argument("--root",default=str(Path(__file__).resolve().parents[2])); parser.add_argument("--hunter-dir",default=str(DEFAULT_HUNTER_DIR)); parser.add_argument("--python",default=sys.executable); parser.add_argument("--global-codex",action="store_true")
+    parser=argparse.ArgumentParser(); parser.add_argument("action",choices=["install","update","configure","doctor","status"]); parser.add_argument("--root",default=str(Path(__file__).resolve().parents[2])); parser.add_argument("--hunter-dir",default=str(DEFAULT_HUNTER_DIR)); parser.add_argument("--python",default=None); parser.add_argument("--global-codex",action="store_true")
     args=parser.parse_args(); manager=HunterToolsManager(Path(args.root),Path(args.hunter_dir),args.python)
     if args.action in {"install","update"}:
         result=manager.install_or_update();

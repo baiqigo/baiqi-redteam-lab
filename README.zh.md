@@ -4,11 +4,11 @@
 
 > 一键部署的安全研究工作台（OpenTgtyLab + Hunter）
 
-150+ MCP 工具 · 208 篇知识库 · 15 条自动化流水线 · 12 个 CVE 扫描器 · 9 个逆向工具
+300+ MCP 工具 · 208 篇知识库 · 15 条自动化流水线 · 12 个 CVE 扫描器 · 9 个逆向工具
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-red.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-blue.svg)]()
-[![MCP Tools](https://img.shields.io/badge/MCP_Tools-150+-9cf.svg)]()
+[![MCP Tools](https://img.shields.io/badge/MCP_Tools-300%2B-9cf.svg)]()
 [![Knowledge Base](https://img.shields.io/badge/KB-208%20Articles-brightgreen.svg)]()
 [![Pipelines](https://img.shields.io/badge/CTF_Pipelines-15-orange.svg)]()
 
@@ -50,11 +50,11 @@ AI 会自动读取 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你�
 
 ## 这是什么
 
-**OpenTgtyLab** 是安全研究工作台，**Hunter** 是它的 Web/API 评估引擎。两个仓库**本是一体**——OpenTgtyLab 提供工作台、知识库、Agent 协议和逆向工具；Hunter 提供 MCP 安全评估框架（179 个核心工具，含 12 个 CVE 专用扫描器）。
+**OpenTgtyLab** 是安全研究工作台，**Hunter** 是它的 Web/API 评估引擎。两个仓库**本是一体**——OpenTgtyLab 提供工作台、知识库、Agent 协议和逆向工具；Hunter 提供 MCP 安全评估框架；当前检出的集成版本注册 303 个工具，合同最低要求 198 个，含 12 个 CVE 专用扫描器。
 
 ## 特性
 
-- 🔧 150+ MCP 自动化工具（PE 逆向 / Android / CTF / 加密 / 调试）
+- 🌐 Web-first MCP 自动化工具（Hunter / Burp / Chrome / Kali Docker）；当前 Hunter 注册 303 个工具，数量由验证脚本动态确认
 - 🎯 12 个 CVE 专用扫描器（PAN-OS / IngressNightmare / Druid SSRF / Ivanti Sentry / MSSQL2025 / Redis UAF / Next.js SXSS / CSWSH / Cloudflare ACME / Aruba XXE / DOMPurify / Linux LPE）——全部走 RequestBroker、证据优先、只做安全探测
 - 📚 208 篇技术知识库（Web / APK / PE / 密码学 / 游戏安全）
 - 🔄 15 条 CTF 流水线（全链路 / 24h 无人值守 / 攻击路由 / 专项攻击）
@@ -63,12 +63,29 @@ AI 会自动读取 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你�
 - 💾 自动备份现有配置
 - 🎭 增强版 Agent 协议——演习场景框架 + 身份层逻辑 + `tgty` 验证器，模型无关（任何后端模型可用）
 
+## Docker/Kali MCP
+
+工作区现在提供 `kali_docker_tools` MCP，直接控制已经运行的 `kali-tools` 容器，适合网络探测、Web CLI、Recon、Forensics 和容器内逆向命令行工具。它通过 Docker `exec` 的 argv 调用，不把用户参数拼接进宿主机 shell。
+
+常用入口：
+
+```text
+kali_healthcheck()
+kali_tool_catalog(category="recon")
+kali_installed_tools(["nmap_scan", "httpx_probe", "nuclei_scan"])
+kali_run("nmap_scan", {"target": "...", "ports": "80,443", "flags": "-sV"})
+kali_upload("samples/input.bin", "/tmp/input.bin")
+kali_download("/tmp/result.json", "exports/<case>/result.json")
+```
+
+`shell_exec`、`python_exec`、Metasploit exploit、Hydra、John、Hashcat 和 Weevely 等高风险入口默认关闭；仅在授权隔离环境中显式设置 `KALI_DOCKER_ALLOW_HIGH_RISK=1` 才会启用。完整的保留/删减/迁移决策见 [`docs/tooling-inventory.md`](docs/tooling-inventory.md)。
+
 ## 两个项目如何连接
 
 | 约定 | 连接方式 |
 |---|---|
 | Hunter → `~/.agents/skills/hunter` | OpenTgtyLab 的 `.mcp.json` 从这里启动 `hunter_tools` |
-| `OPEN_TGTYLAB_ROOT` 环境变量 | Hunter 在 OpenTgtyLab 里找 `reverse_lab_tools`（105 个逆向工具） |
+| `OPEN_TGTYLAB_ROOT` 环境变量 | Hunter 绑定当前工作区，并将可用的 `reverse_lab_tools` 逆向工具以 `re_*` 合并；不单独启动第二个 server |
 | `mcp>=1.20,<1.29` | 共用 MCP SDK 版本（新版移除了 `mcp.server.fastmcp`） |
 | `~/hunter-bin/` | 共用外部扫描器（nuclei / dalfox / sqlmap） |
 
@@ -103,7 +120,10 @@ kb/
 | **OS** | Windows 10/11 / macOS 12+ / Linux | WSL 自动检测 |
 | **Python** | 3.11+ | MCP 工具运行时 |
 | **Git** | 任意 | clone 项目 |
-| **mcp** | 1.20-1.28 | Python MCP SDK（自动安装） |
+| **mcp** | 1.20-1.28 | Hunter/Kali 环境使用的 Python MCP SDK |
+| **uv / Node.js** | 当前版本 | Hunter、Burp、Chrome 的 MCP 进程运行器 |
+| **Burp Suite** | 本机 | `burp_mcp` 连接 `127.0.0.1:9876` |
+| **Google Chrome + MCP 扩展** | 本机 | `chrome_mcp` 浏览器调试桥 |
 
 | AI 工具 | 状态 |
 |---------|------|
@@ -112,9 +132,20 @@ kb/
 | Hermes | ✅ 完整支持 |
 | OpenCode | ✅ 完整支持 |
 
+## Web 优先 MCP 栈
+
+默认启动四个协同服务器：
+
+- `hunter_tools`：Web/API 工作流、知识库路由、case、证明计划和证据。
+- `burp_mcp`：Burp 抓包、HTTP/2、历史、Repeater/Intruder 和 WebSocket。
+- `chrome_mcp`：Chrome DOM/JS/Console/Network、截图和性能调试。
+- `kali_docker_tools`：在 `kali-tools` 容器中执行 argv 安全的 Nmap/Nuclei/ffuf/sqlmap/Subfinder/HTTPX/Katana 等 CLI。
+
+Burp 和 Chrome 必须留在宿主机，因为它们依赖 UI、浏览器 profile、扩展和调试协议；Kali 只承载无界面 CLI。精确清单见 [`docs/tooling-inventory.md`](docs/tooling-inventory.md)。
+
 ## Hunter MCP 协同
 
-OpenTgtyLab 与 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 是一体。Hunter 通过 `hunter_tools` 暴露 **179 个核心 MCP 工具**，包括：
+OpenTgtyLab 与 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 是一体。当前集成通过 `hunter_tools` 注册 **303 个 MCP 工具**，合同最低为 198 个，具体数量以验证脚本为准，包括：
 
 - JavaScript 拆包、保守去混淆、API/路由提取、签名重建、JSHook 交接计划
 - 加密持久化攻击会话、断点续跑、授权范围请求、证据门控的后渗透规划
@@ -136,12 +167,13 @@ open-tgtylab/
 │       └── system-prompt.md       系统提示词
 ├── tools/
 │   ├── ctf-website/               CTF 工具 + 字典 + payload
-│   ├── skills/mcp/                MCP Server（150+ 工具）
+│   ├── skills/mcp/                本地 MCP 源码（Web-first + 可选逆向）
 │   ├── common/                    Ghidra（自动下载）
 │   ├── windows/                   x64dbg/DiE/PE-bear/Procmon（自动下载）
 │   └── android/                   apktool/jadx（自动下载）
 ├── kb/                            知识库（208 篇）
 ├── .claude/                       Claude Code 配置 + 流水线 + skills
+├── .codex/                        Codex 配置 + 项目 skills
 ├── AGENTS.md                      Agent 协议
 └── AI-USAGE.md                    任务路由
 ```
@@ -156,7 +188,7 @@ open-tgtylab/
 
 ## 相关项目
 
-- [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first 安全评估框架（179 个核心工具，12 个 CVE 扫描器，RequestBroker 统一出口）
+- [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first 安全评估框架（工具数量由验证脚本动态确认，12 个 CVE 扫描器，RequestBroker 统一出口）
 
 ## 许可
 
@@ -170,12 +202,12 @@ GPL-3.0-only. 详见 [LICENSE](LICENSE)。
 
 ## Hunter MCP 协同
 
-OpenTgtyLab 通过唯一完整 MCP 名称 `hunter_tools` 接入独立的 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 仓库，共享 case state、项目知识库、evidence、notes 与 reports，同时保持和 `reverse_lab_tools` 的职责边界。
+OpenTgtyLab 通过唯一完整 MCP 名称 `hunter_tools` 接入独立的 [Hunter](https://github.com/GeniusHu-tgty/Hunter) 仓库，共享 case state、项目知识库、evidence、notes 与 reports；逆向源码保留但不单独默认启动，Hunter 会按 `re_*` 合并可用能力。
 
 详见 `docs/hunter-tools-integration.md`，验证命令：
 
 ```bash
-python scripts/misc/verify_hunter_tools_integration.py
+uv run --project "${HOME}/.agents/skills/hunter" --with pyyaml python scripts/misc/verify_hunter_tools_integration.py
 ```
 
 ### Integration v2 管理命令

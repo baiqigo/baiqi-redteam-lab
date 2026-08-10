@@ -1,0 +1,23 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1",
+  "kind": "SkillManifest",
+  "metadata": {"id": "web.recon", "version": "1.0.0", "title": "Web Recon", "description": "Map target technologies, routes, and observable interfaces into typed case observations.", "owners": ["open-tgtylab"], "tags": ["recon", "web"], "license": "project", "sourceRefs": [".claude/workflows/ctf-attack-recon.js"]},
+  "capabilities": [{"id": "web.recon.surface", "lane": "web", "phase": "map", "priority": 100, "synonyms": ["fingerprint", "route-discovery"], "requires": [], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": ["target", "scope"], "optional": ["known_assets", "known_signals"], "sensitive": []},
+  "preconditions": [{"id": "target-in-scope", "field": "scope.target_allowed", "operator": "equals", "value": true, "severity": "block", "evidenceRequired": false}],
+  "allowedTools": [{"id": "http.observe", "mode": "network", "bindings": {"claude-code": "hunter_tools", "codex": "hunter_tools", "opencode": "hunter_tools", "generic": "http-probe"}, "maxCalls": 50}],
+  "procedure": [
+    {"stepId": "baseline", "action": "Record a bounded baseline response and technology signals for each scoped entry point.", "completion": "Every entry point has status, headers, redirect chain, and provenance.", "toolRefs": ["http.observe"], "timeoutSeconds": 120, "retryLimit": 1},
+    {"stepId": "surface", "action": "Extract routes, scripts, API descriptions, forms, and observable parameters from collected artifacts.", "completion": "Every discovered route is normalized, deduplicated, and linked to its source artifact.", "toolRefs": ["http.observe"], "timeoutSeconds": 180, "retryLimit": 0},
+    {"stepId": "emit", "action": "Return typed technology, endpoint, parameter, and blocker observations.", "completion": "The terminal result validates and every observation has a source run and evidence reference.", "toolRefs": [], "timeoutSeconds": 30, "retryLimit": 0}
+  ],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["http_trace", "route_map", "technology_profile"]},
+  "evidence": {"required": ["baseline-response", "route-source"], "redaction": "Redact credentials and session values; retain structure and hashes.", "sha256": true},
+  "stopConditions": [{"id": "surface-mapped", "field": "result.surface_complete", "operator": "equals", "value": true, "status": "DONE"}],
+  "graph": {"consumes": ["Target", "Asset"], "produces": ["Technology", "Endpoint", "Observation"], "relations": ["OBSERVED_ON", "OBSERVABLE_VIA", "APPLICABLE_TO"]},
+  "compatibleWorkers": [
+    {"cli": "claude-code", "adapterVersion": "1", "entrypoint": "ctf-attack-recon", "promptRef": "procedure.md"},
+    {"cli": "codex", "adapterVersion": "1", "entrypoint": "ctf-attack-recon", "promptRef": "procedure.md"},
+    {"cli": "generic", "adapterVersion": "1", "entrypoint": "web-recon", "promptRef": "procedure.md"}
+  ]
+}

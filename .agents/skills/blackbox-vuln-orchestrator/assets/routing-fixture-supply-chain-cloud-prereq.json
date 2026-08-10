@@ -1,0 +1,19 @@
+{
+  "case_id": "synthetic-supply-chain-cloud-prereq",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "package_manifest",
+    "internal_package_name",
+    "terraform_state",
+    "serverless_endpoint"
+  ],
+  "capabilities": [
+    "asset_ownership_confirmed",
+    "owned_test_account"
+  ],
+  "attempted_hypotheses": []
+}

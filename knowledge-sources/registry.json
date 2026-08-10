@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Declarative external security knowledge source registry (post-recon reference only)",
+  "sources": [
+    {
+      "source_id": "owasp-cheat-sheets",
+      "kind": "github_markdown",
+      "repository": "OWASP/CheatSheetSeries",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": ["cheatsheets/*.md"],
+      "categories": ["web", "backend", "frontend", "authentication", "authorization", "cloud", "api"],
+      "max_files": 300,
+      "max_bytes": 12000000
+    },
+    {
+      "source_id": "payloads-all-the-things",
+      "kind": "github_markdown",
+      "repository": "swisskyrepo/PayloadsAllTheThings",
+      "ref": "master",
+      "license": "MIT",
+      "mode": "full_text",
+      "parser": "payload_markdown",
+      "include": ["**/*.md"],
+      "categories": ["sqli", "xss", "ssrf", "xxe", "ssti", "upload", "cors", "waf", "api", "business_logic"],
+      "max_files": 500,
+      "max_bytes": 30000000
+    },
+    {
+      "source_id": "nuclei-templates",
+      "kind": "github_yaml",
+      "repository": "projectdiscovery/nuclei-templates",
+      "ref": "main",
+      "license": "MIT",
+      "mode": "structured",
+      "parser": "nuclei_yaml",
+      "include": ["http/cves/**/*.yaml", "http/exposures/**/*.yaml", "http/exposed-panels/**/*.yaml"],
+      "categories": ["cve", "exposure", "cloud", "middleware", "web"],
+      "max_files": 3000,
+      "max_bytes": 30000000
+    },
+    {
+      "source_id": "wafw00f-signatures",
+      "kind": "github_python",
+      "repository": "EnableSecurity/wafw00f",
+      "ref": "master",
+      "license": "BSD-3-Clause",
+      "mode": "structured",
+      "parser": "wafw00f_python",
+      "include": ["wafw00f/plugins/*.py"],
+      "categories": ["waf", "fingerprint", "headers", "response_markers"],
+      "max_files": 300,
+      "max_bytes": 5000000
+    },
+    {
+      "source_id": "vulnerability-wiki-poc",
+      "kind": "github_markdown",
+      "repository": "SourByte05/Vulnerability-Wiki-PoC",
+      "ref": "main",
+      "license": "unverified",
+      "mode": "full_text",
+      "parser": "vulnerability_wiki_markdown",
+      "include": ["2024/**/*.md", "2025/**/*.md", "2026/**/*.md"],
+      "categories": ["1day", "cve", "poc", "sqli", "rce", "upload", "ssrf", "xxe", "deserialization", "auth_bypass"],
+      "max_files": 1200,
+      "max_bytes": 50000000
+    },
+    {
+      "source_id": "secknowledge",
+      "kind": "github_markdown",
+      "repository": "Pa55w0rd/secknowledge-skill",
+      "ref": "main",
+      "license": "unverified",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": ["SKILL.md", "references/**/*.md"],
+      "categories": ["web", "sqli", "xss", "ssrf", "xxe", "rce", "upload", "auth", "waf", "methodology"],
+      "max_files": 100,
+      "max_bytes": 12000000
+    },
+    {
+      "source_id": "owasp-api-security",
+      "kind": "github_markdown",
+      "repository": "OWASP/API-Security",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": [
+        "editions/2019/en/*.md",
+        "editions/2023/en/*.md",
+        "editions/*/en/*.md"
+      ],
+      "categories": ["api", "bola", "bfla", "mass_assignment", "ssrf", "authorization", "authentication"],
+      "max_files": 120,
+      "max_bytes": 8000000
+    },
+    {
+      "source_id": "owasp-wstg",
+      "kind": "github_markdown",
+      "repository": "OWASP/wstg",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": [
+        "document/4-Web_Application_Security_Testing/**/*.md",
+        "checklists/checklist.md"
+      ],
+      "categories": ["web", "methodology", "authentication", "authorization", "api", "upload", "session"],
+      "max_files": 250,
+      "max_bytes": 20000000
+    },
+    {
+      "source_id": "owasp-asvs",
+      "kind": "github_markdown",
+      "repository": "OWASP/ASVS",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": ["5.0/en/*.md", "5.0/en/**/*.md"],
+      "categories": ["web", "api", "authentication", "authorization", "session", "upload", "verification"],
+      "max_files": 120,
+      "max_bytes": 15000000
+    },
+    {
+      "source_id": "stratus-red-team",
+      "kind": "github_markdown",
+      "repository": "DataDog/stratus-red-team",
+      "ref": "main",
+      "license": "Apache-2.0",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": ["docs/attack-techniques/**/*.md"],
+      "categories": ["cloud", "aws", "azure", "gcp", "kubernetes", "iam", "persistence"],
+      "max_files": 400,
+      "max_bytes": 15000000
+    },
+    {
+      "source_id": "vulhub",
+      "kind": "github_markdown",
+      "repository": "vulhub/vulhub",
+      "ref": "master",
+      "license": "MIT",
+      "mode": "full_text",
+      "parser": "markdown",
+      "include": ["**/README.md", "**/README.zh-cn.md"],
+      "categories": ["cve", "poc", "middleware", "java", "rce", "deserialization", "sqli", "ssrf"],
+      "max_files": 1200,
+      "max_bytes": 40000000
+    },
+    {
+      "source_id": "afrog-pocs",
+      "kind": "github_yaml",
+      "repository": "zan8in/afrog-pocs",
+      "ref": "main",
+      "license": "MIT",
+      "mode": "structured",
+      "parser": "nuclei_yaml",
+      "include": ["**/*.yaml", "**/*.yml"],
+      "categories": ["cve", "cnvd", "poc", "middleware", "exposure", "web", "fingerprint"],
+      "max_files": 1200,
+      "max_bytes": 30000000
+    }
+  ],
+  "cut_from_active_ingest": [
+    "bounty-hunter-china — metadata_only link farm, low embedding density",
+    "redteam-blueteam-hw — tool catalog, not post-recon technique KB",
+    "all-defense-tool — tool catalog README only",
+    "blue-team-notes — defensive thin notes, wrong role for attack recommend",
+    "github-advisories / cve-list-v5 — huge structured feeds; keep for later dedicated ingest, not this batch",
+    "hacktricks — CC-BY-NC, private-only; skip redistrib/embed batch",
+    "awesome-poc / peiqi — license/overlap with vulhub+afrog+wiki-poc",
+    "hackingthe-cloud — LICENSE NOASSERTION until confirmed",
+    "jwt_tool / dvga / shieldfy checklist — niche or redundant vs OWASP API + payloads"
+  ],
+  "official_feeds": [
+    {"source_id": "nvd-cve", "url": "https://services.nvd.nist.gov/rest/json/cves/2.0", "parser": "nvd_json", "categories": ["cve", "cvss", "cwe", "cpe"]},
+    {"source_id": "cisa-kev", "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "parser": "kev_json", "categories": ["cve", "kev", "exploitation_priority"]},
+    {"source_id": "epss", "url": "https://api.first.org/data/v1/epss", "parser": "epss_json", "categories": ["cve", "epss"]},
+    {"source_id": "osv", "url": "https://api.osv.dev/v1", "parser": "osv_json", "categories": ["osv", "package", "version"]}
+  ]
+}

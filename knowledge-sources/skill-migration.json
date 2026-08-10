@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "contract": "skill-migration-v1",
+  "status": "validated",
+  "strategy": "compact-protocol-plus-knowledge-records",
+  "skills": [
+    {
+      "skill_id": "hunt-sqli",
+      "source": {"path": ".claude/skills/hunt-sqli/SKILL.md", "sha256": "9b7e9dffe4e9a7eff025679a6916ec6bb2e459cd2965f53258a7bb60dee34767", "lines": 423},
+      "target": {"path": ".agents/skills/hunt-sqli/SKILL.md", "sha256": "1075fdb67c9c73e781ef6e7708ddba8b7cc77d6c6ff494d85b000ff6e1e73a24", "lines": 35},
+      "retain": ["Engagement Gate", "Trigger Signals", "Preconditions / Discovery", "Minimal Safe Validation", "Oracle / False Positives", "Stop / Evidence / Routing"],
+      "migrate": [{"record_set": "vulnerability", "source_sections": ["Autonomous Testing Priority", "Crown Jewel Targets", "Attack Surface Signals", "Common Root Causes", "Real Impact Examples", "Disclosed Report Citations", "Related Skills & Chains"]}, {"record_set": "payload_family", "source_sections": ["Payload & Detection Patterns"]}, {"record_set": "waf", "source_sections": ["Bypass Techniques"]}, {"record_set": "reportability", "source_sections": ["Gate 0 Validation"]}],
+      "knowledge_sources": ["payloads-all-the-things", "nuclei-templates", "owasp-cheat-sheets", "secknowledge"]
+    },
+    {
+      "skill_id": "hunt-xss",
+      "source": {"path": ".claude/skills/hunt-xss/SKILL.md", "sha256": "f3d5433b92ce73a0d01cead9a05268e201f06ec5beed55a2d8683000f1d3cd8b", "lines": 451},
+      "target": {"path": ".agents/skills/hunt-xss/SKILL.md", "sha256": "735b2cbb2e17214e69bb3710cae526b65dde1a4d6de7f022cd81dcdc8aa76f1e", "lines": 35},
+      "retain": ["Engagement Gate", "Trigger Signals", "Preconditions / Discovery", "Minimal Safe Validation", "Oracle / False Positives", "Stop / Evidence / Routing"],
+      "migrate": [{"record_set": "vulnerability", "source_sections": ["OOB-Or-It-Didn't-Happen Gate", "Attack Surface Signals", "Common Root Causes", "Real Impact Examples", "Chains & Compositions", "Related Skills & Chains"]}, {"record_set": "payload_family", "source_sections": ["Payload & Detection Patterns"]}, {"record_set": "waf", "source_sections": ["Bypass Techniques"]}, {"record_set": "reportability", "source_sections": ["Gate 0 Validation"]}],
+      "knowledge_sources": ["payloads-all-the-things", "nuclei-templates", "owasp-cheat-sheets", "secknowledge"]
+    },
+    {
+      "skill_id": "hunt-ssrf",
+      "source": {"path": ".claude/skills/hunt-ssrf/SKILL.md", "sha256": "59462331486c63c30053b41d17d3355f8867cc71e674a321793159471c3c80a9", "lines": 483},
+      "target": {"path": ".agents/skills/hunt-ssrf/SKILL.md", "sha256": "d6b33c14679426ec9b873dcb2235f5db862ab4f40fd0eab4f8f23da24be727fe", "lines": 35},
+      "retain": ["Engagement Gate", "Trigger Signals", "Preconditions / Discovery", "Minimal Safe Validation", "Oracle / False Positives", "Stop / Evidence / Routing"],
+      "migrate": [{"record_set": "vulnerability", "source_sections": ["OOB-Or-It-Didn't-Happen Gate", "Attack Surface Signals", "Cloud and Internal Service Context", "Related Skills & Chains"]}, {"record_set": "payload_family", "source_sections": ["Payload & Detection Patterns", "Protocol and Parser Variants"]}, {"record_set": "waf", "source_sections": ["Bypass Techniques", "False Positive Conditions"]}, {"record_set": "case", "source_sections": ["Callback Attribution", "Negative Controls"]}],
+      "knowledge_sources": ["payloads-all-the-things", "wafw00f-signatures", "nuclei-templates", "secknowledge"]
+    },
+    {
+      "skill_id": "hunt-rce",
+      "source": {"path": ".claude/skills/hunt-rce/SKILL.md", "sha256": "bde4afe53510129c59d48aa7a1510c9236bb565512b120a26abaea6ea6096f80", "lines": 495},
+      "target": {"path": ".agents/skills/hunt-rce/SKILL.md", "sha256": "7301bb73ac4731dfcd7375a30383a0d08337a0d7d179b8b75b86afcfb3acd941", "lines": 35},
+      "retain": ["Engagement Gate", "Trigger Signals", "Preconditions / Discovery", "Minimal Safe Validation", "Oracle / False Positives", "Stop / Evidence / Routing"],
+      "migrate": [{"record_set": "vulnerability", "source_sections": ["Attack Surface Signals", "Common Root Causes", "CVE Specific Probes", "Chains & Compositions"]}, {"record_set": "payload_family", "source_sections": ["Payload & Detection Patterns"]}, {"record_set": "waf", "source_sections": ["Bypass Techniques"]}, {"record_set": "case", "source_sections": ["OOB Confirmation", "Real Impact Examples"]}],
+      "knowledge_sources": ["vulnerability-wiki-poc", "nuclei-templates", "payloads-all-the-things", "secknowledge"]
+    },
+    {
+      "skill_id": "hunt-auth-bypass",
+      "source": {"path": ".claude/skills/hunt-auth-bypass/SKILL.md", "sha256": "d6a881f732f3fdcd41d9ed78dc5f1637bd9a5240378033b09328e56e4b918043", "lines": 447},
+      "target": {"path": ".agents/skills/hunt-auth-bypass/SKILL.md", "sha256": "1ccbd7a443b39a781f90d08f93c6bd452c945dae614303329fc788d53708ddd4", "lines": 35},
+      "retain": ["Engagement Gate", "Trigger Signals", "Preconditions / Discovery", "Minimal Safe Validation", "Oracle / False Positives", "Stop / Evidence / Routing"],
+      "migrate": [{"record_set": "vulnerability", "source_sections": ["SAML", "JWT", "OAuth/OIDC", "Legacy Endpoint Matrix", "Cross-Protocol Chains", "Disclosed Reports"]}, {"record_set": "payload_family", "source_sections": ["Detection and Validation Patterns"]}, {"record_set": "tool_mapping", "source_sections": ["Tooling and Reference Matrix"]}, {"record_set": "case", "source_sections": ["Identity Trust Boundary Methodology"]}],
+      "knowledge_sources": ["owasp-cheat-sheets", "github-advisories", "cve-list-v5", "secknowledge"]
+    },
+    {
+      "skill_id": "security-arsenal",
+      "source": {"path": ".claude/skills/security-arsenal/SKILL.md", "sha256": "a20f609fcfbaca84e71a268a9a819aa15f6b49490021d2a403581065f5e17189", "lines": 911},
+      "action": "retain_until_heading_migration",
+      "migrate_record_sets": ["payload_family", "waf", "tool_mapping", "reportability", "case"],
+      "knowledge_sources": ["payloads-all-the-things", "wafw00f-signatures", "all-defense-tool", "nuclei-templates", "secknowledge"]
+    },
+    {
+      "skill_id": "secknowledge-skill",
+      "source": {"path": ".claude/skills/secknowledge-skill/SKILL.md", "sha256": "c837ff2a8345bf2a3a6799e379873fc7d13d00fd302dc6300902bbe2e6543d7e", "lines": 123},
+      "action": "retain_router_migrate_references",
+      "migrate_record_sets": ["vulnerability", "payload_family", "waf", "tool_mapping", "case"],
+      "references": ".claude/skills/secknowledge-skill/references/*.md",
+      "knowledge_sources": ["secknowledge", "owasp-cheat-sheets", "payloads-all-the-things", "nuclei-templates"]
+    }
+  ]
+}

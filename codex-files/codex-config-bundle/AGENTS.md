@@ -1,3 +1,13 @@
+## Skill 同步
+
+编写或修改 `SKILL.md`、`AGENTS.md`、`CLAUDE.md` 等 Agent 指令文档时，先使用 `writing-for-agents` skill。
+该 skill 的仓库源目录是 `.claude/skills/writing-for-agents/`，Codex 项目副本位于 `.agents/skills/writing-for-agents/`，当前用户级 skill 位于 `$HOME/.agents/skills/`。仓库内所有 Claude skills 都通过统一脚本同步到 Codex 项目目录。修改后执行：
+
+```powershell
+python scripts/misc/sync_codex_project_skills.py
+python scripts/misc/sync_codex_project_skills.py --check
+```
+
 # Agent 协议（强制）
 
 ## 会话启动
@@ -34,11 +44,6 @@
 - [ ] 每条结论有证据
 - [ ] 输出落盘到 exports/notes/reports
 
-## 知识库板块
+## 知识库
 
-| 板块 | 路径 | 内容 |
-|------|------|------|
-| Web | `kb/ctf-website/techniques/` | 111 篇 |
-| Android | `kb/apk-reverse/techniques/` | 19 篇 |
-| PE 逆向 | `kb/pe-reverse/techniques/` | 21 篇 |
-| 通用 | `kb/general/techniques/` | 14 篇 |
+Codex 与 Claude 共用仓库根目录下的 `kb/`；不要复制知识库或 case/evidence/runtime 数据到 skill 目录。按 `kb_router("<信号>") → kb_read_file` 路由到对应 board。知识库目录与技术篇目以实际 `kb/` 树为准。

@@ -89,8 +89,16 @@ def check_registration(
 
         args = registration.get("args", [])
         configured_entrypoint = args[-1] if isinstance(args, list) and args else ""
+        uses_portable_launcher = bool(
+            isinstance(args, list)
+            and len(args) >= 2
+            and Path(str(args[-2])).name == "mcp_stdio_launcher.py"
+            and str(args[-1]) == "hunter"
+        )
         resolved_entrypoint = (
-            _expand_path(configured_entrypoint, workspace)
+            entrypoint
+            if uses_portable_launcher
+            else _expand_path(configured_entrypoint, workspace)
             if configured_entrypoint
             else None
         )
@@ -209,6 +217,15 @@ def _registered_tools(module: Any) -> list[str]:
     return sorted(str(name) for name in tools)
 
 
+def _hunter_python(entrypoint: Path, explicit: str | None = None) -> Path:
+    candidates = [Path(explicit).expanduser()] if explicit else []
+    env_python = os.environ.get("HUNTER_TOOLS_PYTHON", "").strip()
+    if env_python:
+        candidates.append(Path(env_python).expanduser())
+    candidates.append(entrypoint.parent / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python"))
+    candidates.append(Path(sys.executable))
+    return next((candidate.resolve() for candidate in candidates if candidate.is_file()), candidates[-1])
+
 def verify_integration(
     workspace: str | Path = ROOT,
     entrypoint: str | Path = DEFAULT_HUNTER,
@@ -225,6 +242,7 @@ def verify_integration(
         "status": "ok",
         "workspace": str(workspace_path),
         "hunter_entrypoint": str(entrypoint_path),
+        "python": sys.executable,
         "server_name": None,
         "registered_tool_count": 0,
         "minimum_tool_count": None,
@@ -289,6 +307,8 @@ def verify_integration(
                 or not isinstance(checks, Mapping)
                 or not checks.get("root")
                 or not checks.get("kb")
+                or not checks.get("writable_notes", True)
+                or not checks.get("writable_reports", True)
             ):
                 errors.append(
                     f"Workspace adapter root/health mismatch: {health}"
@@ -319,10 +339,15 @@ def verify_integration(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config-only", action="store_true")
+    parser.add_argument("--python", default=None)
     args = parser.parse_args()
-    entrypoint = Path(
-        os.environ.get("HUNTER_TOOLS_ENTRYPOINT", DEFAULT_HUNTER)
-    )
+    entrypoint = Path(os.environ.get("HUNTER_TOOLS_ENTRYPOINT", DEFAULT_HUNTER)).expanduser().resolve()
+    python = _hunter_python(entrypoint, args.python)
+    if Path(sys.executable).resolve() != python.resolve():
+        try:
+            import mcp  # noqa: F401
+        except ImportError:
+            os.execv(str(python), [str(python), *sys.argv])
     result = verify_integration(
         ROOT,
         entrypoint,

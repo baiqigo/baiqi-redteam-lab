@@ -21,8 +21,22 @@
 - 对破坏性操作要保留原始文件，优先复制样本再操作。
 - 所有结论必须说明证据来源，不能凭空猜测。
 
-## Web CTF 知识库
+## 授权黑盒 Web/API 主入口（强制）
 
+所有授权黑盒 Web/API/CTF 任务在任何目标请求、FOFA/ARL/Kali 枚举、目录扫描、JS 抓取、CVE 验证或漏洞专项 Skill 之前，必须以 `.agents/skills/blackbox-vuln-orchestrator/` 为主入口，而不是凭经验直接选择工具或 payload。
+
+固定顺序：
+
+1. 先按下方 Web CTF 知识库读取攻击网与相关技术文件；
+2. 调用 `hunter_workspace_health`，打开或新建脱敏 case，并锁定授权 scope；
+3. 运行 `scripts/stage_workplan.py <case-state> --format markdown`，只执行当前阶段允许的工具序列；
+4. 取得 Chrome/Burp 的新鲜基线后，运行 `scripts/next_action.py <case-state> --format markdown`；
+5. 只读取并执行该路由器返回的至多三条、前置条件已满足的 `hunt-*` 专项 Skill；每条执行 `baseline → 单变量 probe → post-baseline → Oracle → evidence → case update`；
+6. SSRF、上传、CVE、信息泄露或扫描命中只是一种 primitive/candidate，不自动升级为 RCE；需要经过 `chain-review` 与 `hunt-rce` 的证据门。
+
+遇到目标无响应、WAF/CAPTCHA、scope 不清、缺少双测试身份/OAST/隔离窗口或 route 输出 `WAIT_FOR_PREREQUISITES` / `WAIT_FOR_NEW_SIGNAL` 时，必须保存 blocker 并停止该路线；不得用扩大扫描、同 ASN/同网段 pivot、猜测子域或历史证据替代前置条件。
+
+## Web CTF 知识库
 做 Web/CTF 目标分析时，**必须先查知识库再动手**：
 
 1. **读攻击网** — `kb/ctf-website/techniques/attack-network.md`，了解所有攻击路径和分叉
@@ -47,9 +61,7 @@
 4. 每轮只做有界动作，输出 `STATUS: CONTINUE|DONE|EXHAUSTED`。
 5. `cases/<case>/ai_manifest.json` 是恢复点；中断后先读 manifest 的
    `autopilot.last_round_id`、`next_actions`、`evidence`、`dead_ends`，再继续。
-6. Codex 没有 Claude workflow runner 时，使用同一 manifest 协议：循环执行
-   `python3 scripts/ctf-website/ctf_autopilot.py <manifest> --max-actions 4 --execute`，
-   再由 Agent 按攻击网完成本轮 AI 判断和证据写回。
+6. Codex 没有 Claude workflow runner 时，读取同一 manifest 后按当前 `next_actions` 执行一轮有界动作，并写回证据与 checkpoint；不要调用不存在的本地 autopilot 脚本。
 7. 无人值守审批/权限由运行器配置负责。需要时先执行
    `python3 scripts/misc/setup_unattended_ctf_runner.py --overwrite`，生成本地
    `.codex/` 与 `.claude/settings.local.json`。
@@ -394,3 +406,4 @@ Python 脚本应具备：
 - 完成或阶段转换后使用 `hunter_case_update` 原子更新 `cases/<slug>/state.json`。
 - `hunter_tools` 负责 Web/API 安全能力；`reverse_lab_tools` 负责 PE/APK/Frida/Ghidra 等逆向能力，不重复实现。
 - 配置和运行状态可用 `python scripts/misc/verify_hunter_tools_integration.py` 验证。
+

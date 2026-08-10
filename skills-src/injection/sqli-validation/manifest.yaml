@@ -1,0 +1,29 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1",
+  "kind": "SkillManifest",
+  "metadata": {"id": "web.sqli-validation", "version": "1.0.0", "title": "SQL Injection Validation", "description": "Validate a scoped SQL injection hypothesis through reproducible response differentials.", "owners": ["open-tgtylab"], "tags": ["web", "injection", "sqli"], "license": "project", "sourceRefs": [".claude/skills/hunt-sqli/SKILL.md", ".claude/workflows/ctf-attack-injection.js"]},
+  "capabilities": [{"id": "web.sqli.validate", "lane": "web", "phase": "validation", "priority": 90, "synonyms": ["sql-differential"], "requires": ["web.recon.surface"], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": ["target", "endpoint", "parameter", "baseline_evidence"], "optional": ["database_hints", "blockers"], "sensitive": ["headers.authorization", "headers.cookie"]},
+  "preconditions": [
+    {"id": "target-in-scope", "field": "scope.target_allowed", "operator": "equals", "value": true, "severity": "block", "evidenceRequired": false},
+    {"id": "baseline-present", "field": "input.baseline_evidence", "operator": "exists", "value": true, "severity": "block", "evidenceRequired": true}
+  ],
+  "allowedTools": [{"id": "http.differential", "mode": "network", "bindings": {"claude-code": "burp_mcp", "codex": "burp_mcp", "opencode": "burp_mcp", "generic": "http-client"}, "maxCalls": 20}],
+  "procedure": [
+    {"stepId": "baseline", "action": "Replay the known request and establish stable status, length, body marker, and latency ranges.", "completion": "At least two consistent baseline samples are evidence-linked.", "toolRefs": ["http.differential"], "timeoutSeconds": 90, "retryLimit": 1},
+    {"stepId": "differential", "action": "Apply low-frequency paired control and SQL-semantic probes to the assigned parameter.", "completion": "Each candidate difference has a matched control and reproducibility result.", "toolRefs": ["http.differential"], "timeoutSeconds": 180, "retryLimit": 1},
+    {"stepId": "classify", "action": "Classify the hypothesis as validated, blocked, contradicted, or unresolved without extracting target data.", "completion": "The classification names the observed oracle, confidence, blockers, and evidence IDs.", "toolRefs": [], "timeoutSeconds": 30, "retryLimit": 0}
+  ],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["http_trace", "differential_matrix"]},
+  "evidence": {"required": ["baseline-control-pair", "reproduced-differential"], "redaction": "Redact authentication material and response data unrelated to the oracle.", "sha256": true},
+  "stopConditions": [
+    {"id": "oracle-reproduced", "field": "result.oracle_reproduced", "operator": "equals", "value": true, "status": "DONE"},
+    {"id": "blocked", "field": "result.blocked", "operator": "equals", "value": true, "status": "BLOCKED"}
+  ],
+  "graph": {"consumes": ["Endpoint", "Observation", "Hypothesis"], "produces": ["Primitive", "Evidence", "Observation"], "relations": ["EVIDENCE_FOR", "VALIDATED_BY", "BLOCKED_BY", "CONTRADICTS", "ENABLES"]},
+  "compatibleWorkers": [
+    {"cli": "claude-code", "adapterVersion": "1", "entrypoint": "ctf-attack-injection", "promptRef": "procedure.md"},
+    {"cli": "codex", "adapterVersion": "1", "entrypoint": "ctf-attack-injection", "promptRef": "procedure.md"},
+    {"cli": "generic", "adapterVersion": "1", "entrypoint": "sqli-validator", "promptRef": "procedure.md"}
+  ]
+}

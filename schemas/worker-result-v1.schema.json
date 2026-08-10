@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.dev/schemas/worker-result-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "message_type", "run_id", "task_id", "task_key", "worker_id", "case_revision", "case_state_hash", "scope_snapshot_hash", "skill_digests", "status", "summary", "observations", "hypotheses", "evidence", "artifacts", "graph_updates", "suggested_tasks", "metrics", "errors", "started_at", "finished_at"],
+  "properties": {
+    "contract_version": {"const": "1.0"}, "message_type": {"const": "worker.result"},
+    "run_id": {"type": "string"}, "task_id": {"type": "string"}, "task_key": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "worker_id": {"type": "string"},
+    "case_revision": {"type": "integer", "minimum": 0}, "case_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "scope_snapshot_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "skill_digests": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "status": {"enum": ["ok", "partial", "blocked", "failed", "cancelled"]}, "summary": {"type": "string"},
+    "observations": {"type": "array", "items": {"type": "object"}}, "hypotheses": {"type": "array", "items": {"type": "object"}}, "evidence": {"type": "array", "items": {"type": "object"}}, "artifacts": {"type": "array", "items": {"type": "object"}}, "graph_updates": {"type": "array", "items": {"type": "object"}}, "suggested_tasks": {"type": "array", "items": {"type": "object"}}, "metrics": {"type": "object"}, "errors": {"type": "array", "items": {"type": "object"}},
+    "started_at": {"type": "string"}, "finished_at": {"type": "string"}
+  }
+}

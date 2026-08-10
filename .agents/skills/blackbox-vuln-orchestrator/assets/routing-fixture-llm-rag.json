@@ -1,0 +1,32 @@
+{
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": [],
+  "case_id": "fixture-llm-rag",
+  "observations": [
+    "llm_chat",
+    "agent_tool_call",
+    "rag_pipeline",
+    "vector_store"
+  ],
+  "capabilities": [
+    "owned_test_account",
+    "llm_test_tenant",
+    "two_authorized_identities",
+    "controlled_canary_documents"
+  ]
+}

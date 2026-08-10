@@ -1,0 +1,33 @@
+{
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": [],
+  "case_id": "fixture-client-policy",
+  "observations": [
+    "frameable_page",
+    "missing_frame_ancestors",
+    "sensitive_ui_action",
+    "csp_header",
+    "trusted_types"
+  ],
+  "capabilities": [
+    "owned_test_account",
+    "reversible_ui_action",
+    "browser_session_available",
+    "baseline_ready"
+  ]
+}

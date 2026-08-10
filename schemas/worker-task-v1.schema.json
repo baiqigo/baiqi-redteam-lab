@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.dev/schemas/worker-task-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "message_type", "workflow_id", "round", "capability", "input", "case_revision", "case_state_hash", "scope_snapshot_hash", "required_skills", "task_id", "task_key", "depends_on", "timeout_seconds", "attempt"],
+  "properties": {
+    "contract_version": {"const": "1.0"}, "message_type": {"const": "worker.task"},
+    "workflow_id": {"type": "string"}, "round": {"type": "integer", "minimum": 1}, "capability": {"type": "string"}, "input": {"type": "object"},
+    "case_revision": {"type": "integer", "minimum": 0}, "case_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "scope_snapshot_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "required_skills": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "task_id": {"type": "string"}, "task_key": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "timeout_seconds": {"type": "integer", "minimum": 1}, "attempt": {"type": "integer", "minimum": 1}
+  }
+}

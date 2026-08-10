@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.local/schemas/graph-projection-v1.schema.json",
+  "title": "OpenTgtyLab Graph Projection v1",
+  "type": "object",
+  "required": ["schema_version", "contract", "nodes", "edges", "summary", "graph_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "contract": {"const": "graph-projection-v1"},
+    "nodes": {"type": "array"},
+    "edges": {"type": "array"},
+    "summary": {"type": "object"},
+    "graph_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

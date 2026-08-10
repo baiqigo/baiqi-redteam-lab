@@ -1,0 +1,6 @@
+interface:
+  display_name: "Request Signature"
+  short_description: "验证 API 签名、时效与重放边界"
+  default_prompt: "Use $hunt-request-signature to plan an evidence-gated API signature validation."
+policy:
+  allow_implicit_invocation: true

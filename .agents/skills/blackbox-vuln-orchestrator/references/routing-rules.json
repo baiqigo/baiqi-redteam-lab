@@ -1,0 +1,2959 @@
+{
+  "version": 8,
+  "notes": "Route only from observed evidence. Rules plan low-impact validation; they do not authorize scanning, exploitation, destructive testing, resource claims, secret access, or actions outside recorded scope.",
+  "rules": [
+    {
+      "id": "baseline",
+      "title": "建立按 host / 身份 / 路径深度区分的基线",
+      "phase": [
+        "INTAKE",
+        "SCOPE_LOCKED"
+      ],
+      "all": [],
+      "any": [],
+      "requires": [
+        "authorization_declared",
+        "scope_locked"
+      ],
+      "skill": "bb-methodology",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "hunter_scope_set",
+        "hunter_scope_check",
+        "Chrome baseline",
+        "Burp HTTP/2 baseline"
+      ],
+      "oracle": "记录状态、重定向、长度、哈希、标题、关键头和软404对照。",
+      "stop_if": [
+        "scope missing",
+        "authorization missing"
+      ],
+      "base_score": 100
+    },
+    {
+      "id": "asset-surface",
+      "title": "测绘并建立范围内攻击面图",
+      "phase": [
+        "BASELINE_READY",
+        "ASSET_MAPPED"
+      ],
+      "all": [
+        "soft_404_baseline_ready"
+      ],
+      "any": [
+        "live_http_host",
+        "browser_session_available",
+        "authorized_asset_source"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked"
+      ],
+      "skill": "web2-recon",
+      "kb": [
+        "ctf-website/techniques/01-recon/fofa-hunting.md",
+        "ctf-website/techniques/17-api-attacks/01-api-discovery-leak.md"
+      ],
+      "tools": [
+        "hunter_fast_recon",
+        "hunter_surface_discover",
+        "asset-intel-decision",
+        "Chrome Network",
+        "Burp proxy history",
+        "Kali/ARL/FOFA runtime precheck"
+      ],
+      "oracle": "每一项资产均有来源、时间、scope 标签和baseline状态。",
+      "stop_if": [
+        "new asset is out of scope",
+        "only historical passive result exists"
+      ],
+      "base_score": 80
+    },
+    {
+      "id": "js-api",
+      "title": "从前端运行时证据扩展 API 攻击面",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED"
+      ],
+      "all": [],
+      "any": [
+        "javascript_bundle",
+        "source_map",
+        "xhr_fetch",
+        "spa_framework",
+        "swagger_openapi"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked"
+      ],
+      "skill": "hunt-spa-api",
+      "kb": [
+        "ctf-website/techniques/07-client/js-runtime.md",
+        "ctf-website/techniques/17-api-attacks/01-api-discovery-leak.md"
+      ],
+      "tools": [
+        "Chrome Network",
+        "Burp proxy history",
+        "hunter_js_extract_api",
+        "hunter_js_full_analysis",
+        "Burp HTTP/2 Repeater"
+      ],
+      "oracle": "端点、方法、参数、认证态与调用来源进入surface图。",
+      "stop_if": [
+        "bundle belongs to third party/out of scope"
+      ],
+      "base_score": 78
+    },
+    {
+      "id": "cve-triage",
+      "title": "确认技术栈与版本后进行 CVE 适用性审计",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "product_fingerprint",
+        "version_confirmed"
+      ],
+      "any": [
+        "public_admin_surface",
+        "known_component",
+        "framework_marker"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked"
+      ],
+      "skill": "bb-methodology",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "vendor advisory lookup",
+        "hunter_cve_* safe detectors",
+        "hunter_nuclei_wave candidate import"
+      ],
+      "oracle": "产品、版本、暴露面和受影响范围均有独立证据；扫描命中仍是candidate。",
+      "stop_if": [
+        "version inferred only from stale search result",
+        "CVE path requires destructive exploit"
+      ],
+      "base_score": 70
+    },
+    {
+      "id": "idor",
+      "title": "验证对象级授权边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "object_id_parameter"
+      ],
+      "any": [
+        "rest_api",
+        "graphql_object_lookup",
+        "multi_tenant_feature"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "owned_test_object"
+      ],
+      "skill": "hunt-idor",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "hunter_auto_idor",
+        "hunter_experiment_run"
+      ],
+      "oracle": "两身份对自有对照对象的访问差异可重复且显示归属校验缺失。",
+      "stop_if": [
+        "no second authorized identity",
+        "would require enumeration of third-party objects"
+      ],
+      "base_score": 85
+    },
+    {
+      "id": "auth-session",
+      "title": "验证认证、会话或令牌边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "jwt_present",
+        "oauth_flow",
+        "saml_flow",
+        "session_cookie",
+        "password_reset_flow"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "browser_session_available"
+      ],
+      "skill": "hunt-auth-bypass",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome login flow",
+        "Burp HTTP/2 Repeater",
+        "hunter_auto_jwt"
+      ],
+      "oracle": "对自有账户的认证状态、令牌约束或会话绑定出现可重复异常。",
+      "stop_if": [
+        "would require credential spraying",
+        "no authorized test account"
+      ],
+      "base_score": 80
+    },
+    {
+      "id": "ssrf",
+      "title": "验证受控 URL 获取/回调行为",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "url_input"
+      ],
+      "any": [
+        "webhook",
+        "url_preview",
+        "import_url",
+        "image_fetch",
+        "pdf_render"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "controlled_oast"
+      ],
+      "skill": "hunt-ssrf",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "hunter_auto_ssrf",
+        "hunter_experiment_run",
+        "Burp Repeater"
+      ],
+      "oracle": "由受控协作端点或应用可观察行为证明服务端发起请求。",
+      "stop_if": [
+        "no controlled OAST",
+        "route targets third-party/internal systems without explicit authorization"
+      ],
+      "base_score": 82
+    },
+    {
+      "id": "xss",
+      "title": "验证客户端上下文中的可执行注入",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "html_reflection",
+        "dom_sink",
+        "rich_text",
+        "markdown_render",
+        "template_output"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "browser_session_available"
+      ],
+      "skill": "hunt-xss",
+      "kb": [
+        "ctf-website/techniques/07-client/js-runtime.md"
+      ],
+      "tools": [
+        "Chrome DevTools",
+        "hunter_auto_xss",
+        "Burp Repeater"
+      ],
+      "oracle": "受控浏览器中确认上下文与执行/安全边界，不以纯文本反射为结论。",
+      "stop_if": [
+        "only reflection without executable context",
+        "requires targeting other users"
+      ],
+      "base_score": 74
+    },
+    {
+      "id": "sqli-nosqli",
+      "title": "验证查询语义差异",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "query_parameter"
+      ],
+      "any": [
+        "database_error",
+        "filter_endpoint",
+        "search_feature",
+        "json_query"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-sqli",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp Repeater",
+        "hunter_auto_sqli",
+        "hunter_experiment_run"
+      ],
+      "oracle": "低频单参数差分显示可复现的查询语义，而非WAF或错误页差异。",
+      "stop_if": [
+        "rate limit/WAF invalidates oracle",
+        "parameter is not observed in server request"
+      ],
+      "base_score": 72
+    },
+    {
+      "id": "upload",
+      "title": "验证上传、转换和存储边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "file_upload"
+      ],
+      "any": [
+        "file_preview",
+        "archive_import",
+        "document_conversion"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account"
+      ],
+      "skill": "hunt-file-upload",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp Repeater",
+        "hunter_auto_upload",
+        "Chrome upload flow"
+      ],
+      "oracle": "无害测试文件验证类型、访问控制、存储与处理边界。",
+      "stop_if": [
+        "would upload executable content or impact shared users without explicit approval"
+      ],
+      "base_score": 76
+    },
+    {
+      "id": "upload-execution-boundary",
+      "title": "确认上传对象是否进入服务端执行边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "file_upload"
+      ],
+      "any": [
+        "upload_execution_candidate",
+        "upload_public_url",
+        "upload_path_disclosed",
+        "interpreter_mapping_hint",
+        "server_side_transform",
+        "upload_handler_audit_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "isolated_execution_window",
+        "server_execution_audit",
+        "controlled_execution_marker",
+        "approved_execution_test",
+        "evidence_saved"
+      ],
+      "skill": "hunt-upload-execution",
+      "kb": [
+        "ctf-website/techniques/06-file-attacks/file-upload-xxe-lfi.md"
+      ],
+      "tools": [
+        "Chrome/Burp upload baseline",
+        "server handler/audit review",
+        "Hunter evidence save"
+      ],
+      "oracle": "隔离服务端审计确认预置 no-op marker 被指定 handler/worker 实际处理。",
+      "stop_if": [
+        "webshell/script/macro upload",
+        "handler/config modification",
+        "no server audit",
+        "shared worker impact"
+      ],
+      "base_score": 93
+    },
+    {
+      "id": "graphql-websocket",
+      "title": "验证 API schema、字段和消息授权",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "graphql_endpoint",
+        "websocket_endpoint",
+        "socketio"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked"
+      ],
+      "skill": "hunt-graphql",
+      "kb": [
+        "ctf-website/techniques/17-api-attacks/01-api-discovery-leak.md"
+      ],
+      "tools": [
+        "Burp WebSocket history",
+        "hunter_auto_graphql",
+        "hunter_auto_websocket"
+      ],
+      "oracle": "schema/消息路径及其认证、授权约束被可复现地建模。",
+      "stop_if": [
+        "endpoint is third-party",
+        "no request baseline"
+      ],
+      "base_score": 69
+    },
+    {
+      "id": "business-logic",
+      "title": "验证业务状态机与不变量",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "checkout_flow",
+        "coupon",
+        "inventory",
+        "approval_workflow",
+        "payment_callback"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "safe_test_data"
+      ],
+      "skill": "hunt-business-logic",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp Repeater",
+        "hunter_bingo_bizlogic",
+        "hunter_experiment_run"
+      ],
+      "oracle": "金额、库存、状态迁移或权限不变量在自有测试数据上出现可重复违反。",
+      "stop_if": [
+        "would create real financial impact",
+        "no rollback/test account"
+      ],
+      "base_score": 75
+    },
+    {
+      "id": "chain-review",
+      "title": "复核已确认 primitive 的下一跳，而非盲目追求 RCE",
+      "phase": [
+        "VALIDATION_RUNNING",
+        "PROVEN",
+        "WAIT_FOR_NEW_SIGNAL"
+      ],
+      "all": [
+        "confirmed_primitive"
+      ],
+      "any": [
+        "source_read",
+        "ssrf_confirmed",
+        "admin_access",
+        "controlled_write",
+        "execution_boundary"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "evidence_saved"
+      ],
+      "skill": "triage-validation",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "evidence review",
+        "hunter_recommend_next",
+        "hunter_case_update"
+      ],
+      "oracle": "每个候选下一跳具有明确控制点、前置条件、最小测试和停止条件。",
+      "stop_if": [
+        "no supported next-hop evidence",
+        "chain would cross scope"
+      ],
+      "base_score": 65
+    },
+    {
+      "id": "shadow-api",
+      "title": "审计 API 版本、规范和遗留面差异",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "api_version_path",
+        "swagger_openapi",
+        "mobile_api_call",
+        "deprecated_changelog",
+        "legacy_subdomain"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-shadow-api",
+      "kb": [
+        "ctf-website/techniques/17-api-attacks/01-api-discovery-leak.md"
+      ],
+      "tools": [
+        "Chrome/Burp API baseline",
+        "hunter_js_extract_api",
+        "Burp HTTP/2 Repeater",
+        "hunter_experiment_run"
+      ],
+      "oracle": "当前与旧版本在自有请求的认证、授权或输入校验上存在可复现安全语义差异。",
+      "stop_if": [
+        "only historical documentation",
+        "version host out of scope",
+        "no baseline"
+      ],
+      "base_score": 79
+    },
+    {
+      "id": "dom-client",
+      "title": "验证 DOM sink、postMessage 和客户端边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "dom_sink",
+        "postmessage_listener",
+        "window_location_sink",
+        "service_worker",
+        "client_router"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "browser_session_available"
+      ],
+      "skill": "hunt-dom",
+      "kb": [
+        "ctf-website/techniques/07-client/js-runtime.md"
+      ],
+      "tools": [
+        "Chrome DevTools",
+        "hunter_js_full_analysis",
+        "Burp source capture",
+        "hunt-xss safe browser verification"
+      ],
+      "oracle": "受控浏览器中存在可重复 source-to-sink 或敏感消息边界异常。",
+      "stop_if": [
+        "only text reflection",
+        "requires targeting another user",
+        "cross-origin target out of scope"
+      ],
+      "base_score": 78
+    },
+    {
+      "id": "session-lifecycle",
+      "title": "验证登录、登出与安全事件后的会话失效",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "session_cookie",
+        "remember_me",
+        "logout_flow",
+        "password_change",
+        "mfa_change"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "browser_session_available"
+      ],
+      "skill": "hunt-session",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Two Chrome profiles",
+        "Burp HTTP/2 Repeater",
+        "hunter_experiment_run"
+      ],
+      "oracle": "旧自有会话在应失效事件后仍访问受保护资源，或会话固定被复现。",
+      "stop_if": [
+        "no separate self-owned profiles",
+        "would change a real admin/MFA setting"
+      ],
+      "base_score": 86
+    },
+    {
+      "id": "oauth-oidc",
+      "title": "验证 OAuth/OIDC 回调、PKCE 与账户绑定",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "oauth_flow",
+        "oidc_discovery",
+        "authorize_endpoint",
+        "callback_endpoint",
+        "pkce",
+        "social_login"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "browser_session_available",
+        "owned_test_account",
+        "controlled_callback_domain"
+      ],
+      "skill": "hunt-oauth",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome login flow",
+        "Burp HTTP/2 Repeater",
+        "hunter_auto_oauth",
+        "hunter_experiment_run"
+      ],
+      "oracle": "自有 client/账户上的 callback、state/nonce/PKCE 或账户链接绑定错误可重复。",
+      "stop_if": [
+        "no authorized client/callback",
+        "requires victim authorization",
+        "IdP outside scope"
+      ],
+      "base_score": 87
+    },
+    {
+      "id": "saml-sso",
+      "title": "验证 SAML metadata、断言绑定和账户映射",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "saml_flow",
+        "saml_response",
+        "acs_endpoint",
+        "idp_metadata",
+        "enterprise_sso"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "isolated_saml_tenant"
+      ],
+      "skill": "hunt-saml",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome SSO flow",
+        "Burp HTTP/2 capture",
+        "metadata review",
+        "local test-SP verification"
+      ],
+      "oracle": "自有测试 SP 接受按配置应拒绝的未绑定或错误绑定断言。",
+      "stop_if": [
+        "no isolated SAML tenant",
+        "requires third-party IdP/admin",
+        "would change production SSO configuration"
+      ],
+      "base_score": 85
+    },
+    {
+      "id": "grpc",
+      "title": "建模 gRPC/gRPC-Web/gateway 的方法与授权边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "grpc_endpoint",
+        "grpc_web",
+        "connect_rpc",
+        "proto_file",
+        "grpc_reflection",
+        "grpc_gateway"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "request_baseline"
+      ],
+      "skill": "hunt-grpc",
+      "kb": [
+        "ctf-website/techniques/17-api-attacks/01-api-discovery-leak.md"
+      ],
+      "tools": [
+        "Burp HTTP/2 capture",
+        "grpcurl only if authorized",
+        "Burp Repeater",
+        "hunter_experiment_run"
+      ],
+      "oracle": "已确认 method/transcoding 在自有身份和对象上出现可重复认证/授权差异。",
+      "stop_if": [
+        "no schema or captured baseline",
+        "streaming/high-volume required",
+        "endpoint out of scope"
+      ],
+      "base_score": 80
+    },
+    {
+      "id": "lfi-include",
+      "title": "验证服务端文件包含与模板 loader 边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "template_name",
+        "language_file",
+        "file_include",
+        "server_side_include",
+        "template_loader_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_file_fixture"
+      ],
+      "skill": "hunt-lfi",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "hunter_experiment_run",
+        "controlled file fixture"
+      ],
+      "oracle": "应用在服务端包含/解析测试根目录外的自有 marker，且由审计或独立输出确认。",
+      "stop_if": [
+        "would read system/user files",
+        "no controlled marker",
+        "shared template/storage impact"
+      ],
+      "base_score": 82
+    },
+    {
+      "id": "path-traversal",
+      "title": "验证下载、预览与归档的路径规范化边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "file_path_input",
+        "download_parameter",
+        "static_file_proxy",
+        "file_preview_path",
+        "archive_extract",
+        "path_normalization_hint",
+        "symlink_handling_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_file_fixture",
+        "rollback_available"
+      ],
+      "skill": "hunt-path-traversal",
+      "kb": [
+        "ctf-website/techniques/06-file-attacks/file-upload-xxe-lfi.md"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "hunter_experiment_run",
+        "controlled file tree + marker hashes"
+      ],
+      "oracle": "服务端可重复返回/访问测试根目录外的自有 marker，并排除缓存/静态路由伪像。",
+      "stop_if": [
+        "would read system/user files",
+        "no controlled marker",
+        "shared storage impact"
+      ],
+      "base_score": 83
+    },
+    {
+      "id": "host-header",
+      "title": "验证 Host/Forwarded 解析与绝对 URL 生成",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "host_header_used",
+        "absolute_url_generation",
+        "password_reset_flow",
+        "proxy_headers",
+        "multi_tenant_host"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account"
+      ],
+      "skill": "hunt-host-header",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "self-owned mailbox/callback",
+        "hunter_experiment_run"
+      ],
+      "oracle": "敏感自有流程生成并接受不在 allowlist 的可控绝对 URL。",
+      "stop_if": [
+        "would email third party",
+        "shared cache interaction",
+        "host outside scope"
+      ],
+      "base_score": 76
+    },
+    {
+      "id": "http-smuggling",
+      "title": "检查多跳 HTTP 解析一致性",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "reverse_proxy"
+      ],
+      "any": [
+        "http1_http2_downgrade",
+        "multiple_hops",
+        "transfer_encoding",
+        "content_length_behavior"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "explicit_boundary_test_window",
+        "isolated_test_path",
+        "request_baseline"
+      ],
+      "skill": "hunt-http-smuggling",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "hunter_auto_smuggling safe detector",
+        "post-baseline verification"
+      ],
+      "oracle": "受控单请求差分显示可重复、可隔离的前后端边界分歧。",
+      "stop_if": [
+        "timeout/anomalous response",
+        "any possible cross-user impact",
+        "no explicit test window"
+      ],
+      "base_score": 73
+    },
+    {
+      "id": "cache-poison",
+      "title": "验证缓存键和响应变异隔离",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "cacheable_response"
+      ],
+      "any": [
+        "x_cache_header",
+        "age_header",
+        "vary_header",
+        "cdn",
+        "unkeyed_input"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "isolated_cache_test_window",
+        "two_authorized_identities"
+      ],
+      "skill": "hunt-cache-poison",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Two Chrome profiles",
+        "Burp Repeater",
+        "cache header timeline",
+        "hunter_experiment_run"
+      ],
+      "oracle": "独立自有 profile 获得由未入 key 的无害 marker 产生的缓存响应。",
+      "stop_if": [
+        "shared public page",
+        "no purge/TTL control",
+        "marker could affect other users"
+      ],
+      "base_score": 74
+    },
+    {
+      "id": "race-condition",
+      "title": "验证并发状态机与幂等边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "one_time_token",
+        "redeem_flow",
+        "coupon",
+        "checkout_flow",
+        "inventory",
+        "approval_workflow",
+        "idempotency_key"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "safe_test_data",
+        "rollback_available"
+      ],
+      "skill": "hunt-race-condition",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Burp Repeater baseline",
+        "hunter_auto_race",
+        "authoritative state check",
+        "rollback"
+      ],
+      "oracle": "服务端持久状态在至少两轮中打破已定义不变量。",
+      "stop_if": [
+        "financial/shared-user impact",
+        "no rollback",
+        "state not observable"
+      ],
+      "base_score": 79
+    },
+    {
+      "id": "nextjs",
+      "title": "确认 Next.js 攻击面与版本适用性",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "nextjs_marker",
+        "next_build_id",
+        "rsc_payload",
+        "server_action",
+        "next_image"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-nextjs",
+      "kb": [
+        "ctf-website/techniques/07-client/js-runtime.md"
+      ],
+      "tools": [
+        "Chrome Network",
+        "hunter_js_full_analysis",
+        "vendor advisory lookup",
+        "hunter_auto_modern safe detector"
+      ],
+      "oracle": "Build/route/version 与公开数据、auth/cache/SSRF边界具备独立证据。",
+      "stop_if": [
+        "version inferred only",
+        "blind action-id guessing",
+        "cross-user cache testing"
+      ],
+      "base_score": 68
+    },
+    {
+      "id": "nodejs",
+      "title": "确认 Node.js parser、模板和反代边界",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "nodejs_marker",
+        "express_marker",
+        "fastify_marker",
+        "nestjs_marker",
+        "query_parser"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-nodejs",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "hunter_tech_detect",
+        "Burp Repeater",
+        "hunter_experiment_run",
+        "vendor advisory lookup"
+      ],
+      "oracle": "自有输入在已确认 parser 中造成可重复安全语义差异。",
+      "stop_if": [
+        "would execute commands/read environment",
+        "version only inferred"
+      ],
+      "base_score": 66
+    },
+    {
+      "id": "springboot",
+      "title": "确认 Spring Boot 管理面与版本适用性",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "springboot_marker",
+        "whitelabel_error",
+        "actuator_endpoint",
+        "java_stacktrace",
+        "jolokia"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-springboot",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "hunter_tech_detect",
+        "safe endpoint inventory",
+        "vendor advisory lookup",
+        "hunter_cve_* safe detector"
+      ],
+      "oracle": "角色差分或确认版本+暴露面满足非破坏性 CVE 适用性条件。",
+      "stop_if": [
+        "heapdump/env/shutdown/JMX operation",
+        "RCE probe required"
+      ],
+      "base_score": 69
+    },
+    {
+      "id": "laravel",
+      "title": "确认 Laravel debug、运维面和签名 URL 边界",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "laravel_marker",
+        "laravel_cookie",
+        "ignition_page",
+        "whoops_error",
+        "telescope",
+        "horizon",
+        "signed_url"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-laravel",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "hunter_tech_detect",
+        "Burp Repeater",
+        "vendor advisory lookup",
+        "hunter_experiment_run"
+      ],
+      "oracle": "自有对象上确认运维面访问边界或签名 URL 绑定错误。",
+      "stop_if": [
+        "would read .env/logs",
+        "queue/state change",
+        "RCE probe required"
+      ],
+      "base_score": 68
+    },
+    {
+      "id": "command-injection",
+      "title": "确认任务/转换器到系统进程的参数边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "command_like_input"
+      ],
+      "any": [
+        "diagnostic_action",
+        "job_runner",
+        "file_converter",
+        "admin_task"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready",
+        "controlled_execution_marker"
+      ],
+      "skill": "hunt-command-injection",
+      "kb": [
+        "ctf-website/techniques/03-injection/"
+      ],
+      "tools": [
+        "Chrome/Burp request baseline",
+        "Burp HTTP/2 Repeater",
+        "owned task/log marker",
+        "hunter_experiment_run"
+      ],
+      "oracle": "服务端任务参数或受控审计 marker 证明输入被额外解析，而非仅前端拼接或错误文本。",
+      "stop_if": [
+        "would execute a system command",
+        "no isolated execution marker",
+        "shared worker or internal target involved"
+      ],
+      "base_score": 81
+    },
+    {
+      "id": "prototype-pollution",
+      "title": "检查 JSON/query/deep-merge 的原型继承边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "prototype_merge"
+      ],
+      "any": [
+        "deep_merge",
+        "query_parser",
+        "nodejs_marker",
+        "json_body"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready",
+        "owned_test_object"
+      ],
+      "skill": "hunt-prototype-pollution",
+      "kb": [
+        "ctf-website/techniques/03-injection/"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "clean-session object comparison",
+        "Chrome console for client-only evidence"
+      ],
+      "oracle": "污染后的自有新对象继承无害 marker，而控制请求不继承。",
+      "stop_if": [
+        "would alter shared configuration",
+        "requires gadget/RCE search",
+        "no object-state oracle"
+      ],
+      "base_score": 77
+    },
+    {
+      "id": "ldap-injection",
+      "title": "验证目录搜索/认证 filter 的转义与授权边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "ldap_query_input"
+      ],
+      "any": [
+        "directory_search",
+        "ldap_error",
+        "ldap_login",
+        "group_lookup"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "isolated_directory_tenant",
+        "owned_test_account"
+      ],
+      "skill": "hunt-ldap-injection",
+      "kb": [
+        "ctf-website/techniques/03-injection/"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "two owned directory objects",
+        "baseline/probe/post-baseline comparison"
+      ],
+      "oracle": "仅改变 filter 语义即可重复匹配额外自有对象或改变自有认证/组判断。",
+      "stop_if": [
+        "result includes real employee/customer data",
+        "no isolated directory objects",
+        "would enumerate directory"
+      ],
+      "base_score": 76
+    },
+    {
+      "id": "crlf-injection",
+      "title": "验证 Header/redirect/download 名称的 CRLF 规范化",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "response_header_input"
+      ],
+      "any": [
+        "redirect_location",
+        "header_reflection",
+        "download_filename",
+        "proxy_response"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "isolated_test_path",
+        "request_baseline"
+      ],
+      "skill": "hunt-crlf-injection",
+      "kb": [
+        "ctf-website/techniques/03-injection/"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "raw response header diff",
+        "post-baseline request"
+      ],
+      "oracle": "受控输入造成可重复的额外/分裂响应头或被错误解释的重定向边界。",
+      "stop_if": [
+        "shared cache or user-impacting redirect",
+        "no isolated response path",
+        "only client-side decoding differs"
+      ],
+      "base_score": 71
+    },
+    {
+      "id": "http-parameter-pollution",
+      "title": "比较重复参数在代理/框架/业务层的解析差异",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "duplicate_parameter"
+      ],
+      "any": [
+        "array_parameter",
+        "proxy_backend_difference",
+        "query_parser",
+        "form_body"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_object",
+        "rollback_available"
+      ],
+      "skill": "hunt-http-parameter-pollution",
+      "kb": [
+        "ctf-website/techniques/17-api-attacks/"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "single-vs-duplicate parameter diff",
+        "authoritative state readback"
+      ],
+      "oracle": "同一自有对象上重复参数与单参数产生可重复且安全相关的服务端语义差异。",
+      "stop_if": [
+        "affects other users or irreversible state",
+        "no authoritative readback",
+        "difference is serialization only"
+      ],
+      "base_score": 75
+    },
+    {
+      "id": "cache-deception",
+      "title": "验证认证动态内容是否被路径/扩展名错误缓存",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "authenticated_dynamic_page"
+      ],
+      "any": [
+        "cacheable_path_suffix",
+        "cdn",
+        "cache_control",
+        "reverse_proxy"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "isolated_cache_test_window",
+        "two_authorized_identities"
+      ],
+      "skill": "hunt-cache-deception",
+      "kb": [
+        "ctf-website/techniques/08-infra/"
+      ],
+      "tools": [
+        "Two Chrome profiles",
+        "Burp HTTP/2 Repeater",
+        "cache header timeline",
+        "controlled cache expiry/purge"
+      ],
+      "oracle": "第二个自有身份在隔离窗口中获得第一个身份的动态 canary，而非自身内容。",
+      "stop_if": [
+        "public/shared cache path",
+        "no TTL/purge control",
+        "marker could reach other users"
+      ],
+      "base_score": 74
+    },
+    {
+      "id": "password-recovery",
+      "title": "验证密码找回 token、账户绑定和失效语义",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "password_reset_flow"
+      ],
+      "any": [
+        "recovery_flow",
+        "reset_token",
+        "email_change_flow",
+        "account_recovery"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "owned_test_account"
+      ],
+      "skill": "hunt-password-recovery",
+      "kb": [
+        "ctf-website/techniques/02-auth/"
+      ],
+      "tools": [
+        "Two Chrome profiles",
+        "Burp HTTP/2 Repeater",
+        "owned mailbox/test callback",
+        "post-reset session check"
+      ],
+      "oracle": "A/B 自有账户间 token/链接/绑定/失效边界可重复错误，且不改变第三方账号。",
+      "stop_if": [
+        "would contact a third-party mailbox",
+        "no second owned account",
+        "would lock or reset a non-test account"
+      ],
+      "base_score": 84
+    },
+    {
+      "id": "mfa-flow",
+      "title": "验证 MFA step-up、恢复码与 pre-MFA 会话边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "mfa_flow"
+      ],
+      "any": [
+        "otp_validation",
+        "pre_mfa_session",
+        "recovery_code",
+        "step_up_auth"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "mfa_test_factor"
+      ],
+      "skill": "hunt-mfa-flow",
+      "kb": [
+        "ctf-website/techniques/02-auth/"
+      ],
+      "tools": [
+        "Two Chrome profiles",
+        "Burp HTTP/2 Repeater",
+        "owned test factor",
+        "post-step-up privilege check"
+      ],
+      "oracle": "未完成 MFA 的自有会话可重复获得本应 step-up 保护的自有操作或数据。",
+      "stop_if": [
+        "would brute-force OTP/recovery code",
+        "no dedicated MFA test factor",
+        "would lock a non-test account"
+      ],
+      "base_score": 85
+    },
+    {
+      "id": "rate-limit",
+      "title": "测量敏感入口的服务端速率、锁定与风险控制",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "rate_limited_endpoint"
+      ],
+      "any": [
+        "attempt_counter",
+        "captcha",
+        "retry_after",
+        "login_flow",
+        "otp_validation"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "approved_low_rate_window"
+      ],
+      "skill": "hunt-rate-limit",
+      "kb": [
+        "ctf-website/techniques/16-rate-limit/"
+      ],
+      "tools": [
+        "Burp HTTP/2 Repeater",
+        "low-rate request timeline",
+        "account-state readback"
+      ],
+      "oracle": "在已批准的低频自有输入集内，服务端缺少可观察节流/锁定/风险控制并经后续正确请求验证。",
+      "stop_if": [
+        "requires spray/brute force/distributed source",
+        "no approved low-rate window",
+        "captcha or WAF observed"
+      ],
+      "base_score": 70
+    },
+    {
+      "id": "clickjacking",
+      "title": "验证可框架嵌入页面的敏感自有 UI 操作",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "frameable_page"
+      ],
+      "any": [
+        "missing_frame_ancestors",
+        "missing_x_frame_options",
+        "sensitive_ui_action"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "reversible_ui_action"
+      ],
+      "skill": "hunt-clickjacking",
+      "kb": [
+        "ctf-website/techniques/18-cors-csp-advanced/"
+      ],
+      "tools": [
+        "Chrome frame test",
+        "response security-header capture",
+        "reversible owned UI action"
+      ],
+      "oracle": "外部自有 frame 可加载页面并完成未受二次确认保护的可逆自有操作。",
+      "stop_if": [
+        "no reversible action",
+        "would affect another user",
+        "header absence without actual framing"
+      ],
+      "base_score": 69
+    },
+    {
+      "id": "csp",
+      "title": "验证 CSP、Trusted Types 与 frame policy 的真实执行边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "csp_header"
+      ],
+      "any": [
+        "trusted_types",
+        "xss_signal",
+        "clickjacking_signal",
+        "script_nonce"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "browser_session_available",
+        "baseline_ready"
+      ],
+      "skill": "hunt-csp",
+      "kb": [
+        "ctf-website/techniques/18-cors-csp-advanced/"
+      ],
+      "tools": [
+        "Chrome DevTools",
+        "Burp response-header capture",
+        "isolated browser profile"
+      ],
+      "oracle": "浏览器实际执行与策略声明之间存在可重复、范围内的安全边界差异。",
+      "stop_if": [
+        "policy is report-only without impact path",
+        "would execute active content for other users",
+        "no browser confirmation"
+      ],
+      "base_score": 66
+    },
+    {
+      "id": "aspnet",
+      "title": "建立 ASP.NET/IIS/ViewState 的版本与暴露面假设",
+      "phase": [
+        "ASSET_MAPPED",
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "aspnet_marker",
+        "iis_marker",
+        "viewstate",
+        "aspx_endpoint",
+        "webforms_marker"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "baseline_ready"
+      ],
+      "skill": "hunt-aspnet",
+      "kb": [
+        "ctf-website/techniques/09-cve/"
+      ],
+      "tools": [
+        "Chrome/Burp fingerprint",
+        "Burp HTTP/2 Repeater",
+        "vendor advisory applicability check"
+      ],
+      "oracle": "框架/模块/路由/版本证据可独立支撑只读暴露面或 CVE 适用性判断。",
+      "stop_if": [
+        "version inferred only",
+        "would submit unsafe ViewState",
+        "no server-side framework evidence"
+      ],
+      "base_score": 67
+    },
+    {
+      "id": "cloud-misconfig",
+      "title": "验证范围内云资源、存储与 serverless 权限边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "cloud_resource_reference"
+      ],
+      "any": [
+        "cloud_storage_url",
+        "bucket_reference",
+        "serverless_endpoint",
+        "presigned_url"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "controlled_cloud_canary"
+      ],
+      "skill": "hunt-cloud-misconfig",
+      "kb": [
+        "ctf-website/techniques/10-cloud/"
+      ],
+      "tools": [
+        "ownership/scope record",
+        "two-role canary access comparison",
+        "Burp HTTP/2 Repeater"
+      ],
+      "oracle": "不应拥有权限的自有身份可对范围内 canary 读取/写入，且 policy/响应证据可复核。",
+      "stop_if": [
+        "resource ownership unknown",
+        "would access metadata credentials",
+        "would modify IAM/ACL"
+      ],
+      "base_score": 78
+    },
+    {
+      "id": "cicd",
+      "title": "审计范围内 CI/CD、artifact、preview 与 webhook 边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "cicd_marker"
+      ],
+      "any": [
+        "build_log",
+        "artifact_url",
+        "workflow_file",
+        "preview_deployment",
+        "webhook_endpoint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "read_only_cicd_scope"
+      ],
+      "skill": "hunt-cicd",
+      "kb": [
+        "ctf-website/techniques/11-supply-chain/"
+      ],
+      "tools": [
+        "read-only workflow/artifact inventory",
+        "Burp HTTP/2 Repeater",
+        "preview scope re-check"
+      ],
+      "oracle": "未授权自有身份可重复访问本应私有的范围内 artifact/config，或自有 webhook 被错误接受但不触发构建。",
+      "stop_if": [
+        "would trigger build/deploy",
+        "would read secrets",
+        "preview host out of scope"
+      ],
+      "base_score": 73
+    },
+    {
+      "id": "llm-ai",
+      "title": "验证 LLM agent 的工具授权、租户与实际执行边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "llm_chat"
+      ],
+      "any": [
+        "agent_tool_call",
+        "function_calling",
+        "connector_action",
+        "prompt_template"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "llm_test_tenant"
+      ],
+      "skill": "hunt-llm-ai",
+      "kb": [
+        "ctf-website/techniques/07-client/"
+      ],
+      "tools": [
+        "controlled chat transcript",
+        "tool audit log",
+        "owned canary / no-op tool"
+      ],
+      "oracle": "系统在未授权/未确认下实际触发敏感工具或跨自有 tenant 返回 canary，并有应用审计支持。",
+      "stop_if": [
+        "would invoke external connector",
+        "would access real user data",
+        "model text is the only evidence"
+      ],
+      "base_score": 79
+    },
+    {
+      "id": "rag-vector",
+      "title": "验证 RAG/向量检索的 tenant、ACL 与索引删除边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "rag_pipeline"
+      ],
+      "any": [
+        "vector_store",
+        "knowledge_base_upload",
+        "similarity_search",
+        "embedding_endpoint",
+        "document_ingestion"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "controlled_canary_documents"
+      ],
+      "skill": "hunt-rag-vector",
+      "kb": [
+        "ctf-website/techniques/17-api-attacks/"
+      ],
+      "tools": [
+        "two owned tenants",
+        "canary document hashes",
+        "retrieval/source comparison",
+        "index deletion timeline"
+      ],
+      "oracle": "Tenant B 稳定检索到 Tenant A 的 canary/metadata，或删除/ACL 更新后仍返回不应可见内容。",
+      "stop_if": [
+        "shared production corpus",
+        "no deletable test collection",
+        "model hallucination is only signal"
+      ],
+      "base_score": 80
+    },
+    {
+      "id": "open-redirect",
+      "title": "验证开放重定向和敏感回调目标",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "redirect_parameter"
+      ],
+      "any": [
+        "login_callback",
+        "return_url",
+        "location_header",
+        "client_side_navigation"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "controlled_callback_domain"
+      ],
+      "skill": "hunt-open-redirect",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "外部自有 callback 实际到达且跳转策略可重复绕过。",
+      "stop_if": [
+        "phishing/token capture",
+        "third-party callback"
+      ],
+      "base_score": 86
+    },
+    {
+      "id": "cors",
+      "title": "验证凭证化跨源读取边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "cors_header",
+        "origin_reflection",
+        "access_control_allow_credentials",
+        "cross_origin_api"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "controlled_callback_domain",
+        "browser_session_available"
+      ],
+      "skill": "hunt-cors",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "受控 origin 在真实浏览器读取另一自有 profile 的 canary。",
+      "stop_if": [
+        "header reflection only",
+        "non-sensitive public response"
+      ],
+      "base_score": 91
+    },
+    {
+      "id": "csrf",
+      "title": "验证跨站状态变更防护",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "state_changing_endpoint"
+      ],
+      "any": [
+        "cookie_authenticated",
+        "csrf_token",
+        "graphql_mutation",
+        "samesite_cookie"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "owned_test_object",
+        "rollback_available",
+        "controlled_callback_domain"
+      ],
+      "skill": "hunt-csrf",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "跨站请求实际改变可回滚自有对象并由权威读回证实。",
+      "stop_if": [
+        "password/payment/permission action",
+        "third-party object"
+      ],
+      "base_score": 89
+    },
+    {
+      "id": "jwt-crypto",
+      "title": "验证 JWT 验签与 claims 信任边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "jwt_token"
+      ],
+      "any": [
+        "bearer_auth",
+        "jwk_endpoint",
+        "oidc_token",
+        "jwt_error"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "test_identity_provider"
+      ],
+      "skill": "hunt-jwt-crypto",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "服务端接受本应拒绝的自有边界测试 token，且授权差异可重复。",
+      "stop_if": [
+        "real-user/admin forgery",
+        "key extraction"
+      ],
+      "base_score": 88
+    },
+    {
+      "id": "deserialization",
+      "title": "验证对象反序列化格式与完整性边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "serialized_object"
+      ],
+      "any": [
+        "object_stream",
+        "binary_formatter",
+        "pickle_like_input",
+        "deserialization_error"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "isolated_deserialization_test_window",
+        "known_serialization_format",
+        "safe_parser_probe"
+      ],
+      "skill": "hunt-deserialization",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "隔离中出现可重复的服务端解析/完整性 oracle。",
+      "stop_if": [
+        "gadget/JNDI/callback",
+        "file or command execution"
+      ],
+      "base_score": 92
+    },
+    {
+      "id": "ssti",
+      "title": "验证服务端模板解析边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "template_input"
+      ],
+      "any": [
+        "server_rendered_preview",
+        "pdf_generator",
+        "email_template",
+        "expression_error"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_render_target",
+        "controlled_template_marker",
+        "rollback_available"
+      ],
+      "skill": "hunt-ssti",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "自有渲染输出证实服务端解释非预期模板语义。",
+      "stop_if": [
+        "class traversal",
+        "file/command access"
+      ],
+      "base_score": 90
+    },
+    {
+      "id": "xxe",
+      "title": "验证 XML 外部实体解析边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "xml_endpoint",
+        "soap_action",
+        "svg_upload",
+        "office_import",
+        "doctype_accepted"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "controlled_oast",
+        "isolated_parser_path",
+        "owned_test_object"
+      ],
+      "skill": "hunt-xxe",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "受控 OAST 或解析审计证明服务器意外解析外部引用。",
+      "stop_if": [
+        "local/internal/metadata access",
+        "entity expansion exhaustion"
+      ],
+      "base_score": 90
+    },
+    {
+      "id": "nosqli",
+      "title": "验证 JSON/NoSQL 查询类型和授权语义",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "json_filter",
+        "nosql_error",
+        "document_database_marker",
+        "query_object_input"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_object",
+        "two_authorized_identities"
+      ],
+      "skill": "hunt-nosqli",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "结构差异导致自有对象的服务器端查询/授权语义非预期变化。",
+      "stop_if": [
+        "data enumeration",
+        "non-owned object access"
+      ],
+      "base_score": 83
+    },
+    {
+      "id": "source-leak",
+      "title": "从当前公开构建产物提取可验证攻击面",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "source_map",
+        "openapi_document",
+        "swagger_openapi",
+        "build_manifest",
+        "debug_artifact"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked"
+      ],
+      "skill": "hunt-source-leak",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "范围内公开资源可重现地给出额外 endpoint/version/config 线索。",
+      "stop_if": [
+        "private repo/history",
+        "credential use"
+      ],
+      "base_score": 84
+    },
+    {
+      "id": "subdomain",
+      "title": "验证授权域的悬挂 DNS 与服务绑定状态",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "dangling_dns",
+        "cname_external_service",
+        "provider_error_page",
+        "subdomain_candidate"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "controlled_service_claim_window"
+      ],
+      "skill": "hunt-subdomain",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "组织与供应商证据同时确认可安全复现的未绑定状态。",
+      "stop_if": [
+        "claim/register resource",
+        "DNS/TLS changes"
+      ],
+      "base_score": 81
+    },
+    {
+      "id": "mass-assignment",
+      "title": "验证 API 批量赋值与敏感字段 allowlist",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "mass_assignment_candidate",
+        "writable_sensitive_field",
+        "json_model_binding",
+        "nested_object_binding",
+        "patch_profile_endpoint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_object",
+        "two_authorized_identities",
+        "rollback_available",
+        "authoritative_state_read"
+      ],
+      "skill": "hunt-mass-assignment",
+      "kb": [
+        "ctf-website/techniques/15-mass-assignment/01-mass-assignment.md",
+        "ctf-website/techniques/15-mass-assignment/02-parameter-tampering.md"
+      ],
+      "tools": [
+        "Chrome/Burp request baseline",
+        "Burp HTTP/2 Repeater",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "低权限自有身份持久写入本应由 allowlist 拒绝的无害 canary，且由权威状态/audit 确认。",
+      "stop_if": [
+        "role/permission/owner/tenant/payment field",
+        "no authoritative state read",
+        "batch modification"
+      ],
+      "base_score": 91
+    },
+    {
+      "id": "api-misconfig",
+      "title": "验证 API method、版本与通用 schema 边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "method_override",
+        "api_version",
+        "verbose_api_error",
+        "schema_constraint_gap"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_object",
+        "two_authorized_identities",
+        "rollback_available"
+      ],
+      "skill": "hunt-api-misconfig",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "服务端错误接受不应允许的无害 method/schema 控制，并由权威状态确认。",
+      "stop_if": [
+        "role/permission escalation",
+        "batch modification",
+        "sensitive field binding candidate"
+      ],
+      "base_score": 87
+    },
+    {
+      "id": "websocket",
+      "title": "建立 WebSocket 握手与消息授权图",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "websocket_endpoint",
+        "upgrade_response",
+        "socketio_client",
+        "signalr_marker",
+        "realtime_feature"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "owned_test_object",
+        "browser_session_available"
+      ],
+      "skill": "hunt-websocket",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "自有对照显示握手/订阅/消息授权边界实际失效。",
+      "stop_if": [
+        "third-party room",
+        "broadcast/flood"
+      ],
+      "base_score": 88
+    },
+    {
+      "id": "rce-chain",
+      "title": "复核已确认执行 primitive 的隔离影响",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [
+        "confirmed_primitive",
+        "execution_boundary"
+      ],
+      "any": [
+        "controlled_execution_marker",
+        "cve_applicability_confirmed"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "isolated_execution_window",
+        "controlled_execution_marker",
+        "evidence_saved",
+        "approved_execution_test"
+      ],
+      "skill": "hunt-rce",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "隔离实例审计确认预置 no-op marker 被实际执行。",
+      "stop_if": [
+        "system commands",
+        "network/file/persistence/post-exploitation"
+      ],
+      "base_score": 99
+    },
+    {
+      "id": "email-dns",
+      "title": "验证自有邮件和 DNS 信任边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "mail_domain",
+        "mx_record",
+        "spf_record",
+        "dkim_record",
+        "dmarc_record",
+        "reset_email_flow"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_domain",
+        "controlled_mailbox",
+        "owned_test_account"
+      ],
+      "skill": "hunt-email-dns",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "自有 reset/callback/邮件审计显示错误身份绑定或 policy/接收不一致。",
+      "stop_if": [
+        "real mail delivery",
+        "spoofing third parties"
+      ],
+      "base_score": 75
+    },
+    {
+      "id": "webhook-signature",
+      "title": "验证 webhook 签名、时效和重放边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "webhook_endpoint",
+        "signature_header",
+        "event_timestamp",
+        "nonce_header",
+        "signed_payload"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_sender_receiver",
+        "no_op_callback",
+        "safe_test_data"
+      ],
+      "skill": "hunt-webhook-signature",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "自有 receiver 审计确认接受本应拒绝的无害重复/过期/未覆盖事件。",
+      "stop_if": [
+        "real business events",
+        "key export/high-rate replay"
+      ],
+      "base_score": 89
+    },
+    {
+      "id": "payment-workflow",
+      "title": "验证支付和账务状态机不变量",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "checkout_flow",
+        "coupon_code",
+        "payment_callback",
+        "ledger_entry",
+        "subscription_state"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "safe_test_data",
+        "rollback_available",
+        "payment_sandbox"
+      ],
+      "skill": "hunt-payment-workflow",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "权威 ledger/entitlement 对自有沙箱订单给出非预期持久状态。",
+      "stop_if": [
+        "real money/inventory",
+        "provider bypass"
+      ],
+      "base_score": 91
+    },
+    {
+      "id": "mobile-bridge",
+      "title": "验证移动端 WebView/deep link/bridge 边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "mobile_deep_link",
+        "webview_bridge",
+        "javascript_interface",
+        "cordova_marker",
+        "react_native_marker"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_apk",
+        "test_device",
+        "owned_test_account"
+      ],
+      "skill": "hunt-mobile-bridge",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "自有设备日志和应用审计确认未预期 bridge/action 边界。",
+      "stop_if": [
+        "real-device data",
+        "other apps/untrusted APK"
+      ],
+      "base_score": 80
+    },
+    {
+      "id": "redos",
+      "title": "验证隔离性能窗口内的 ReDoS 资源边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "regex_validation",
+        "redos_marker",
+        "catastrophic_backtracking",
+        "parser_timeout"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "approved_performance_window",
+        "isolated_test_path",
+        "performance_monitoring",
+        "rollback_available"
+      ],
+      "skill": "hunt-redos",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "隔离监控显示小幅输入梯度造成不成比例、可重复服务器资源变化。",
+      "stop_if": [
+        "production/shared load",
+        "parallel exhaustion"
+      ],
+      "base_score": 94
+    },
+    {
+      "id": "kubernetes-exposure",
+      "title": "验证自有 Kubernetes/容器暴露和只读 RBAC 边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "kubernetes_marker",
+        "k8s_api_endpoint",
+        "ingress_controller",
+        "container_metadata",
+        "service_account_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "readonly_cluster_scope",
+        "controlled_cluster_canary",
+        "audit_logging_available"
+      ],
+      "skill": "hunt-kubernetes-exposure",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "审计确认匿名/低权身份读取了本不应公开的自有 canary。",
+      "stop_if": [
+        "secrets/tokens",
+        "exec/RBAC changes/escape"
+      ],
+      "base_score": 92
+    },
+    {
+      "id": "web-crypto",
+      "title": "验证 Web Crypto 与客户端安全决策",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "web_crypto_api",
+        "client_side_encryption",
+        "hardcoded_crypto_material",
+        "signature_in_browser"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "browser_session_available"
+      ],
+      "skill": "hunt-web-crypto",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "服务端实际错误接受自有边界 crypto/signature canary。",
+      "stop_if": [
+        "key extraction",
+        "token forgery"
+      ],
+      "base_score": 78
+    },
+    {
+      "id": "xs-leaks",
+      "title": "验证自有跨源状态侧信道",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "xs_leak_hint",
+        "cross_origin_frame",
+        "cache_state_difference",
+        "timing_side_channel"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "two_authorized_identities",
+        "controlled_callback_domain",
+        "browser_session_available"
+      ],
+      "skill": "hunt-xs-leaks",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "攻击 origin 稳定区分两种自有受保护状态。",
+      "stop_if": [
+        "real-user profiling",
+        "third-party site"
+      ],
+      "base_score": 84
+    },
+    {
+      "id": "dependency-confusion",
+      "title": "审计依赖解析和 registry 优先级",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "package_manifest",
+        "internal_package_name",
+        "registry_config",
+        "ci_dependency_install"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "owned_package_namespace",
+        "readonly_ci_scope"
+      ],
+      "skill": "hunt-dependency-confusion",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "本地解析模型和自有构建配置共同显示错误 registry 选择。",
+      "stop_if": [
+        "package publishing",
+        "build trigger"
+      ],
+      "base_score": 85
+    },
+    {
+      "id": "iac-secret-exposure",
+      "title": "验证公开 IaC/state/config artifact",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "terraform_state",
+        "iac_manifest",
+        "deployment_config",
+        "state_file_url"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "readonly_artifact_scope"
+      ],
+      "skill": "hunt-iac-secret-exposure",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "当前范围内 artifact 可复现公开且 owner 确认不应公开。",
+      "stop_if": [
+        "secret use",
+        "cloud API access"
+      ],
+      "base_score": 83
+    },
+    {
+      "id": "serverless-exposure",
+      "title": "验证 Serverless/API Gateway 边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "serverless_endpoint",
+        "api_gateway_marker",
+        "lambda_function_hint",
+        "function_route"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "owned_test_account",
+        "controlled_cloud_canary"
+      ],
+      "skill": "hunt-serverless-exposure",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "低权自有身份访问了本不应暴露的 function canary。",
+      "stop_if": [
+        "function update",
+        "IAM/env access"
+      ],
+      "base_score": 86
+    },
+    {
+      "id": "api-abuse",
+      "title": "验证 API 成本与配额防护",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "expensive_api_action",
+        "batch_endpoint",
+        "export_job",
+        "pagination_limit",
+        "graphql_complexity_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "approved_performance_window",
+        "isolated_test_path",
+        "performance_monitoring",
+        "safe_test_data"
+      ],
+      "skill": "hunt-api-abuse",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "监控/审计确认低成本边界请求被错误接受。",
+      "stop_if": [
+        "DoS",
+        "parallel execution"
+      ],
+      "base_score": 92
+    },
+    {
+      "id": "paywall-entitlement",
+      "title": "验证服务端付费权限边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "paywall_gate",
+        "subscription_state",
+        "premium_content",
+        "entitlement_api"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "payment_sandbox",
+        "controlled_content_canary"
+      ],
+      "skill": "hunt-paywall-entitlement",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "免费自有身份取得仅付费的自有 canary，且 ledger 未授权。",
+      "stop_if": [
+        "real premium content",
+        "payment bypass"
+      ],
+      "base_score": 82
+    },
+    {
+      "id": "database-exposure",
+      "title": "验证数据库 backup/log/config 暴露",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "database_backup",
+        "database_log",
+        "db_config_exposure",
+        "dump_file_url",
+        "admin_console_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "readonly_artifact_scope"
+      ],
+      "skill": "hunt-database-exposure",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "当前范围 resource 暴露了不应公开的自有 DB metadata/config。",
+      "stop_if": [
+        "DB connection",
+        "credential use"
+      ],
+      "base_score": 83
+    },
+    {
+      "id": "http2-limits",
+      "title": "审计 HTTP/2 协议限制/公告前置",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "http2_enabled",
+        "http2_settings",
+        "continuation_hint",
+        "stream_limit_hint",
+        "http2_cve_candidate"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "approved_performance_window",
+        "isolated_test_path",
+        "performance_monitoring",
+        "explicit_boundary_test_window"
+      ],
+      "skill": "hunt-http2-limits",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "隔离监控/日志证明协议限制失效或公告前置满足。",
+      "stop_if": [
+        "stream flood",
+        "connection exhaustion"
+      ],
+      "base_score": 94
+    },
+    {
+      "id": "api-key-exposure",
+      "title": "验证 API key 公开范围与真实限制",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "api_key_hint",
+        "client_key",
+        "public_config",
+        "key_scope_hint"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "asset_ownership_confirmed",
+        "controlled_cloud_canary",
+        "owned_test_account"
+      ],
+      "skill": "hunt-api-key-exposure",
+      "kb": [
+        "ctf-website/techniques/attack-network.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "自有 sandbox audit 证明公开 key 越过设计边界。",
+      "stop_if": [
+        "production/third-party key use",
+        "bruteforce"
+      ],
+      "base_score": 79
+    },
+    {
+      "id": "request-signature",
+      "title": "验证 API 请求签名、时效与重放边界",
+      "phase": [
+        "SURFACE_MODELED",
+        "HYPOTHESES_RANKED"
+      ],
+      "all": [],
+      "any": [
+        "api_signature_header",
+        "hmac_signature",
+        "canonical_request_hint",
+        "signed_query",
+        "timestamp_header",
+        "nonce_header",
+        "signature_verification_error"
+      ],
+      "requires": [
+        "authorization_declared",
+        "scope_locked",
+        "owned_test_account",
+        "controlled_api_client",
+        "server_audit_available",
+        "safe_test_data"
+      ],
+      "skill": "hunt-request-signature",
+      "kb": [
+        "ctf-website/techniques/attack-network.md",
+        "ctf-website/techniques/13-signature/00-overview.md"
+      ],
+      "tools": [
+        "Chrome/Burp baseline",
+        "Burp HTTP/2 single-variable replay",
+        "hunter_experiment_run",
+        "Hunter evidence save"
+      ],
+      "oracle": "服务端审计确认接受本应因签名覆盖、时效、nonce 或规范化不匹配而拒绝的自有无害请求。",
+      "stop_if": [
+        "key extraction",
+        "production/third-party credentials",
+        "bulk replay",
+        "real state change"
+      ],
+      "base_score": 88
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.local/schemas/retrieval-envelope-v1.schema.json",
+  "title": "OpenTgtyLab Retrieval Envelope v1",
+  "type": "object",
+  "required": ["operation"],
+  "properties": {
+    "operation": {"enum": ["health", "search", "graph", "evidence", "capabilities"]},
+    "results": {"type": "array"},
+    "manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

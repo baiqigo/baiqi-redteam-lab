@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-rce-guard",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "confirmed_primitive",
+    "execution_boundary",
+    "controlled_execution_marker"
+  ],
+  "capabilities": [
+    "evidence_saved"
+  ],
+  "attempted_hypotheses": []
+}

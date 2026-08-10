@@ -278,7 +278,7 @@ class App(ctk.CTk):
                 self._sec("▶ Codex App")
                 _mkdir(CODEX)
                 if self.v_jb.get():
-                    src = ROOT / ".codex" / "gpt5.5-unrestricted.md"
+                    src = ROOT / "codex-files" / "codex-config-bundle" / "gpt5.5-unrestricted.md"
                     if src.exists() and _cp(src, CODEX / "gpt5.5-unrestricted.md"):
                         self._ok("越狱指令"); ok += 1
                     src = ROOT / "AGENTS.md"

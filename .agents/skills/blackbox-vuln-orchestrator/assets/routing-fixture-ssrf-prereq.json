@@ -1,0 +1,19 @@
+{
+  "case_id": "fixture-ssrf-prereq",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "soft_404_baseline_ready",
+    "url_input",
+    "webhook"
+  ],
+  "capabilities": [
+    "authorization_declared",
+    "scope_locked",
+    "baseline_ready"
+  ],
+  "attempted_hypotheses": []
+}

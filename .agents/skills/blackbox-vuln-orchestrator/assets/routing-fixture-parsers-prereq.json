@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-parsers",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "serialized_object",
+    "template_input",
+    "xml_endpoint",
+    "object_stream",
+    "server_rendered_preview"
+  ],
+  "capabilities": [],
+  "attempted_hypotheses": []
+}

@@ -1,0 +1,27 @@
+{
+  "authorization": {
+    "declared": true,
+    "scope_locked": true,
+    "note": "Synthetic authorized training fixture; no live target."
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "surface": {
+    "hosts": [
+      "https://training.invalid"
+    ],
+    "endpoints": [],
+    "object_ids": [],
+    "parameters": []
+  },
+  "evidence": [],
+  "attempted_hypotheses": [],
+  "blockers": [],
+  "case_id": "fixture-cloud-cicd-prereq",
+  "observations": [
+    "cloud_resource_reference",
+    "bucket_reference",
+    "cicd_marker",
+    "artifact_url"
+  ],
+  "capabilities": []
+}

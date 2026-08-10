@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "max_concurrency": 4,
+  "attack_graph_path": "data/knowledge/attack-graph-v1.json",
+  "workers": [
+    {
+      "worker_id": "recon-cli@1",
+      "cli": "generic",
+      "capabilities": ["web.recon.surface"],
+      "command": ["python", "path/to/recon_worker.py"],
+      "timeout_seconds": 300
+    },
+    {
+      "worker_id": "sqli-cli@1",
+      "cli": "generic",
+      "capabilities": ["web.sqli.validate"],
+      "command": ["python", "path/to/sqli_worker.py"],
+      "timeout_seconds": 300
+    },
+    {
+      "worker_id": "evidence-cli@1",
+      "cli": "generic",
+      "capabilities": ["evidence.verify"],
+      "command": ["python", "path/to/evidence_worker.py"],
+      "timeout_seconds": 300
+    }
+  ]
+}

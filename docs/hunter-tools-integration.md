@@ -5,10 +5,21 @@ OpenTgtyLab keeps web-security automation in the independent `Hunter` repository
 ## Responsibilities
 
 - `hunter_tools`: web/API recon, vulnerability analysis, payloads, Burp proof plans, sessions, reports, and OpenTgtyLab workspace coordination.
-- `reverse_lab_tools`: project KB routing plus PE/APK/Frida/Ghidra and general reverse-engineering workflows.
+- Reverse-engineering sources remain optional in this checkout; Hunter currently merges the repository's `reverse_lab_tools` implementation into `hunter_tools` as `re_*` tools, so do not start a second `reverse_lab_tools` server.
 - Shared contract: `cases/<slug>/state.json`, project KB, and evidence/note/report artifact paths.
 
-## Required environment
+## Runtime and artifact paths
+
+The verifier and project manager prefer Hunter's virtual environment
+(`.venv/Scripts/python.exe` on Windows, `.venv/bin/python` on POSIX). An
+explicit `--python` value or `HUNTER_TOOLS_PYTHON` takes precedence. This
+keeps MCP registration and verification on the interpreter containing Hunter's
+`mcp` dependency.
+
+Hunter's canonical note and report paths are `exports/notes/` and
+`exports/reports/`. Workspace health creates and probes these directories and
+reports `writable_notes` and `writable_reports` alongside directory checks.
+
 
 Set `OPEN_TGTYLAB_ROOT` to the absolute checkout path. The Hunter adapter also accepts `OPEN_TGTYLAB_WORKSPACE` or `TGTYLAB_ROOT`, but the canonical variable is `OPEN_TGTYLAB_ROOT`.
 
@@ -37,14 +48,14 @@ HTTP execution remains `Burp send_http2_request` first and `http_probe` second. 
 Run:
 
 ```powershell
-python scripts/misc/verify_hunter_tools_integration.py
+uv run --project "${HOME}/.agents/skills/hunter" --with pyyaml python scripts/misc/verify_hunter_tools_integration.py
 ```
 
 The check validates both project registrations, expands `${HOME}` and
 `${workspaceFolder}`, and fails on any legacy `hunter` server, entrypoint or
 workspace mismatch, missing contract field, missing required tool, FastMCP
 tool-count mismatch, server-name mismatch, or workspace-health mismatch. The
-current contract requires all 111 registered Hunter tools.
+current checkout reports 303 registered Hunter tools and the integration contract requires at least 198 registered tools plus all required contract tools.
 
 ## Integration v2 lifecycle
 

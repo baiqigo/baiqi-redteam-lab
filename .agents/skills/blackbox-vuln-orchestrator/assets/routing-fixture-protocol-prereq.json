@@ -1,0 +1,18 @@
+{
+  "case_id": "fixture-protocol-prereq",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "phase": "HYPOTHESES_RANKED",
+  "observations": [
+    "reverse_proxy",
+    "http1_http2_downgrade",
+    "cacheable_response",
+    "x_cache_header"
+  ],
+  "capabilities": [
+    "request_baseline"
+  ],
+  "attempted_hypotheses": []
+}

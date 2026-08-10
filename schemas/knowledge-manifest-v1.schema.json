@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-tgtylab.local/schemas/knowledge-manifest-v1.schema.json",
+  "title": "OpenTgtyLab Knowledge Manifest v1",
+  "type": "object",
+  "required": ["schema_version", "contract", "records", "evidence", "diagnostics", "manifest_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "contract": {"const": "knowledge-manifest-v1"},
+    "case_slug": {"type": "string"},
+    "records": {"type": "array", "items": {"$ref": "knowledge-record-v1.schema.json"}},
+    "evidence": {"type": "array"},
+    "diagnostics": {"type": "array"},
+    "manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

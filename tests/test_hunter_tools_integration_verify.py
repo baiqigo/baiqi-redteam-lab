@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from scripts.misc.verify_hunter_tools_integration import verify_integration
+from scripts.misc.hunter_tools_manager import resolve_hunter_python
 
 
 VERSION_FIELDS = {
@@ -102,6 +103,24 @@ def _write_fixture(
         encoding="utf-8",
     )
     return root, entrypoint
+
+
+def test_hunter_python_prefers_venv(tmp_path, monkeypatch):
+    hunter = tmp_path / "hunter"
+    venv_python = hunter / "Scripts" / "python.exe"
+    venv_python.parent.mkdir(parents=True)
+    venv_python.write_text("", encoding="utf-8")
+    monkeypatch.delenv("HUNTER_TOOLS_PYTHON", raising=False)
+    assert Path(resolve_hunter_python(hunter)) == venv_python.resolve()
+
+
+def test_hunter_python_honors_environment_override(tmp_path, monkeypatch):
+    hunter = tmp_path / "hunter"
+    override = tmp_path / "custom-python.exe"
+    hunter.mkdir()
+    override.write_text("", encoding="utf-8")
+    monkeypatch.setenv("HUNTER_TOOLS_PYTHON", str(override))
+    assert Path(resolve_hunter_python(hunter)) == override.resolve()
 
 
 def test_verifier_rejects_contract_required_tool_missing_from_registry(
@@ -220,10 +239,11 @@ def test_committed_project_configs_resolve_to_this_checkout():
     assert result["status"] == "ok", result["errors"]
 
 
-def test_readme_uses_current_hunter_tool_count():
+def test_readme_describes_dynamic_hunter_tool_count():
     readme = (
         Path(__file__).parents[1] / "README.md"
     ).read_text(encoding="utf-8")
 
-    assert "current integration exposes 111 Hunter tools" in readme
+    assert "registered count is reported by `verify_hunter_tools_integration.py`" in readme
+    assert "current integration exposes 111 Hunter tools" not in readme
     assert "current integration exposes 94 Hunter tools" not in readme

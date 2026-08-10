@@ -868,22 +868,22 @@ if (Test-Path $skillSrc) {
     Write-Host "    reverse-flow skill -> ~/.claude/skills/" -ForegroundColor Green
 }
 
-# Deploy to ~/.codex/skills/
-$codexSkillDst = Join-Path (Join-Path $USER_HOME '.codex') 'skills' | Join-Path -ChildPath 'reverse-flow'
+# Deploy to ~/.agents/skills/
+$agentsSkillDst = Join-Path (Join-Path $USER_HOME '.agents') 'skills' | Join-Path -ChildPath 'reverse-flow'
 if (Test-Path $skillSrc) {
-    New-DirSafe $codexSkillDst | Out-Null
-    Copy-FileSafe (Join-Path $skillSrc 'SKILL.md') (Join-Path $codexSkillDst 'SKILL.md') | Out-Null
+    New-DirSafe $agentsSkillDst | Out-Null
+    Copy-FileSafe (Join-Path $skillSrc 'SKILL.md') (Join-Path $agentsSkillDst 'SKILL.md') | Out-Null
     foreach ($sub in @('references', 'scripts', 'agents')) {
         $srcDir = Join-Path $skillSrc $sub
         if (Test-Path $srcDir) {
-            $dstDir = Join-Path $codexSkillDst $sub
+            $dstDir = Join-Path $agentsSkillDst $sub
             New-DirSafe $dstDir | Out-Null
             Get-ChildItem $srcDir | ForEach-Object {
                 Copy-FileSafe $_.FullName (Join-Path $dstDir $_.Name) | Out-Null
             }
         }
     }
-    Write-Host "    reverse-flow skill -> ~/.codex/skills/" -ForegroundColor Green
+    Write-Host "    reverse-flow skill -> ~/.agents/skills/" -ForegroundColor Green
 }
 
 # ========== Auto-install reverse engineering tools ==========

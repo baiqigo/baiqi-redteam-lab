@@ -1,15 +1,53 @@
-﻿{
+{
   "mcpServers": {
-    "reverse_lab_tools": {
-      "command": "uv",
-      "args": ["run", "--project", "tools/skills/mcp/ReverseLabToolsMCP", "python", "tools/skills/mcp/ReverseLabToolsMCP/reverse_lab_tools_mcp.py"],
-      "env": {}
-    },
     "hunter_tools": {
       "command": "python",
-      "args": ["/absolute/path/to/.agents/skills/hunter/mcp_server.py"],
+      "args": [
+        "scripts/misc/mcp_stdio_launcher.py",
+        "hunter"
+      ],
       "env": {
-        "OPEN_TGTYLAB_ROOT": "/absolute/path/to/Open-tgtylab"
+        "OPEN_TGTYLAB_ROOT": "."
+      }
+    },
+    "kali_docker_tools": {
+      "command": "python",
+      "args": [
+        "scripts/misc/mcp_stdio_launcher.py",
+        "kali"
+      ],
+      "env": {
+        "KALI_DOCKER_CONTAINER": "kali-tools",
+        "OPEN_TGTYLAB_ROOT": ".",
+        "KALI_DOCKER_HTTP_PROXY": "http://host.docker.internal:17890",
+        "KALI_DOCKER_NO_PROXY": "localhost,127.0.0.1,::1,host.docker.internal"
+      }
+    },
+    "burp_mcp": {
+      "command": "python",
+      "args": [
+        "scripts/misc/mcp_stdio_launcher.py",
+        "burp"
+      ],
+      "env": {
+        "BURP_MCP_SSE_URL": "http://127.0.0.1:9876"
+      }
+    },
+    "chrome_mcp": {
+      "command": "python",
+      "args": [
+        "scripts/misc/mcp_stdio_launcher.py",
+        "chrome"
+      ],
+      "env": {}
+    },
+    "knowledge_database": {
+      "command": "python",
+      "args": [
+        "scripts/knowledge_mcp.py"
+      ],
+      "env": {
+        "OPEN_TGTYLAB_ROOT": "."
       }
     }
   }

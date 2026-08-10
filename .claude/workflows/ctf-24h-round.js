@@ -110,13 +110,9 @@ phase('阶段二：单轮自动推进')
 const autopilot = await agent(
   `基于上一阶段 checkpoint，执行一轮确定性 autopilot。不要开启无限循环；只跑一轮。
 
-## 优先命令
+## 执行方式
 
-\`\`\`bash
-python3 scripts/ctf-website/ctf_autopilot.py ${manifest} --max-actions ${maxActions} ${execute ? '--execute' : ''}
-\`\`\`
-
-如果 manifest 路径与 checkpoint 输出不同，改用 checkpoint 中的实际路径。
+根据 checkpoint 的 \`next_actions\` 执行一轮有界动作；不要依赖不存在的本地 autopilot 脚本，也不要开启无限循环。
 
 ## 要求
 

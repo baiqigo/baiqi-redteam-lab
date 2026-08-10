@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-protocol-abuse-prereq",
+  "phase": "HYPOTHESES_RANKED",
+  "authorization": {
+    "declared": true,
+    "scope_locked": true
+  },
+  "observations": [
+    "http2_enabled",
+    "http2_settings",
+    "expensive_api_action",
+    "batch_endpoint"
+  ],
+  "capabilities": [],
+  "attempted_hypotheses": []
+}

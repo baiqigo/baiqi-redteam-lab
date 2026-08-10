@@ -137,7 +137,19 @@
     "metrics": {
       "type": "object"
     },
-    "next_steps": {
+    "report_path": {
+      "type": "string"
+    },
+    "supervisor": {
+      "type": "object"
+    },
+    "blackboard": {
+      "type": "object"
+    },
+    "retrieval": {
+      "type": "object"
+    },
+    "proof_materializations": {
       "type": "array"
     },
     "slug": {

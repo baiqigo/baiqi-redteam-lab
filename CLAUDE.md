@@ -533,18 +533,21 @@ A: 报告："发现硬编码密钥 (redacted)，不记录。" 分析密钥用途
 
 # §E — 知识库驱动分析
 
-不靠训练知识，靠结构化技术文档。开始分析前先查知识库。
+外部知识库（MCP `knowledge_database`）只做**检索与推荐参考**，不做攻击决策。
+决策、工具排序、验证仍由模型 + Hunter/Skills 负责；Case evidence 为准。
 
-1. **分析样本前** → `kb_router("PE packer analysis")` 查相关技术
-2. **遇到 CTF 题型** → `kb_router("JWT alg-none")` 查解法模板
-3. **Android 分析** → `kb_router("Frida SSL pinning bypass")` 查 hook 脚本
-4. **不确定下一步** → `kb_catalog` 看所有可用技术板块
+1. **资产测绘 / surface 完成后** → `knowledge_recommend(case_slug)`  
+   从 `observations` / `observations_add` / `surface.xhr_fetch` / `api_parameter_map` 抽 stacks、signals、interesting params，语义检索外部 cheat sheet / payload / nuclei / WAF 指纹。
+2. **有明确技术问题** → `knowledge_search("Spring Boot Actuator heapdump")`  
+   返回 provenance + 本地 snippet；当参考，不当结论。
+3. **服务是否可用** → `knowledge_health`（`qdrant_points > 0` 且 embedding key 已配置）
+4. **逆向/Android 技法**仍可走 hunter/re 工具链与 secknowledge skill；不要把旧 `kb_router` / `kb_catalog` 当成当前 MCP 入口。
 
 ```
-Q: 这个 APK 的通信被加密了
-A: 先 kb_router("Android crypto") 查加密分析技术 →
-   android_crypto_unpack_recipe 抓 key/iv →
-   solve_crypto_from_evidence 自动尝试解密
+Q: 测绘完了，Laravel + 未授权 orderInfo
+A: knowledge_recommend(case_slug) 或
+   knowledge_search("Laravel IDOR order API unauthenticated")
+   → 读 snippet / source_path → 模型决定下一步验证
 ```
 
 # §F — 样本管理规范

@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "contract": "Every Markdown technique in the project Web/CTF KB is explicitly classified. Route IDs are evidence-gated candidates, not permission to execute target actions.",
+  "techniques": [
+    {
+      "path": "00-workflow/24h-loop-orchestration.md",
+      "topic": "24h loop orchestration",
+      "routes": [
+        "baseline",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "01-recon/captcha-bypass.md",
+      "topic": "captcha bypass",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "验证码/防护墙处理必须由人工授权处理；不把绕过机制纳入自动化路由。"
+    },
+    {
+      "path": "01-recon/cloudflare-bypass.md",
+      "topic": "cloudflare bypass",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "验证码/防护墙处理必须由人工授权处理；不把绕过机制纳入自动化路由。"
+    },
+    {
+      "path": "01-recon/fofa-hunting.md",
+      "topic": "fofa hunting",
+      "routes": [
+        "baseline",
+        "asset-surface"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "01-recon/recon-routing.md",
+      "topic": "recon routing",
+      "routes": [
+        "baseline",
+        "asset-surface"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "01-recon/version-fingerprinting.md",
+      "topic": "version fingerprinting",
+      "routes": [
+        "asset-surface",
+        "cve-triage"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "02-auth/host-header.md",
+      "topic": "host header",
+      "routes": [
+        "host-header"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "02-auth/jwt/00-overview.md",
+      "topic": "00 overview",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/01-alg-none.md",
+      "topic": "01 alg none",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/02-algorithm-confusion.md",
+      "topic": "02 algorithm confusion",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/03-weak-key-bruteforce.md",
+      "topic": "03 weak key bruteforce",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/04-kid-injection.md",
+      "topic": "04 kid injection",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/05-jku-x5u-abuse.md",
+      "topic": "05 jku x5u abuse",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/06-claim-missing.md",
+      "topic": "06 claim missing",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/07-theft-replay.md",
+      "topic": "07 theft replay",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/08-cve-library.md",
+      "topic": "08 cve library",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/09-toolchain-defense.md",
+      "topic": "09 toolchain defense",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/09-toolchain-operations.md",
+      "topic": "09 toolchain operations",
+      "routes": [
+        "jwt-crypto"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 IdP、测试 token 或服务端验证审计；不猜测密钥、不伪造第三方身份。"
+    },
+    {
+      "path": "02-auth/jwt/README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "02-auth/ldap-injection.md",
+      "topic": "ldap injection",
+      "routes": [
+        "ldap-injection"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "02-auth/oauth-sso.md",
+      "topic": "oauth sso",
+      "routes": [
+        "oauth-oidc"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "02-auth/saml-attacks.md",
+      "topic": "saml attacks",
+      "routes": [
+        "saml-sso"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/graphql.md",
+      "topic": "graphql",
+      "routes": [
+        "graphql-websocket"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/grpc-protobuf.md",
+      "topic": "grpc protobuf",
+      "routes": [
+        "grpc"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/hpp-crlf.md",
+      "topic": "hpp crlf",
+      "routes": [
+        "http-parameter-pollution",
+        "crlf-injection"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/prototype-pollution.md",
+      "topic": "prototype pollution",
+      "routes": [
+        "prototype-pollution"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/redos-timing.md",
+      "topic": "redos timing",
+      "routes": [
+        "redos"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/sqli-nosqli.md",
+      "topic": "sqli nosqli",
+      "routes": [
+        "sqli-nosqli",
+        "nosqli"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "03-injection/ssti.md",
+      "topic": "ssti",
+      "routes": [
+        "ssti"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "04-ssrf/open-redirect.md",
+      "topic": "open redirect",
+      "routes": [
+        "open-redirect"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "04-ssrf/ssrf.md",
+      "topic": "ssrf",
+      "routes": [
+        "ssrf"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "05-deserialization/deserialization.md",
+      "topic": "deserialization",
+      "routes": [
+        "deserialization"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "06-file-attacks/file-upload-xxe-lfi.md",
+      "topic": "file upload xxe lfi",
+      "routes": [
+        "upload",
+        "upload-execution-boundary",
+        "path-traversal",
+        "lfi-include",
+        "xxe"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "07-client/admin-bot-xss.md",
+      "topic": "admin bot xss",
+      "routes": [
+        "xss"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "07-client/cors-csrf.md",
+      "topic": "cors csrf",
+      "routes": [
+        "cors",
+        "csrf"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "07-client/js-runtime.md",
+      "topic": "js runtime",
+      "routes": [
+        "js-api",
+        "dom-client"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "07-client/postmessage.md",
+      "topic": "postmessage",
+      "routes": [
+        "dom-client"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "07-client/web-crypto-abuse.md",
+      "topic": "web crypto abuse",
+      "routes": [
+        "web-crypto"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "07-client/websocket.md",
+      "topic": "websocket",
+      "routes": [
+        "websocket"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "08-infra/http2-attacks.md",
+      "topic": "http2 attacks",
+      "routes": [
+        "http2-limits"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "08-infra/race-cache-smuggling.md",
+      "topic": "race cache smuggling",
+      "routes": [
+        "race-condition",
+        "cache-poison",
+        "http-smuggling"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "08-infra/web-cache-deception.md",
+      "topic": "web cache deception",
+      "routes": [
+        "cache-deception"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "09-cve/01-browser-sandbox-escape.md",
+      "topic": "01 browser sandbox escape",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "浏览器 sandbox escape 不作为此黑盒 Web 主流程的自动验证路线；仅保留版本/公告研究。"
+    },
+    {
+      "path": "09-cve/02-redis-zipmap-rce.md",
+      "topic": "02 redis zipmap rce",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/03-cpanel-caldav-traversal.md",
+      "topic": "03 cpanel caldav traversal",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/04-nezha-path-traversal-jwt.md",
+      "topic": "04 nezha path traversal jwt",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/05-litellm-privesc.md",
+      "topic": "05 litellm privesc",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/06-nginx-rewrite-heapoverflow.md",
+      "topic": "06 nginx rewrite heapoverflow",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/cve-correlation-graph.md",
+      "topic": "cve correlation graph",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/cve-workflow.md",
+      "topic": "cve workflow",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/multi-cve-chain-playbook.md",
+      "topic": "multi cve chain playbook",
+      "routes": [
+        "cve-triage"
+      ],
+      "status": "conditional",
+      "reason": "必须先确认产品、版本、暴露面和厂商适用范围；不从历史 PoC 推导可利用性。"
+    },
+    {
+      "path": "09-cve/README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "10-cloud/aws-iam-privesc.md",
+      "topic": "aws iam privesc",
+      "routes": [
+        "cloud-misconfig"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "10-cloud/ci-cd-pipeline.md",
+      "topic": "ci cd pipeline",
+      "routes": [
+        "cicd"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "10-cloud/container-runtime-escape.md",
+      "topic": "container runtime escape",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "容器逃逸不作为黑盒 Web 默认路线；仅在独立授权集群和只读证据范围内另行评审。"
+    },
+    {
+      "path": "10-cloud/github-actions-abuse-paths.md",
+      "topic": "github actions abuse paths",
+      "routes": [
+        "cicd"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "10-cloud/k8s-rbac-attack-paths.md",
+      "topic": "k8s rbac attack paths",
+      "routes": [
+        "kubernetes-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "10-cloud/kubernetes-container.md",
+      "topic": "kubernetes container",
+      "routes": [
+        "kubernetes-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "10-cloud/serverless-lambda.md",
+      "topic": "serverless lambda",
+      "routes": [
+        "serverless-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "10-cloud/terraform-state-secrets.md",
+      "topic": "terraform state secrets",
+      "routes": [
+        "iac-secret-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "11-dos/01-valkey-resp-dos.md",
+      "topic": "01 valkey resp dos",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "该类服务可用性测试不在默认 Web 路由中；没有隔离性能窗口时不产生目标动作。"
+    },
+    {
+      "path": "11-dos/README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "11-supply-chain/dependency-confusion.md",
+      "topic": "dependency confusion",
+      "routes": [
+        "dependency-confusion"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "12-payment/payment-bypass.md",
+      "topic": "payment bypass",
+      "routes": [
+        "payment-workflow",
+        "paywall-entitlement"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-callback-async.md",
+      "topic": "payment callback async",
+      "routes": [
+        "payment-workflow",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-digital-goods.md",
+      "topic": "payment digital goods",
+      "routes": [
+        "payment-workflow",
+        "paywall-entitlement"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-email-bounce-idor.md",
+      "topic": "payment email bounce idor",
+      "routes": [
+        "payment-workflow",
+        "idor",
+        "email-dns"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-logic.md",
+      "topic": "payment logic",
+      "routes": [
+        "payment-workflow",
+        "business-logic"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-php.md",
+      "topic": "payment php",
+      "routes": [
+        "payment-workflow"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-race-lost-update.md",
+      "topic": "payment race lost update",
+      "routes": [
+        "payment-workflow",
+        "race-condition"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/payment-subscription.md",
+      "topic": "payment subscription",
+      "routes": [
+        "payment-workflow",
+        "paywall-entitlement"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/platform-fingerprints.md",
+      "topic": "platform fingerprints",
+      "routes": [
+        "baseline",
+        "asset-surface"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "12-payment/README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "12-payment/ticket-rush-api-reversing.md",
+      "topic": "ticket rush api reversing",
+      "routes": [
+        "api-abuse",
+        "race-condition"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "13-signature/00-overview.md",
+      "topic": "00 overview",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/01-algorithm.md",
+      "topic": "01 algorithm",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/02-implementation.md",
+      "topic": "02 implementation",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/03-key-attacks.md",
+      "topic": "03 key attacks",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/04-canonicalization.md",
+      "topic": "04 canonicalization",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/05-length-extension.md",
+      "topic": "05 length extension",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/06-replay-nonce.md",
+      "topic": "06 replay nonce",
+      "routes": [
+        "request-signature",
+        "webhook-signature"
+      ],
+      "status": "conditional",
+      "reason": "需要自有 sender/client、无害请求和服务端签名审计；不提取或猜测密钥。"
+    },
+    {
+      "path": "13-signature/README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "14-idor/01-idor-enumeration.md",
+      "topic": "01 idor enumeration",
+      "routes": [
+        "idor"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "14-idor/02-bac-business-logic.md",
+      "topic": "02 bac business logic",
+      "routes": [
+        "idor",
+        "business-logic"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "15-mass-assignment/01-mass-assignment.md",
+      "topic": "01 mass assignment",
+      "routes": [
+        "mass-assignment"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "15-mass-assignment/02-parameter-tampering.md",
+      "topic": "02 parameter tampering",
+      "routes": [
+        "mass-assignment",
+        "http-parameter-pollution",
+        "business-logic"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "16-rate-limit/01-rate-limit-bypass.md",
+      "topic": "01 rate limit bypass",
+      "routes": [
+        "rate-limit"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "16-rate-limit/02-brute-force-tactics.md",
+      "topic": "02 brute force tactics",
+      "routes": [
+        "rate-limit"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "17-api-attacks/01-api-discovery-leak.md",
+      "topic": "01 api discovery leak",
+      "routes": [
+        "js-api",
+        "shadow-api",
+        "source-leak"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "17-api-attacks/02-api-key-leak.md",
+      "topic": "02 api key leak",
+      "routes": [
+        "api-key-exposure"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "18-cors-csp-advanced/01-csp-bypass.md",
+      "topic": "01 csp bypass",
+      "routes": [
+        "csp"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "18-cors-csp-advanced/02-xs-leaks-browser-sidechannels.md",
+      "topic": "02 xs leaks browser sidechannels",
+      "routes": [
+        "xs-leaks"
+      ],
+      "status": "covered"
+    },
+    {
+      "path": "19-dns-email/01-subdomain-takeover.md",
+      "topic": "01 subdomain takeover",
+      "routes": [
+        "subdomain"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "19-dns-email/02-email-spoofing.md",
+      "topic": "02 email spoofing",
+      "routes": [
+        "email-dns"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "20-oauth-deep/01-oauth-attack-chains.md",
+      "topic": "01 oauth attack chains",
+      "routes": [
+        "oauth-oidc"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "20-oauth-deep/02-session-fixation-attacks.md",
+      "topic": "02 session fixation attacks",
+      "routes": [
+        "session-lifecycle"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "21-mobile-bridge/01-webview-attacks.md",
+      "topic": "01 webview attacks",
+      "routes": [
+        "mobile-bridge"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "21-mobile-bridge/02-cordova-reactnative.md",
+      "topic": "02 cordova reactnative",
+      "routes": [
+        "mobile-bridge"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/01-application-layer-dos.md",
+      "topic": "01 application layer dos",
+      "routes": [
+        "api-abuse"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/02-resource-exhaustion.md",
+      "topic": "02 resource exhaustion",
+      "routes": [
+        "api-abuse"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/03-amplification-drdos.md",
+      "topic": "03 amplification drdos",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "网络层耗尽/反射不属于默认黑盒 Web 验证；禁止自动生成流量或扩大到第三方。"
+    },
+    {
+      "path": "22-dos/04-redos.md",
+      "topic": "04 redos",
+      "routes": [
+        "redos"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/05-http2-continuation.md",
+      "topic": "05 http2 continuation",
+      "routes": [
+        "http2-limits"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/06-tcp-state-exhaustion.md",
+      "topic": "06 tcp state exhaustion",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "网络层耗尽/反射不属于默认黑盒 Web 验证；禁止自动生成流量或扩大到第三方。"
+    },
+    {
+      "path": "22-dos/07-dns-dos.md",
+      "topic": "07 dns dos",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "网络层耗尽/反射不属于默认黑盒 Web 验证；禁止自动生成流量或扩大到第三方。"
+    },
+    {
+      "path": "22-dos/08-tls-exhaustion.md",
+      "topic": "08 tls exhaustion",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "网络层耗尽/反射不属于默认黑盒 Web 验证；禁止自动生成流量或扩大到第三方。"
+    },
+    {
+      "path": "22-dos/09-cache-cdn-dos.md",
+      "topic": "09 cache cdn dos",
+      "routes": [
+        "cache-poison",
+        "cache-deception"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/10-api-abuse.md",
+      "topic": "10 api abuse",
+      "routes": [
+        "api-abuse"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/11-cloud-container-dos.md",
+      "topic": "11 cloud container dos",
+      "routes": [
+        "api-abuse",
+        "cloud-misconfig"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/12-ssrf-dos.md",
+      "topic": "12 ssrf dos",
+      "routes": [
+        "ssrf",
+        "api-abuse"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "22-dos/13-database-dos.md",
+      "topic": "13 database dos",
+      "routes": [
+        "api-abuse",
+        "database-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "23-paywall-bypass/01-paywall-detection-bypass.md",
+      "topic": "01 paywall detection bypass",
+      "routes": [
+        "paywall-entitlement"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "23-paywall-bypass/02-http-header-manipulation.md",
+      "topic": "02 http header manipulation",
+      "routes": [
+        "paywall-entitlement"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "23-paywall-bypass/03-network-rule-blocking.md",
+      "topic": "03 network rule blocking",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "仅客户端显示规避不等于服务端权限漏洞；不把内容提取或客户端绕过纳入验证。"
+    },
+    {
+      "path": "23-paywall-bypass/04-content-extraction.md",
+      "topic": "04 content extraction",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "仅客户端显示规避不等于服务端权限漏洞；不把内容提取或客户端绕过纳入验证。"
+    },
+    {
+      "path": "23-paywall-bypass/05-dom-css-manipulation.md",
+      "topic": "05 dom css manipulation",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "仅客户端显示规避不等于服务端权限漏洞；不把内容提取或客户端绕过纳入验证。"
+    },
+    {
+      "path": "24-database/00-overview.md",
+      "topic": "00 overview",
+      "routes": [
+        "sqli-nosqli",
+        "database-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "24-database/01-sqli-fundamentals.md",
+      "topic": "01 sqli fundamentals",
+      "routes": [
+        "sqli-nosqli"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "24-database/02-sqli-advanced.md",
+      "topic": "02 sqli advanced",
+      "routes": [
+        "sqli-nosqli"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "24-database/04-config-exposure.md",
+      "topic": "04 config exposure",
+      "routes": [
+        "database-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "24-database/05-backup-log-leak.md",
+      "topic": "05 backup log leak",
+      "routes": [
+        "database-exposure"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "24-database/06-card-platform.md",
+      "topic": "06 card platform",
+      "routes": [
+        "database-exposure",
+        "payment-workflow"
+      ],
+      "status": "conditional",
+      "reason": "需要路由声明的自有身份、隔离环境、可回滚对象或服务端 Oracle；缺任一条件则等待。"
+    },
+    {
+      "path": "24-database/07-data-cleaning.md",
+      "topic": "07 data cleaning",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "数据清洗是报告/修复主题，不是黑盒目标验证路线。"
+    },
+    {
+      "path": "24-database/README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "99-bingo-import/01-waf-bypass-master.md",
+      "topic": "01 waf bypass master",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/02-korean-cms-arsenal.md",
+      "topic": "02 korean cms arsenal",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/03-upload-auth-2fa-bypass.md",
+      "topic": "03 upload auth 2fa bypass",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/04-cache-xss-dom-smuggling.md",
+      "topic": "04 cache xss dom smuggling",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/05-sqli-db-api-arsenal.md",
+      "topic": "05 sqli db api arsenal",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/06-apt-anti-hallucination-supply-chain.md",
+      "topic": "06 apt anti hallucination supply chain",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/07-core-engines.md",
+      "topic": "07 core engines",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "99-bingo-import/08-tools-round2.md",
+      "topic": "08 tools round2",
+      "routes": [],
+      "status": "reference-only",
+      "reason": "遗留导入材料仅作为候选信号；必须经主路由和独立 Oracle 重新验证，不能直接执行。"
+    },
+    {
+      "path": "attack-network.md",
+      "topic": "attack network",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    },
+    {
+      "path": "README.md",
+      "topic": "README",
+      "routes": [
+        "baseline",
+        "asset-surface",
+        "chain-review"
+      ],
+      "status": "workflow"
+    }
+  ]
+}
