@@ -154,8 +154,15 @@ func (r *Repository) Create(in CreateInput) (map[string]any, error) {
 	if lane == "" {
 		lane = "web"
 	}
+	if err := EnsureLayout(directory); err != nil {
+		return nil, err
+	}
+	objective, err := NormalizeObjective(in.Objective, target)
+	if err != nil {
+		return nil, err
+	}
 	st := store.New(directory)
-	if _, err := st.Create(caseID, fmt.Sprintf("Analyze %s", target), scope, lane, policy); err != nil {
+	if _, err := st.Create(caseID, asString(objective["text"]), scope, lane, policy); err != nil {
 		return nil, err
 	}
 	if _, _, err := st.Append("brain.case.configured", map[string]any{
@@ -163,15 +170,20 @@ func (r *Repository) Create(in CreateInput) (map[string]any, error) {
 		"target_url":    target,
 		"scope":         stringSliceToAny(scope),
 		"policy_mode":   policy,
+		"lane":          lane,
 	}, "brain-api", nil); err != nil {
 		return nil, err
 	}
-	if in.Objective != nil {
-		if _, _, err := st.Append("objective.updated", map[string]any{"objective": in.Objective}, "brain-api", nil); err != nil {
-			return nil, err
-		}
+	if _, _, err := st.Append("objective.updated", map[string]any{"objective": objective}, "brain-api", nil); err != nil {
+		return nil, err
 	}
-	return r.Snapshot(caseID)
+	snap, err := r.Snapshot(caseID)
+	if err != nil {
+		return nil, err
+	}
+	snap["layout"] = LayoutStatus(directory)
+	snap["path"] = directory
+	return snap, nil
 }
 
 func stringSliceToAny(in []string) []any {
@@ -386,3 +398,11 @@ func firstNonEmpty(vals ...string) string {
 	}
 	return ""
 }
+
+func asSlice(v any) []any {
+	if s, ok := v.([]any); ok {
+		return s
+	}
+	return nil
+}
+
