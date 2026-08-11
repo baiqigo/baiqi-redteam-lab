@@ -1,0 +1,13 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1", "kind": "SkillManifest",
+  "metadata": {"id": "validation.evidence-merge", "version": "1.0.0", "title": "Evidence Merge", "description": "Deterministically merge validated result envelopes while preserving provenance and quarantine reasons.", "owners": ["open-tgtylab"], "tags": ["evidence", "merge"], "license": "project", "sourceRefs": ["scripts/misc/evidence_manifest.py"]},
+  "capabilities": [{"id": "validation.evidence.merge", "lane": "mixed", "phase": "evidence", "priority": 120, "synonyms": ["result-merge"], "requires": [], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": [], "optional": ["baseline_evidence"], "sensitive": []},
+  "preconditions": [], "allowedTools": [],
+  "procedure": [{"stepId": "merge", "action": "Sort by task key and result hash, validate anchors, deduplicate stable IDs, preserve conflicts, quarantine stale results, and emit typed follow-ups.", "completion": "Replaying the same input produces the same merge ID and state.", "toolRefs": [], "timeoutSeconds": 60, "retryLimit": 0}],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["merge_decision"]},
+  "evidence": {"required": [], "redaction": "Reject unredacted sensitive fields.", "sha256": true},
+  "stopConditions": [],
+  "graph": {"consumes": ["WorkerResult", "Evidence"], "produces": ["MergeDecision"], "relations": ["SUPPORTS", "CONFLICTS_WITH"]},
+  "compatibleWorkers": [{"cli": "generic", "adapterVersion": "1", "entrypoint": "evidence-merge", "promptRef": "procedure.md"}]
+}

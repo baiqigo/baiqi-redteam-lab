@@ -1,0 +1,14 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1", "kind": "SkillManifest",
+  "metadata": {"id": "validation.identity-isolated", "version": "1.0.0", "title": "Identity-Isolated Validation", "description": "Compare scoped observations across explicitly bound test identities without sharing session state.", "owners": ["open-tgtylab"], "tags": ["identity", "validation"], "license": "project", "sourceRefs": ["docs/hunter-attack-session-orchestration-2026-07-12.md"]},
+  "capabilities": [{"id": "validation.identity.compare", "lane": "api", "phase": "validation", "priority": 100, "synonyms": ["authz-diff"], "requires": [], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": ["scope"], "optional": ["identity_group", "baseline_evidence"], "sensitive": []},
+  "preconditions": [{"id": "bound-identity", "field": "input.identity_group", "operator": "exists", "value": true, "severity": "block", "evidenceRequired": false}],
+  "allowedTools": [{"id": "hunter.identity", "mode": "network", "bindings": {"generic": "kali_catalog"}, "maxCalls": 20}],
+  "procedure": [{"stepId": "compare", "action": "Run the same bounded observation separately in each bound identity context and return a structural differential.", "completion": "No cookie, token, browser context, proxy session, or evidence namespace crossed identity groups.", "toolRefs": ["hunter.identity"], "timeoutSeconds": 180, "retryLimit": 0}],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["identity_diff"]},
+  "evidence": {"required": ["identity-a-baseline", "identity-b-baseline"], "redaction": "Redact all session and authorization values.", "sha256": true},
+  "stopConditions": [],
+  "graph": {"consumes": ["Identity", "Endpoint"], "produces": ["Observation"], "relations": ["OBSERVED_AS"]},
+  "compatibleWorkers": [{"cli": "generic", "adapterVersion": "1", "entrypoint": "identity-isolated-validation", "promptRef": "procedure.md"}]
+}

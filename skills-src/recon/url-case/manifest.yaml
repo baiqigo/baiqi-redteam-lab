@@ -1,0 +1,14 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1", "kind": "SkillManifest",
+  "metadata": {"id": "recon.url-case", "version": "1.0.0", "title": "URL Case", "description": "Advance one canonical URL through scoped baseline, surface, hypothesis, validation, evidence, and closeout states.", "owners": ["open-tgtylab"], "tags": ["url", "workflow"], "license": "project", "sourceRefs": ["docs/ai-pentest-orchestration-research-2026-08-10.md"]},
+  "capabilities": [{"id": "workflow.url-case.advance", "lane": "web", "phase": "map", "priority": 110, "synonyms": ["url-state"], "requires": ["recon.asset-map.freeze"], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": ["target", "scope"], "optional": ["map_revision", "identity_group"], "sensitive": []},
+  "preconditions": [{"id": "frozen-map", "field": "input.map_revision", "operator": "exists", "value": true, "severity": "block", "evidenceRequired": false}],
+  "allowedTools": [],
+  "procedure": [{"stepId": "advance", "action": "Apply the next legal URL-state transition and emit any blocker or typed next action.", "completion": "The transition is persisted against current revisions.", "toolRefs": [], "timeoutSeconds": 30, "retryLimit": 0}],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["url_state"]},
+  "evidence": {"required": [], "redaction": "Store parameter names, not sensitive values.", "sha256": true},
+  "stopConditions": [],
+  "graph": {"consumes": ["Endpoint", "MapRevision"], "produces": ["URLState"], "relations": ["ADVANCES"]},
+  "compatibleWorkers": [{"cli": "generic", "adapterVersion": "1", "entrypoint": "url-case", "promptRef": "procedure.md"}]
+}

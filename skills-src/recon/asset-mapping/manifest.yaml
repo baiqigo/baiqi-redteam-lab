@@ -1,0 +1,20 @@
+{
+  "apiVersion": "open-tgtylab.dev/v1",
+  "kind": "SkillManifest",
+  "metadata": {"id": "recon.asset-mapping", "version": "1.0.0", "title": "Asset Mapping", "description": "Build and freeze a scope-bound, provenance-preserving asset map before specialist testing begins.", "owners": ["open-tgtylab"], "tags": ["recon", "mapping", "scope"], "license": "project", "sourceRefs": ["docs/ai-pentest-orchestration-research-2026-08-10.md"]},
+  "capabilities": [{"id": "recon.asset-map.freeze", "lane": "mixed", "phase": "map", "priority": 120, "synonyms": ["asset-map", "surface-map"], "requires": [], "excludes": []}],
+  "inputs": {"schemaRef": "schemas/worker-task-v1.schema.json", "required": ["scope"], "optional": ["known_assets", "provider_observations", "identity_group"], "sensitive": []},
+  "preconditions": [{"id": "declared-scope", "field": "scope.target_allowed", "operator": "equals", "value": true, "severity": "block", "evidenceRequired": false}],
+  "allowedTools": [{"id": "hunter.recon", "mode": "network", "bindings": {"generic": "kali_catalog"}, "maxCalls": 100}],
+  "procedure": [
+    {"stepId": "open", "action": "Open a revision anchored to the current scope and identity context.", "completion": "The mapping run has case, scope, and identity anchors.", "toolRefs": [], "timeoutSeconds": 30, "retryLimit": 0},
+    {"stepId": "ingest", "action": "Normalize passive and bounded active observations from configured providers.", "completion": "Every asset and observation has a stable ID and provenance.", "toolRefs": ["hunter.recon"], "timeoutSeconds": 300, "retryLimit": 1},
+    {"stepId": "decide", "action": "Classify ownership, scope, conflicts, blockers, and coverage gaps.", "completion": "No unresolved asset silently enters the active queue.", "toolRefs": [], "timeoutSeconds": 60, "retryLimit": 0},
+    {"stepId": "freeze", "action": "Freeze the map and emit typed bounded next actions.", "completion": "The map has a deterministic revision and coverage matrix.", "toolRefs": [], "timeoutSeconds": 30, "retryLimit": 0}
+  ],
+  "outputs": {"schemaRef": "schemas/worker-result-v1.schema.json", "statuses": ["ok", "partial", "blocked", "failed"], "artifactTypes": ["asset_map", "coverage_matrix", "ownership_decisions"]},
+  "evidence": {"required": ["asset-provenance", "scope-decision"], "redaction": "Never retain credentials, cookies, tokens, or sensitive query values.", "sha256": true},
+  "stopConditions": [{"id": "map-frozen", "field": "result.map_status", "operator": "equals", "value": "frozen", "status": "DONE"}],
+  "graph": {"consumes": ["Target", "Observation"], "produces": ["Asset", "Endpoint", "MapRevision"], "relations": ["DISCOVERED_BY", "OBSERVED_ON", "IN_SCOPE"]},
+  "compatibleWorkers": [{"cli": "generic", "adapterVersion": "1", "entrypoint": "asset-mapping", "promptRef": "procedure.md"}]
+}

@@ -82,3 +82,7 @@ tools/downloads/
 
 # Local brain worker registry (machine-specific commands)
 config/brain-workers.json
+
+# local publish clones
+.tmp-attack-graph-publish/
+
