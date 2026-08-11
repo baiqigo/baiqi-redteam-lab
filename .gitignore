@@ -37,7 +37,7 @@ deploy/knowledge.env
 
 # CTF work artifacts (not for distribution)
 exports/
-cases/
+/cases/
 notes/
 reports/
 sessions/
@@ -79,3 +79,6 @@ tools/windows/Cutter/
 tools/android/jadx/
 tools/android/apktool/
 tools/downloads/
+
+# Local brain worker registry (machine-specific commands)
+config/brain-workers.json

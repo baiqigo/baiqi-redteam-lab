@@ -30,6 +30,7 @@ def evaluate_termination(state: dict[str, Any], *, executable_tasks: int, round_
     missing = tuple(sorted(required - satisfied))
     if required and not missing:
         return TerminationDecision("DONE", met, (), "all success conditions have evidence")
-    if executable_tasks == 0 and round_number >= max_rounds:
-        return TerminationDecision("EXHAUSTED", met, missing, "round budget exhausted with no executable task")
+    if executable_tasks == 0:
+        reason = "round budget exhausted with no executable task" if round_number >= max_rounds else "no executable task remains"
+        return TerminationDecision("EXHAUSTED", met, missing, reason)
     return TerminationDecision("CONTINUE", met, missing, "proof is incomplete")

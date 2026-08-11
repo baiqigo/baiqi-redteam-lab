@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================================
-# open-tgtylab 一键安装器 (v2.0) — Bundle Installer
+# baiqi-redteam-lab 一键安装器 (v2.0) — Bundle Installer
 #
 # 让"装完 = 本地效果"。完成：
 #   1. 环境检测（平台 / Python / Git / uv）
@@ -13,7 +13,7 @@
 #
 # 用法:
 #   ./tgtylab-files/install.sh                 # 自动检测，工作目录=当前目录
-#   ./tgtylab-files/install.sh --dir /path     # 指定 Open-tgtylab 工作目录
+#   ./tgtylab-files/install.sh --dir /path     # 指定 baiqi-redteam-lab 工作目录
 #
 # 不需要 sudo。所有东西装到用户目录。
 # ============================================================================
@@ -29,12 +29,12 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." 2>/dev/null && pwd)"
 # `curl | bash` 时 $0 是 bash，SCRIPT_DIR 解析错误 → REPO_ROOT 不含仓库内容。
 # 检测到缺 config-bundle 时，clone 自己到临时目录并转交执行。
 if [ ! -d "$REPO_ROOT/tgtylab-files/config-bundle" ]; then
-    echo "[*] 检测到远程执行 — 先 clone OpenTgtyLab 仓库..."
-    BOOT_TMP="$(mktemp -d "${TMPDIR:-/tmp}/opentgtylab-boot.XXXXXX")"
-    git clone --depth 1 "https://github.com/GeniusHu-tgty/Open-tgtylab.git" "$BOOT_TMP/Open-tgtylab" >/dev/null 2>&1 \
+    echo "[*] 检测到远程执行 — 先 clone baiqi-redteam-lab 仓库..."
+    BOOT_TMP="$(mktemp -d "${TMPDIR:-/tmp}/baiqi-redteam-lab-boot.XXXXXX")"
+    git clone --depth 1 "https://github.com/baiqigo/baiqi-redteam-lab.git" "$BOOT_TMP/baiqi-redteam-lab" >/dev/null 2>&1 \
         || { echo "[ERR] clone 失败"; exit 1; }
     echo "[*] 仓库已就绪，继续安装..."
-    exec bash "$BOOT_TMP/Open-tgtylab/tgtylab-files/install.sh" "$@"
+    exec bash "$BOOT_TMP/baiqi-redteam-lab/tgtylab-files/install.sh" "$@"
 fi
 
 CLAUDE_DIR="$HOME/.claude"
@@ -348,7 +348,7 @@ echo -e "${GREEN}  安装完成！${NC}"
 echo -e "${CYAN}============================================${NC}"
 echo ""
 echo "  下一步:"
-echo "    1. 在 Open-tgtylab 目录启动你的 AI 助手 (Claude Code / Codex / ...)"
+echo "    1. 在 baiqi-redteam-lab 目录启动你的 AI 助手 (Claude Code / Codex / ...)"
 echo "    2. 输入 tgty 验证演习框架已加载"
 echo "    3. 输入 hunter_healthcheck + hunter_capabilities 验证 MCP"
 echo ""

@@ -1,30 +1,287 @@
-import { useMemo, useState } from 'react'
-import { Allotment } from 'allotment'
-import ReactFlow, { Background, Controls, Edge, Node } from 'reactflow'
-import CytoscapeComponent from 'react-cytoscapejs'
-import 'allotment/dist/style.css'
-import 'reactflow/dist/style.css'
-import { agents, Message, missionPrompt, MissionDraft, providerProfiles, seedMessages, terminalLines } from './runtime'
-import { Locale, preferredLocale, translate } from './i18n'
-import { brainApi, TimelineEvent } from './lib/api'
-import { useCaseEvents } from './lib/events'
-import './styles.css'
+import { ApolloProvider } from '@apollo/client/react';
+import { lazy, Suspense } from 'react';
+import {
+    createBrowserRouter,
+    createRoutesFromElements,
+    Navigate,
+    Outlet,
+    Route,
+    RouterProvider,
+} from 'react-router-dom';
 
-type Panel='mission'|'chat-master'|'chat-recon'|'chat-logic'|'chat-evidence'|'terminal'|'orchestration'|'neural'|'artifacts'|'timeline'|'settings'
-const labels:Record<Panel,string>={mission:'Mission', 'chat-master':'Master Chat','chat-recon':'Recon Scout','chat-logic':'Logic Analyst','chat-evidence':'Evidence Keeper',terminal:'Terminal',orchestration:'Orchestration',neural:'Neural Map',artifacts:'Artifacts',timeline:'Timeline',settings:'Settings'}
-const key=(locale:Locale,value:string)=>translate(locale,value)
+import AppLayout from '@/components/layouts/app/app-layout';
+import FlowsLayout from '@/components/layouts/flows/flows-layout';
+import MainLayout from '@/components/layouts/main/main-layout';
+import SettingsLayout from '@/components/layouts/settings/settings-layout';
+import ProtectedRoute from '@/components/routes/protected-route';
+import PublicRoute from '@/components/routes/public-route';
+import { DocumentTitle } from '@/components/shared/document-title';
+import PageLoader from '@/components/shared/page-loader';
+import RouteErrorBoundary from '@/components/shared/route-error-boundary';
+import { Toaster } from '@/components/ui/sonner';
+import client from '@/lib/apollo';
+import { routeTitles } from '@/lib/route-titles';
+import { routes } from '@/lib/routes';
+import { FavoritesProvider } from '@/providers/favorites-provider';
+import { FlowProvider } from '@/providers/flow-provider';
+import { KnowledgesProvider } from '@/providers/knowledges-provider';
+import { ProvidersProvider } from '@/providers/providers-provider';
+import { ResourcesProvider } from '@/providers/resources-provider';
+import { SidebarFlowsProvider } from '@/providers/sidebar-flows-provider';
+import { TemplatesProvider } from '@/providers/templates-provider';
+import { ThemeProvider } from '@/providers/theme-provider';
+import { UserProvider } from '@/providers/user-provider';
 
-export default function App(){const [locale,setLocale]=useState<Locale>(preferredLocale);const [caseId,setCaseId]=useState<string>();const [liveEvents,setLiveEvents]=useState<TimelineEvent[]>([]);const connection=useCaseEvents(caseId,event=>setLiveEvents(current=>[...current,event]));const t=(k:string)=>key(locale,k);const [panel,setPanel]=useState<Panel>('mission');const [bottom,setBottom]=useState(true);const [inspector,setInspector]=useState('Pi Master');const [messages,setMessages]=useState(seedMessages);const [mission,setMission]=useState<MissionDraft>({target:'',template:'recon',policy:'guided',model:'CC Switch / Pi (opus)',prompt:''});const [selectedAgent,setSelectedAgent]=useState('master');const updateLocale=(l:Locale)=>{localStorage.setItem('brain.locale',l);setLocale(l)};const open=(p:Panel)=>{setPanel(p);if(p.startsWith('chat-'))setSelectedAgent(p.replace('chat-',''))};const prompt=mission.prompt||missionPrompt(mission);const queueMission=async()=>{if(!mission.target)return;const created=await brainApi.createCase({target_url:mission.target,name:`browser-${Date.now()}`,scope:[mission.target],policy_mode:mission.policy as 'guided',lane:'web',objective:{text:prompt,success_conditions:[{id:'proof-chain'}]}});setCaseId(created.case_id);await brainApi.command(created.case_id,'start',created.revision,'orchestrator');setPanel('timeline')};return <div className="cockpit" lang={locale}><header className="cockpit-head"><div className="logo">◈ <b>OpenTgtyLab</b><span>Agent Cockpit</span></div><div className="head-status"><span className="preview">LOCAL PREVIEW</span><select value={locale} onChange={e=>updateLocale(e.target.value as Locale)}><option value="zh-CN">中文</option><option value="en">English</option></select></div></header><Allotment className="layout"><Allotment.Pane preferredSize={54} minSize={54} maxSize={54}><ActivityBar panel={panel} open={open} bottom={bottom} toggleBottom={()=>setBottom(!bottom)}/></Allotment.Pane><Allotment.Pane preferredSize={240} minSize={190}><Explorer t={t} panel={panel} open={open} agent={selectedAgent} setAgent={setSelectedAgent}/></Allotment.Pane><Allotment.Pane minSize={380}><Allotment vertical><Allotment.Pane><section className="editor"><Tab panel={panel} t={t}/><div className="editor-body"><PanelView panel={panel} t={t} mission={mission} setMission={setMission} prompt={prompt} queueMission={queueMission} messages={messages} setMessages={setMessages} agent={selectedAgent} setInspector={setInspector} liveEvents={liveEvents} connection={connection}/></div></section></Allotment.Pane>{bottom&&<Allotment.Pane preferredSize={220} minSize={130}><Terminal t={t}/></Allotment.Pane>}</Allotment></Allotment.Pane><Allotment.Pane preferredSize={270} minSize={210}><Inspector t={t} selected={inspector}/></Allotment.Pane></Allotment></div>}
-function ActivityBar({panel,open,bottom,toggleBottom}:{panel:Panel;open:(p:Panel)=>void;bottom:boolean;toggleBottom:()=>void}){const buttons:[Panel,string][]=[['mission','⌘'],['chat-master','◌'],['orchestration','◇'],['neural','⌬'],['artifacts','▱'],['settings','⚙']];return <aside className="activity-bar">{buttons.map(([p,icon])=><button key={p} className={panel===p?'active':''} onClick={()=>open(p)} title={labels[p]}>{icon}</button>)}<span/><button className={bottom?'active':''} onClick={toggleBottom} title="Terminal">›_</button></aside>}
-function Explorer({t,panel,open,agent,setAgent}:{t:(k:string)=>string;panel:Panel;open:(p:Panel)=>void;agent:string;setAgent:(x:string)=>void}){return <aside className="explorer"><header><p>WORKSPACE</p><b>mission.local</b></header><section><p>MISSION</p><button onClick={()=>open('mission')} className={panel==='mission'?'selected':''}>◫ Mission composer</button><button onClick={()=>open('timeline')} className={panel==='timeline'?'selected':''}>◷ {t('nav.history')}</button><button onClick={()=>open('artifacts')} className={panel==='artifacts'?'selected':''}>▱ Artifacts</button></section><section><p>AGENTS</p>{agents.map(a=><button key={a.id} className={agent===a.id?'selected':''} onClick={()=>{setAgent(a.id);open(`chat-${a.id}` as Panel)}}><i style={{background:a.color}}/><span>{a.name}<small>{a.role}</small></span><em>{a.status}</em></button>)}</section><section><p>VIEWS</p><button onClick={()=>open('orchestration')} className={panel==='orchestration'?'selected':''}>◇ Orchestration</button><button onClick={()=>open('neural')} className={panel==='neural'?'selected':''}>⌬ Neural map</button><button onClick={()=>open('settings')} className={panel==='settings'?'selected':''}>⚙ Settings</button></section></aside>}
-function Tab({panel,t}:{panel:Panel;t:(k:string)=>string}){return <div className="tab"><span className="tab-dot"/>{panel==='mission'?t('case.new'):labels[panel]}</div>}
-function PanelView(props:any){switch(props.panel){case'mission':return <Mission {...props}/>;case'terminal':return <Terminal {...props}/>;case'orchestration':return <Orchestration {...props}/>;case'neural':return <Neural {...props}/>;case'artifacts':return <Artifacts {...props}/>;case'timeline':return <Timeline events={props.liveEvents} connection={props.connection}/>;case'settings':return <Settings {...props}/>;default:return <Chat {...props}/>}}
-function Mission({t,mission,setMission,prompt,queueMission}:{t:(x:string)=>string;mission:MissionDraft;setMission:(x:MissionDraft)=>void;prompt:string;queueMission:()=>void}){const patch=(p:Partial<MissionDraft>)=>setMission({...mission,...p});return <div className="mission"><div className="panel-heading"><p>NEW MISSION / 新建任务</p><h1>Prepare a supervisor dispatch</h1><span>Preview transport only — the Pi bridge is not connected.</span></div><div className="mission-grid"><section><label>Target URL<input value={mission.target} onChange={e=>patch({target:e.target.value})} placeholder="https://target.example"/></label><label>Goal template<select value={mission.template} onChange={e=>patch({template:e.target.value,prompt:''})}><option value="recon">Surface mapping / 攻击面测绘</option><option value="api">API & authorization / 接口与权限</option><option value="reverse">Reverse analysis / 逆向分析</option><option value="custom">Custom objective / 自定义目标</option></select></label><label>Policy<select value={mission.policy} onChange={e=>patch({policy:e.target.value,prompt:''})}><option value="guided">Guided / 引导</option><option value="interactive">Interactive / 交互</option><option value="autopilot">Autopilot / 自动</option></select></label><label>Model profile<select value={mission.model} onChange={e=>patch({model:e.target.value,prompt:''})}><option>CC Switch / Pi (opus)</option><option>Local profile draft</option></select></label></section><section className="prompt"><header><b>Supervisor prompt preview</b><small>Editable before queueing</small></header><textarea value={prompt} onChange={e=>patch({prompt:e.target.value})}/><button className="run" onClick={queueMission} disabled={!mission.target}>Create mission & queue preview</button><p>Creates a local mission draft and opens Master Chat. It does not claim delivery to Pi.</p></section></div></div>}
-function Chat({messages,setMessages,agent,t}:{messages:Record<string,Message[]>;setMessages:(x:any)=>void;agent:string;t:(x:string)=>string}){const [text,setText]=useState('');const stream=messages[agent]??[];const name=agents.find(a=>a.id===agent)?.name??'Pi Master';const send=()=>{if(!text.trim())return;setMessages((old:any)=>({...old,[agent]:[...stream,{id:crypto.randomUUID(),author:'Operator',role:'user',text,time:new Date().toISOString(),provenance:'fixture'}]}));setText('')};return <div className="chat"><div className="panel-heading"><p>{agent==='master'?'PI SUPERVISOR':'AGENT CONVERSATION'}</p><h1>{name}</h1><span className="preview">Fixture transport · bridge not connected</span></div><div className="messages">{stream.map(m=><article key={m.id} className={m.role}><header><b>{m.author}</b><small>{m.provenance} · {new Date(m.time).toLocaleTimeString()}</small></header><p>{m.text}</p>{m.tool&&<code>{m.tool}</code>}</article>)}</div><footer className="composer"><textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Message is queued only in local preview…"/><button onClick={send}>Queue message</button></footer></div>}
-function Terminal({t}:{t:(x:string)=>string}){return <div className="terminal"><header><span>TERMINAL</span><b>master · local preview</b><small>read-only · PTY adapter required</small></header><pre>{terminalLines.join('\n')}</pre><div className="terminal-input"><span>›</span><input disabled placeholder="Terminal input unlocks after a server-side PTY bridge is connected."/></div></div>}
-function Orchestration({setInspector}:{setInspector:(x:string)=>void}){const nodes:Node[]=agents.map((a,i)=>({id:a.id,position:{x:i===0?270:80+i*180,y:i===0?50:230},data:{label:<button onClick={()=>setInspector(a.name)}><i style={{background:a.color}}/>{a.name}<small>{a.role} · {a.status}</small></button>}}));const edges:Edge[]=agents.slice(1).map(a=>({id:`master-${a.id}`,source:'master',target:a.id,animated:a.status==='working',label:'handoff'}));return <div className="canvas"><div className="panel-heading"><p>RUNTIME TOPOLOGY</p><h1>Master → agent orchestration</h1><span>Fixture relationship map; not a live runtime claim.</span></div><ReactFlow nodes={nodes} edges={edges} fitView><Background/><Controls/></ReactFlow></div>}
-function Neural({setInspector}:{setInspector:(x:string)=>void}){const elements=[...agents.map(a=>({data:{id:a.id,label:a.name,kind:'agent'}})),{data:{id:'mission',label:'Mission',kind:'mission'}},{data:{id:'surface',label:'Surface map',kind:'knowledge'}},{data:{id:'evidence',label:'Evidence',kind:'evidence'}},{data:{id:'h1',source:'master',target:'recon',label:'delegates'}},{data:{id:'h2',source:'recon',target:'surface',label:'observes'}},{data:{id:'h3',source:'surface',target:'evidence',label:'supports'}},{data:{id:'h4',source:'mission',target:'master',label:'objective'}}];return <div className="canvas"><div className="panel-heading"><p>NEURAL MAP</p><h1>Mission knowledge relationships</h1><span>Fixture nodes are distinct from Case evidence.</span></div><CytoscapeComponent elements={elements} cy={(cy:any)=>cy.on('tap','node',(e:any)=>setInspector(e.target.data('label')))} style={{width:'100%',height:'calc(100% - 90px)'}} layout={{name:'cose'}} stylesheet={[{selector:'node',style:{label:'data(label)','background-color':'#78a7ff',color:'#eaf0ff','font-size':'11px','text-wrap':'wrap','text-max-width':'90px'}},{selector:'edge',style:{label:'data(label)',width:1,'line-color':'#49546a','target-arrow-shape':'triangle','target-arrow-color':'#49546a',color:'#9eabc4','font-size':'9px'}}]}/></div>}
-function Artifacts(){return <div className="plain-panel"><div className="panel-heading"><p>ARTIFACTS</p><h1>Workspace artifacts</h1><span>Fixture list. A future bridge reads durable Case files.</span></div>{['mission.prompt.md','case/workflow.events.jsonl','sessions/master-preview.log','exports/knowledge-map.json'].map(f=><article className="file" key={f}>▱ <b>{f}</b><small>fixture · not opened</small></article>)}</div>}
-function Timeline({events,connection}:{events:TimelineEvent[];connection:'offline'|'connecting'|'live'}){return <div className="plain-panel"><div className="panel-heading"><p>TIMELINE</p><h1>Mission audit stream</h1><span>Live SSE · {connection} · {events.length} events</span></div>{events.map(event=><article className="event" key={event.event_id}><b>r{event.revision}</b><span>{event.type}</span><small>{event.actor}</small></article>)}</div>}
-function Settings(){const [profile,setProfile]=useState('cc-switch');return <div className="settings-page"><div className="panel-heading"><p>PROVIDER & MODEL SETTINGS</p><h1>Model routing profiles</h1><span>Keys are never persisted in this frontend preview.</span></div><div className="settings-grid">{providerProfiles.map(p=><button key={p.id} className={profile===p.id?'profile active':'profile'} onClick={()=>setProfile(p.id)}><b>{p.name}</b><small>{p.provider}</small><span>{p.state}</span></button>)}</div><section className="provider-form"><label>Provider<select defaultValue={profile==='cc-switch'?'anthropic':'custom'} disabled={profile==='cc-switch'}><option value="anthropic">Anthropic compatible</option><option value="openai">OpenAI compatible</option><option value="gemini">Gemini</option><option value="custom">Custom compatible</option></select></label><label>Base URL<input placeholder={profile==='cc-switch'?'Detected by future local adapter':'https://api.example/v1'} disabled={profile==='cc-switch'}/></label><label>Default model<input placeholder={profile==='cc-switch'?'opus (preview)':'model-id'} /></label><label>API key<input type="password" placeholder="Not stored or sent in frontend preview"/></label><button disabled>Test connection requires backend vault</button></section><p className="settings-note">CC Switch / Pi integration is read-only until a local backend adapter returns a redacted profile. Proxy-managed credentials remain opaque and are never exposed in the browser.</p></div>}
-function Inspector({t,selected}:{t:(x:string)=>string;selected:string}){return <aside className="inspector"><header><p>INSPECTOR</p><h2>{selected}</h2></header><section><b>Selection</b><span>{selected}</span></section><section><b>Source</b><span className="preview">fixture</span></section><section><b>Bridge state</b><span>Not connected</span><small>Attach a Pi RPC adapter to receive live details.</small></section><section><b>Quick actions</b><button disabled>Open transcript</button><button disabled>Interrupt run</button></section></aside>}
+import { SystemSettingsProvider } from './providers/system-settings-provider';
+
+const Dashboard = lazy(() => import('@/pages/dashboard/dashboard'));
+const Flow = lazy(() => import('@/pages/flows/flow'));
+const FlowReport = lazy(() => import('@/pages/flows/flow-report'));
+const Flows = lazy(() => import('@/pages/flows/flows'));
+const NewFlow = lazy(() => import('@/pages/flows/new-flow'));
+const Login = lazy(() => import('@/pages/login'));
+const Knowledge = lazy(() => import('@/pages/knowledges/knowledge'));
+const Knowledges = lazy(() => import('@/pages/knowledges/knowledges'));
+const Resources = lazy(() => import('@/pages/resources/resources'));
+const Template = lazy(() => import('@/pages/templates/template'));
+const Templates = lazy(() => import('@/pages/templates/templates'));
+const OAuthResult = lazy(() => import('@/pages/oauth-result'));
+const SettingsAccount = lazy(() => import('@/pages/settings/settings-account'));
+const SettingsAPITokens = lazy(() => import('@/pages/settings/settings-api-tokens'));
+const SettingsPrompt = lazy(() => import('@/pages/settings/settings-prompt'));
+const SettingsPrompts = lazy(() => import('@/pages/settings/settings-prompts'));
+const SettingsProvider = lazy(() => import('@/pages/settings/settings-provider'));
+const SettingsProviders = lazy(() => import('@/pages/settings/settings-providers'));
+
+function FlowWithProvider() {
+    return (
+        <FlowProvider>
+            <Flow />
+        </FlowProvider>
+    );
+}
+
+function KnowledgesLayout() {
+    return (
+        <KnowledgesProvider>
+            <Outlet />
+        </KnowledgesProvider>
+    );
+}
+
+function ProtectedAppLayout() {
+    return (
+        <ProtectedRoute>
+            <SystemSettingsProvider>
+                <ProvidersProvider>
+                    <SidebarFlowsProvider>
+                        <AppLayout />
+                    </SidebarFlowsProvider>
+                </ProvidersProvider>
+            </SystemSettingsProvider>
+        </ProtectedRoute>
+    );
+}
+
+function ProtectedReportLayout() {
+    return (
+        <ProtectedRoute>
+            <SystemSettingsProvider>
+                <FlowReport />
+            </SystemSettingsProvider>
+        </ProtectedRoute>
+    );
+}
+
+function PublicLoginLayout() {
+    return (
+        <PublicRoute>
+            <Login />
+        </PublicRoute>
+    );
+}
+
+// Providers + Suspense live inside the data router (not wrapping `RouterProvider`) so
+// they can use router hooks (`useNavigate`, `useLocation`) and enable `useBlocker` and
+// other data-router-only features inside our pages.
+function RootLayout() {
+    return (
+        <UserProvider>
+            <FavoritesProvider>
+                <TemplatesProvider>
+                    <ResourcesProvider>
+                        {/* Document <title> driven by route handles — lives in the
+                            shell so it survives navigation between sibling detail
+                            routes (templates/:id → templates/:id') without
+                            flashing a generic fallback during data fetch. */}
+                        <DocumentTitle />
+                        <Suspense fallback={<PageLoader />}>
+                            <Outlet />
+                        </Suspense>
+                    </ResourcesProvider>
+                </TemplatesProvider>
+            </FavoritesProvider>
+        </UserProvider>
+    );
+}
+
+const router = createBrowserRouter(
+    createRoutesFromElements(
+        <Route
+            element={<RootLayout />}
+            errorElement={<RouteErrorBoundary />}
+        >
+            <Route element={<ProtectedAppLayout />}>
+                <Route element={<MainLayout />}>
+                    <Route
+                        element={<Dashboard />}
+                        handle={routeTitles.dashboard}
+                        path="dashboard"
+                    />
+
+                    <Route element={<FlowsLayout />}>
+                        <Route
+                            element={<Flows />}
+                            handle={routeTitles.flows}
+                            path="flows"
+                        />
+                        <Route
+                            element={<NewFlow />}
+                            handle={routeTitles.newFlow}
+                            path="flows/new"
+                        />
+                        <Route
+                            element={<FlowWithProvider />}
+                            handle={routeTitles.flow}
+                            path="flows/:flowId"
+                        />
+                    </Route>
+
+                    <Route
+                        element={<Templates />}
+                        handle={routeTitles.templates}
+                        path="templates"
+                    />
+                    <Route
+                        element={<Template />}
+                        handle={routeTitles.template}
+                        path="templates/:templateId"
+                    />
+
+                    <Route element={<KnowledgesLayout />}>
+                        <Route
+                            element={<Knowledges />}
+                            handle={routeTitles.knowledges}
+                            path="knowledges"
+                        />
+                        <Route
+                            element={<Knowledge />}
+                            handle={routeTitles.knowledge}
+                            path="knowledges/:knowledgeId"
+                        />
+                    </Route>
+
+                    <Route
+                        element={<Resources />}
+                        handle={routeTitles.resources}
+                        path="resources"
+                    />
+                </Route>
+
+                <Route
+                    element={<SettingsLayout />}
+                    path="settings"
+                >
+                    <Route
+                        element={
+                            <Navigate
+                                replace
+                                to={routes.settings.account}
+                            />
+                        }
+                        index
+                    />
+                    <Route
+                        element={<SettingsAccount />}
+                        handle={routeTitles.account}
+                        path="account"
+                    />
+                    <Route
+                        element={<SettingsProviders />}
+                        handle={routeTitles.providers}
+                        path="providers"
+                    />
+                    <Route
+                        element={<SettingsProvider />}
+                        handle={routeTitles.provider}
+                        path="providers/:providerId"
+                    />
+                    <Route
+                        element={<SettingsPrompts />}
+                        handle={routeTitles.prompts}
+                        path="prompts"
+                    />
+                    <Route
+                        element={<SettingsPrompt />}
+                        handle={routeTitles.prompt}
+                        path="prompts/:promptId"
+                    />
+                    <Route
+                        element={<SettingsAPITokens />}
+                        handle={routeTitles.apiTokens}
+                        path="api-tokens"
+                    />
+                    <Route
+                        element={
+                            <Navigate
+                                replace
+                                to={routes.settings.account}
+                            />
+                        }
+                        path="*"
+                    />
+                </Route>
+            </Route>
+
+            <Route
+                element={<ProtectedReportLayout />}
+                handle={routeTitles.flowReport}
+                path="flows/:flowId/report"
+            />
+
+            <Route
+                element={<PublicLoginLayout />}
+                handle={routeTitles.login}
+                path="login"
+            />
+
+            <Route
+                element={<OAuthResult />}
+                handle={routeTitles.oauth}
+                path="oauth/result"
+            />
+
+            <Route
+                element={<Navigate to={routes.dashboard} />}
+                path="/"
+            />
+            <Route
+                element={<Navigate to={routes.dashboard} />}
+                path="*"
+            />
+        </Route>,
+    ),
+);
+
+function App() {
+    return (
+        <ApolloProvider client={client}>
+            <ThemeProvider>
+                <Toaster />
+                <RouterProvider router={router} />
+            </ThemeProvider>
+        </ApolloProvider>
+    );
+}
+
+export default App;

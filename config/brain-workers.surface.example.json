@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "max_concurrency": 2,
+  "skills_root": "skills-src",
+  "workers": [
+    {
+      "worker_id": "surface-worker@1",
+      "adapter": "subprocess",
+      "cli": "generic",
+      "capabilities": ["web.recon.surface"],
+      "command": ["braind/surface-worker.exe"],
+      "timeout_seconds": 60
+    }
+  ]
+}

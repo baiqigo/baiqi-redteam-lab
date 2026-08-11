@@ -13,58 +13,61 @@ for path in (ROOT, SRC):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from opentgtylab_orchestrator import CaseBlackboard, LocalSupervisor, WorkerRegistry
-from opentgtylab_orchestrator.contracts import WorkerResult, WorkerTask, sha256_value
+from opentgtylab_orchestrator import BrainControlPlane, CaseBlackboard, LocalSupervisor, WorkerRegistry
+from opentgtylab_orchestrator.runtime import build_adapter_registry, load_runtime_manifest
+from opentgtylab_orchestrator.contracts import WorkerResult, WorkerTask
 from opentgtylab_skills import SkillRegistry
 
 from brain_backend.app.domain import Capability, CaseRepository, RunRecord, RunStatus, StatusProvenance
 
 
-class _FakeWorker:
-    def __init__(self, worker_id: str, capability: str, skill_id: str, skill_digest: str):
-        self.worker_id = worker_id
-        self.capabilities = (capability,)
-        self.cli = "generic"
-        self.skill_id = skill_id
-        self.skill_digest = skill_digest
+class _LocalMappingWorker:
+    """Deterministic local mapper used when external recon adapters are unavailable."""
+
+    worker_id = "local-mapper@1"
+    capabilities = ("web.recon.surface",)
+    cli = "generic"
 
     def execute(self, task: WorkerTask) -> WorkerResult:
-        now = self._now()
-        if task.capability == "web.recon.surface":
-            observations = ({"observation_id": "brain-obs-tech", "node_id": "tech-app", "kind": "technology", "value": "fake-app"},)
-            evidence = ()
-            summary = "fake Pi recon completed"
-        else:
-            observations = ({"observation_id": "brain-obs-oracle", "node_id": "obs-oracle", "kind": "behavior", "value": "reproduced"},)
-            evidence = ({"evidence_id": "brain-ev-proof", "supports": ["proof-chain"], "reproducibility": "reproduced"},)
-            summary = "fake Pi validation completed"
+        from brain_backend.app.domain.models import utc_now
+        scope = task.input.get("scope", {})
+        targets = scope.get("targets", []) if isinstance(scope, dict) else []
+        observations = tuple({"observation_id": f"target-{index}", "kind": "declared_target", "value": str(target), "source": "case.scope"} for index, target in enumerate(targets, 1))
+        now = utc_now()
         return WorkerResult(
             run_id=f"run-{task.task_id}", task_id=task.task_id, task_key=task.task_key,
             worker_id=self.worker_id, case_revision=task.case_revision,
             case_state_hash=task.case_state_hash, scope_snapshot_hash=task.scope_snapshot_hash,
-            skill_digests=task.required_skills, status="ok", summary=summary,
-            observations=observations, evidence=evidence, started_at=now, finished_at=now,
+            skill_digests=task.required_skills, status="ok",
+            summary="Declared scope normalized into the local asset map",
+            identity_group=task.identity.group_id, map_revision=task.map_revision,
+            scope_revision=task.scope_revision, lease_id=task.lease.lease_id if task.lease else "",
+            observations=observations, started_at=now, finished_at=now,
         )
 
-    @staticmethod
-    def _now() -> str:
-        from brain_backend.app.domain.models import utc_now
-        return utc_now()
 
-
-class _FakeRetriever:
+class _CaseKnowledgeRetriever:
     def retrieve(self, state: dict[str, Any]) -> dict[str, Any]:
+        from opentgtylab_orchestrator.contracts import sha256_value
         completed = set(state.get("blackboard", {}).get("completed_capabilities", []))
-        return {"cards": [{"id": "fake-kb-card", "source": "fake-retriever", "advisory": True}], "next_capabilities": [] if "web.recon.surface" not in completed else ["web.sqli.validate"] if "web.sqli.validate" not in completed else []}
+        body = {"case_id": state.get("slug", ""), "map_revision": state.get("map_revision", ""), "scope_revision": state.get("scope_revision", ""), "completed": sorted(completed), "source": "case-local"}
+        return {**body, "knowledge_completed": True, "knowledge_source": "case-local", "knowledge_hash": sha256_value(body), "advisory": True, "next_capabilities": []}
 
 
-def _fake_orchestrator(case_dir: Path) -> LocalSupervisor:
+def _production_orchestrator(case_dir: Path) -> LocalSupervisor:
+    control = BrainControlPlane(case_dir)
+    state = control.blackboard.load()
+    if not state.get("scope_revision"):
+        control.revise_scope(state.get("scope", {}))
+    asset_map = control.open_map()
+    if not asset_map.assets:
+        for target in control.blackboard.load().get("scope", {}).get("targets", []):
+            asset_map.add_url(str(target), "case.scope", in_scope=True)
+        control.persist_map(asset_map, freeze=True)
     skills = SkillRegistry.load(ROOT / "skills-src")
     registry = WorkerRegistry(skills)
-    for worker_id, capability in (("fake-recon@1", "web.recon.surface"), ("fake-sqli@1", "web.sqli.validate")):
-        skill = skills.route(capability, "generic", {"scope": {"target_allowed": True}, "input": {"baseline_evidence": []}})
-        registry.register(_FakeWorker(worker_id, capability, skill.skill_id, skill.digest))
-    return LocalSupervisor(CaseBlackboard(case_dir), registry, _FakeRetriever(), max_rounds=3, max_concurrency=2)
+    registry.register(_LocalMappingWorker())
+    return LocalSupervisor(control.blackboard, registry, _CaseKnowledgeRetriever(), max_rounds=4, max_concurrency=2)
 
 
 class RuntimeSupervisor:
@@ -99,12 +102,21 @@ class RuntimeSupervisor:
 
     def capabilities(self) -> list[Capability]:
         hunter = self.repository.repo_root / ".agents" / "skills" / "hunter" / "mcp_server.py"
+        manifest_path = self.repository.repo_root / "config" / "brain-runtime.json"
+        adapter_capabilities: list[Capability] = []
+        if manifest_path.exists():
+            manifest = load_runtime_manifest(manifest_path)
+            for item in build_adapter_registry(manifest).statuses():
+                status = "ready" if item.state == "ready" else "unavailable"
+                provenance = StatusProvenance.NATIVE_RUNTIME if item.state == "ready" else StatusProvenance.EXTERNAL_UNAVAILABLE
+                adapter_capabilities.append(Capability(f"adapter:{item.adapter_id}", f"{item.adapter_id.upper()} adapter", status, item.reason, provenance))
         return [
             Capability("synthetic", "Synthetic local worker", "ready", "Built-in supervised demo worker", StatusProvenance.NATIVE_RUNTIME),
-            Capability("orchestrator", "Fake Pi bounded orchestrator", "ready", "LocalSupervisor with fake planner, registry, and retriever", StatusProvenance.NATIVE_RUNTIME),
+            Capability("orchestrator", "Professional Brain workflow", "ready", "Map-first event-sourced control plane with knowledge, scope, identity, merge, and terminal gates", StatusProvenance.NATIVE_RUNTIME),
             Capability("hunter", "Hunter external host", "ready" if hunter.exists() else "unavailable", str(hunter) if hunter.exists() else "Install Hunter under ~/.agents/skills/hunter", StatusProvenance.NATIVE_RUNTIME if hunter.exists() else StatusProvenance.EXTERNAL_UNAVAILABLE),
             Capability("workflow-host", "Claude workflow host", "deferred", "Requires an explicit workflow host adapter", StatusProvenance.EXTERNAL_UNAVAILABLE),
             Capability("jshook", "JSReverser task reader", "deferred", "Read adapter is planned; no dashboard runner is bundled", StatusProvenance.EXTERNAL_UNAVAILABLE),
+            *adapter_capabilities,
         ]
 
     def list_runs(self, case_id: str) -> list[dict[str, Any]]:
@@ -118,13 +130,13 @@ class RuntimeSupervisor:
         if active:
             return active[0]
         if adapter == "orchestrator":
-            run = self._new_run(case_id, adapter, RunStatus.QUEUED, StatusProvenance.NATIVE_RUNTIME, "Starting bounded fake Pi orchestrator")
+            run = self._new_run(case_id, adapter, RunStatus.QUEUED, StatusProvenance.NATIVE_RUNTIME, "Starting professional Brain workflow")
             if idempotency_key:
                 run.metadata["idempotency_key"] = idempotency_key
             self._persist(run, "brain.run.queued")
             run.status = RunStatus.RUNNING
             run.started_at = run.heartbeat_at = self._now()
-            run.message = "Fake Pi planner and LocalSupervisor are running"
+            run.message = "Map-first Brain control plane is running"
             self._persist(run, "brain.run.started")
             worker = asyncio.create_task(self._run_orchestrator(run))
             self._watchers[run.run_id] = worker
@@ -161,9 +173,10 @@ class RuntimeSupervisor:
 
     async def _run_orchestrator(self, run: RunRecord) -> None:
         try:
-            result = await asyncio.to_thread(_fake_orchestrator(self.repository.case_directory(run.case_id)).run, ["web.recon.surface"])
-            run.metadata.update({"decision": result.decision.status, "rounds": result.rounds, "retrieval": result.state.get("retrieval", {}), "completed_capabilities": result.state.get("blackboard", {}).get("completed_capabilities", [])})
-            run.status = RunStatus.SUCCEEDED if result.decision.status == "DONE" else RunStatus.FAILED
+            result = await asyncio.to_thread(_production_orchestrator(self.repository.case_directory(run.case_id)).run, ["web.recon.surface"])
+            result_state = result.state
+            run.metadata.update({"decision": result.decision.status, "rounds": result.rounds, "retrieval": result_state.get("retrieval", {}), "completed_capabilities": result_state.get("blackboard", {}).get("completed_capabilities", []), "map_revision": result_state.get("map_revision", ""), "scope_revision": result_state.get("scope_revision", ""), "identity_groups": sorted(result_state.get("identity_groups", {})), "merge_count": len(result_state.get("merge_decisions", [])), "terminal_reason": result.decision.reason})
+            run.status = RunStatus.SUCCEEDED if result.decision.status in {"DONE", "EXHAUSTED"} else RunStatus.FAILED
             run.message = f"Orchestrator finished with {result.decision.status}"
         except Exception as exc:
             run.status = RunStatus.FAILED

@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "max_concurrency": 4,
+  "skills_root": "skills-src",
+  "workers": [
+    {
+      "worker_id": "local-mapper@1",
+      "adapter": "local_mapper",
+      "cli": "generic",
+      "capabilities": ["web.recon.surface"]
+    }
+  ]
+}

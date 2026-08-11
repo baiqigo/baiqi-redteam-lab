@@ -55,8 +55,8 @@ def worker_config(path: Path) -> Path:
         "max_concurrency": 2,
         "attack_graph_path": str(graph_path),
         "workers": [
-            {"worker_id": "fixture-recon@1", "cli": "generic", "capabilities": ["web.recon.surface"], "command": [sys.executable, str(fixture)]},
-            {"worker_id": "fixture-sqli@1", "cli": "generic", "capabilities": ["web.sqli.validate"], "command": [sys.executable, str(fixture)]},
+            {"worker_id": "fixture-recon@1", "adapter": "kali_catalog", "capabilities": ["web.recon.surface"], "catalog": {"web.recon.surface": {"tool": "http_probe", "parameters": ["target"]}}, "timeout_seconds": 30},
+            {"worker_id": "fixture-sqli@1", "adapter": "kali_catalog", "capabilities": ["web.sqli.validate"], "catalog": {"web.sqli.validate": {"tool": "sqlmap_scan", "parameters": ["target"]}}, "timeout_seconds": 30},
         ],
     }
     path.write_text(json.dumps(value), encoding="utf-8")
@@ -85,13 +85,18 @@ def test_graph_retrieval_exposes_missing_prerequisite():
     assert paths[0].missing_prerequisites == ("obs-oracle",)
 
 
-def test_production_factory_runs_the_same_vertical_slice(tmp_path):
+def test_production_factory_rejects_host_command_workers(tmp_path):
     case_dir = tmp_path / "cases" / "factory-fixture"
     create_case(case_dir)
     config = worker_config(tmp_path / "workers.json")
-    result = build_supervisor(ROOT, case_dir, 3, config).run(["web.recon.surface"])
-    assert result.decision.status == "DONE"
-    assert result.rounds == 2
+    config_value = json.loads(config.read_text(encoding="utf-8"))
+    for worker in config_value["workers"]:
+        worker.pop("adapter")
+        worker["command"] = [sys.executable, "fixture_worker.py"]
+    config.write_text(json.dumps(config_value), encoding="utf-8")
+    import pytest
+    with pytest.raises(ValueError, match="kali_catalog"):
+        build_supervisor(ROOT, case_dir, 3, config)
 
 
 def test_end_to_end_two_round_replan_proof_and_resume(tmp_path):

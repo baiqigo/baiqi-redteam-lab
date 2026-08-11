@@ -1,13 +1,27 @@
 # Source and Attribution
 
-`baiqi-redteam-lab` is a maintained distribution of the OpenTgtyLab security research workbench.
+## This distribution (Baiqi)
 
-## Primary upstream projects
+| Repo | Role | URL |
+|---|---|---|
+| **baiqi-redteam-lab** | Full security research lab (this tree) — workbench, Hunter integration, Brain control plane, dashboard | https://github.com/baiqigo/baiqi-redteam-lab |
+| **baiqi-attack-graph-rag** | Multi-agent attack-graph / RAG core (Pi · LangGraph · Temporal worker package) | https://github.com/baiqigo/baiqi-attack-graph-rag |
+
+Local git remotes for this checkout:
+
+```text
+origin        → baiqigo/baiqi-redteam-lab          (lab, default push/pull)
+attack-graph  → baiqigo/baiqi-attack-graph-rag     (multi-agent core)
+```
+
+Do **not** treat upstream OpenTgtyLab as the day-to-day remote. Commits go to Baiqi repos.
+
+## Primary upstream projects (attribution only)
 
 - OpenTgtyLab: https://github.com/GeniusHu-tgty/Open-tgtylab
 - Hunter: https://github.com/GeniusHu-tgty/Hunter
 
-The snapshot was prepared from the local OpenTgtyLab integration branch after adding the Pi/LangGraph/Temporal multi-agent supervisor and hybrid attack-graph knowledge layer.
+`baiqi-redteam-lab` is a Baiqi-maintained distribution descended from the OpenTgtyLab security research workbench, extended with the Pi/LangGraph/Temporal multi-agent supervisor and hybrid attack-graph knowledge layer. Upstream names appear here for license/history only — product identity and clone URLs are Baiqi.
 
 ## Additional frameworks used through package or service dependencies
 

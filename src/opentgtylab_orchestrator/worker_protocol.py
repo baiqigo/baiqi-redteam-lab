@@ -5,7 +5,7 @@ import json
 from dataclasses import fields
 from typing import Iterable
 
-from .contracts import WorkerProgress, WorkerResult
+from .contracts import BudgetLimit, Handoff, WorkerProgress, WorkerResult
 
 
 def _construct(cls, value: dict):
@@ -13,9 +13,14 @@ def _construct(cls, value: dict):
     unknown = set(value) - allowed
     if unknown:
         raise ValueError(f"unknown {cls.__name__} fields: {', '.join(sorted(unknown))}")
-    tuple_fields = {"observations", "hypotheses", "evidence", "artifacts", "graph_updates", "suggested_tasks", "errors"}
+    tuple_fields = {"handoffs", "observations", "hypotheses", "evidence", "artifacts", "graph_updates", "suggested_tasks", "errors"}
     for name in tuple_fields & set(value):
-        value[name] = tuple(value[name])
+        if name == "handoffs":
+            value[name] = tuple(Handoff(**item) if isinstance(item, dict) else item for item in value[name])
+        else:
+            value[name] = tuple(value[name])
+    if cls is WorkerResult and isinstance(value.get("budget_used"), dict):
+        value["budget_used"] = BudgetLimit(**value["budget_used"])
     return cls(**value)
 
 

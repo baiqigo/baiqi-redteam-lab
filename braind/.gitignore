@@ -1,0 +1,4 @@
+# Ignore built binaries
+*.exe
+/braind
+/braind.exe

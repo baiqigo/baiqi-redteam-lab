@@ -235,6 +235,15 @@ def _ensure_orchestrator_defaults(state):
     state.setdefault("blackboard", {})
     state.setdefault("retrieval", {})
     state.setdefault("proof_materializations", [])
+    state.setdefault("map", {"revision": "", "status": "empty", "assets": [], "coverage": {}})
+    state.setdefault("map_revision", "")
+    state.setdefault("scope_revision", "")
+    state.setdefault("identity_groups", {})
+    state.setdefault("tasks", {})
+    state.setdefault("leases", {})
+    state.setdefault("handoffs", [])
+    state.setdefault("merge_decisions", [])
+    state.setdefault("operator_tasks", {})
     return state
 
 
@@ -439,6 +448,46 @@ def materialize_events(events: list[dict[str, Any]]) -> dict[str, Any]:
             materialization = deepcopy(payload.get("proof_materialization", payload))
             state["proof_materializations"].append(materialization)
             state["last_proof_materialization"] = materialization
+        elif event_type in {"map.created", "map.revised", "map.frozen"}:
+            value = deepcopy(payload.get("map", payload))
+            state["map"] = value
+            state["map_revision"] = str(value.get("revision", payload.get("map_revision", "")))
+        elif event_type == "scope.revised":
+            state["scope"] = deepcopy(payload.get("scope", state.get("scope", {})))
+            state["scope_revision"] = str(payload.get("scope_revision", ""))
+        elif event_type == "identity.bound":
+            identity = deepcopy(payload["identity"])
+            state["identity_groups"][str(identity["group_id"])] = identity
+        elif event_type == "task.created":
+            task = deepcopy(payload["task"])
+            state["tasks"][str(task["task_id"])] = task
+        elif event_type in {"task.leased", "task.heartbeat"}:
+            lease = deepcopy(payload["lease"])
+            state["leases"][str(lease["lease_id"])] = lease
+            task_id = str(payload.get("task_id", ""))
+            if task_id in state["tasks"]:
+                state["tasks"][task_id]["lease_id"] = lease["lease_id"]
+                state["tasks"][task_id]["status"] = "leased"
+        elif event_type == "task.completed":
+            task_id = str(payload["task_id"])
+            if task_id in state["tasks"]:
+                state["tasks"][task_id]["status"] = str(payload.get("status", "completed"))
+                state["tasks"][task_id]["result_hash"] = payload.get("result_hash")
+        elif event_type == "handoff.recorded":
+            state["handoffs"].append(deepcopy(payload["handoff"]))
+        elif event_type == "merge.applied":
+            state["merge_decisions"].append(deepcopy(payload["merge_decision"]))
+        elif event_type == "result.quarantined":
+            state["blackboard"].setdefault("quarantined_results", []).append(deepcopy(payload))
+        elif event_type == "budget.debited":
+            budget_id = str(payload.get("budget_id", "default"))
+            budget = state["budgets"].setdefault(budget_id, {"used": {}})
+            used = budget.setdefault("used", {})
+            for key, value in payload.get("debit", {}).items():
+                used[key] = int(used.get(key, 0)) + int(value)
+        elif event_type in {"operator_task.created", "operator_task.completed"}:
+            task = deepcopy(payload["operator_task"])
+            state["operator_tasks"][str(task["task_id"])] = task
         else:
             handled = False
 

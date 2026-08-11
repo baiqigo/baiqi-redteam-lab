@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 from typing import Any
 
@@ -10,9 +9,9 @@ from opentgtylab_knowledge.attack_graph_store import load_attack_graph
 from opentgtylab_knowledge.contracts import AttackEdge, AttackGraph, AttackNode
 from opentgtylab_skills import SkillRegistry
 
+from .adapters.kali import CatalogBroker, KaliCatalogAdapter
 from .blackboard import CaseBlackboard
 from .retrieval import AttackGraphRetriever
-from .subprocess_adapter import SubprocessWorker
 from .supervisor import LocalSupervisor
 from .workers import WorkerRegistry
 
@@ -43,25 +42,25 @@ def _load_configured_graph(repo_root: Path, config: dict[str, Any]) -> AttackGra
     )
 
 
-def build_supervisor(repo_root: Path, case_dir: Path, max_rounds: int, config_path: Path) -> LocalSupervisor:
+def build_supervisor(repo_root: Path, case_dir: Path, max_rounds: int, config_path: Path, broker: CatalogBroker | None = None) -> LocalSupervisor:
     repo_root = Path(repo_root).resolve()
     config = load_worker_config(config_path)
     skills = SkillRegistry.load(repo_root / "skills-src")
     registry = WorkerRegistry(skills)
     for item in config["workers"]:
-        command = tuple(str(value) for value in item.get("command", ()))
-        if not command:
-            raise ValueError(f"worker {item.get('worker_id')} has no command")
-        executable = shutil.which(command[0])
-        if executable:
-            command = (executable, *command[1:])
-        registry.register(SubprocessWorker(
-            worker_id=str(item["worker_id"]),
-            capabilities=tuple(str(value) for value in item["capabilities"]),
-            command=command,
-            cli=str(item.get("cli", "generic")),
-            cwd=repo_root,
-            timeout_seconds=int(item.get("timeout_seconds", 300)),
+        if item.get("adapter") != "kali_catalog":
+            raise ValueError("only kali_catalog worker adapters are permitted")
+        capabilities = tuple(str(value) for value in item["capabilities"])
+        if not capabilities or any(value.startswith(("shell", "host", "subprocess")) for value in capabilities):
+            raise ValueError("worker capabilities must be catalogued Kali capabilities")
+        catalog = {str(key): dict(value) for key, value in item.get("catalog", {}).items()}
+        if set(capabilities) - set(catalog):
+            raise ValueError("every worker capability requires an explicit catalog definition")
+        registry.register(KaliCatalogAdapter(
+            adapter_id=str(item["worker_id"]),
+            capabilities=capabilities,
+            catalog=catalog,
+            broker=broker,
         ))
     graph = _load_configured_graph(repo_root, config)
     return LocalSupervisor(

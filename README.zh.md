@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🐙 open-tgtylab
+# 🐙 baiqi-redteam-lab
 
-> 一键部署的安全研究工作台（OpenTgtyLab + Hunter）
+> Baiqi 安全研究实验室 — Hunter · Kali · 多 Agent Brain · 混合攻击图知识层
 
 300+ MCP 工具 · 208 篇知识库 · 15 条自动化流水线 · 12 个 CVE 扫描器 · 9 个逆向工具
 
@@ -16,23 +16,23 @@
 
 ---
 
-> [English version](README.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter)
+> [English version](README.md) · [仓库地图](REPOS.md) · [来源与归属](SOURCE.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter) · [多 Agent 核心](https://github.com/baiqigo/baiqi-attack-graph-rag)
 
 ## 🤖 一键安装
 
 **方式 A — 单条命令（推荐，无需 AI 审阅）：**
 
 ```
-bash <(curl -fsSL https://raw.githubusercontent.com/GeniusHu-tgty/Open-tgtylab/main/tgtylab-files/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/baiqigo/baiqi-redteam-lab/main/tgtylab-files/install.sh)
 ```
 
-自动安装 OpenTgtyLab 和 Hunter、互相连接、并验证——全自动。你可以自己在终端运行，或让任意 AI 助手执行。
+自动安装 **baiqi-redteam-lab** 和 Hunter、互相连接、并验证——全自动。你可以自己在终端运行，或让任意 AI 助手执行。
 
 **方式 B — AI 提示词（aihot 风格）：**
 
 ```
-请安装 OpenTgtyLab 安全研究工作台和 Hunter 安全框架（两个是一体的，需要搭配安装并互相连接）：
-https://github.com/GeniusHu-tgty/Open-tgtylab
+请安装 baiqi-redteam-lab 安全研究工作台和 Hunter 安全框架（两个是一体的，需要搭配安装并互相连接）：
+https://github.com/baiqigo/baiqi-redteam-lab
 https://github.com/GeniusHu-tgty/Hunter
 装完告诉我是否需要开启新会话。
 ```
@@ -50,7 +50,12 @@ AI 会自动读取 [AI-INSTALL.md](AI-INSTALL.md)（安装协议），检测你�
 
 ## 这是什么
 
-**OpenTgtyLab** 是安全研究工作台，**Hunter** 是它的 Web/API 评估引擎。两个仓库**本是一体**——OpenTgtyLab 提供工作台、知识库、Agent 协议和逆向工具；Hunter 提供 MCP 安全评估框架；当前检出的集成版本注册 303 个工具，合同最低要求 198 个，含 12 个 CVE 专用扫描器。
+**baiqi-redteam-lab** 是 Baiqi 的完整安全研究实验室。**Hunter** 是集成进本工作台的 Web/API 评估引擎。**baiqi-attack-graph-rag** 是配套的多 Agent / 攻击图核心仓。当前检出的集成版本注册 303 个工具，合同最低要求 198 个，含 12 个 CVE 专用扫描器。
+
+| 仓库 | URL |
+|---|---|
+| 实验室（本树） | https://github.com/baiqigo/baiqi-redteam-lab |
+| 多 Agent 核心 | https://github.com/baiqigo/baiqi-attack-graph-rag |
 
 ## 特性
 

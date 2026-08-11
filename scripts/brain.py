@@ -128,11 +128,43 @@ def run(command: list[str]) -> int:
     return subprocess.call(command, cwd=ROOT)
 
 
+def _runtime_config() -> dict[str, Any]:
+    path = ROOT / "config" / "brain-runtime.json"
+    if not path.exists():
+        return {"engine": "python"}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"engine": "python"}
+
+
+def _go_binary(config: dict[str, Any]) -> Path:
+    raw = str(config.get("go_binary") or "braind/braind.exe")
+    candidate = Path(raw)
+    if not candidate.is_absolute():
+        candidate = ROOT / candidate
+    if candidate.exists():
+        return candidate
+    # fall back to module-relative default build output
+    alt = ROOT / "braind" / ("braind.exe" if sys.platform == "win32" else "braind")
+    return alt if alt.exists() else candidate
+
+
 def doctor() -> int:
-    from brain_backend.app.domain import CaseRepository
-    from brain_backend.app.runtime import RuntimeSupervisor
+    config = _runtime_config()
+    engine = str(config.get("engine") or "python").lower()
     print("baiqi-redteam-lab Brain capability report")
     print(f"  repository: {ROOT}")
+    print(f"  engine: {engine}")
+    if engine == "go":
+        binary = _go_binary(config)
+        print(f"  go_binary: {binary}")
+        if not binary.exists():
+            print("  status: missing go binary — build with: cd braind && go build -o braind.exe ./cmd/braind")
+            return 1
+        return run([str(binary), "doctor", "--root", str(ROOT)])
+    from brain_backend.app.domain import CaseRepository
+    from brain_backend.app.runtime import RuntimeSupervisor
     print(f"  python: {sys.version.split()[0]}")
     for capability in RuntimeSupervisor(CaseRepository(ROOT)).capabilities():
         print(f"  {capability.id:16} {capability.status:12} {capability.detail}")
@@ -140,6 +172,14 @@ def doctor() -> int:
 
 
 def serve(args: argparse.Namespace) -> int:
+    config = _runtime_config()
+    engine = str(getattr(args, "engine", None) or config.get("engine") or "python").lower()
+    if engine == "go":
+        binary = _go_binary(config)
+        if not binary.exists():
+            raise CliError(f"go binary not found: {binary} (build braind first)", 1)
+        addr = f"{args.host}:{args.port}"
+        return run([str(binary), "serve", "--root", str(ROOT), "--addr", addr])
     return run([sys.executable, "-m", "uvicorn", "brain_backend.app.main:app", "--host", args.host, "--port", str(args.port), "--reload"])
 
 
@@ -200,8 +240,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("doctor", help="show actual local runtime capabilities")
-    serve_parser = subcommands.add_parser("serve", help="start the FastAPI dashboard backend")
+    serve_parser = subcommands.add_parser("serve", help="start the Brain control plane (python FastAPI or go braind)")
     serve_parser.add_argument("--host", default="127.0.0.1"); serve_parser.add_argument("--port", default=8765, type=int)
+    serve_parser.add_argument("--engine", choices=["python", "go"], help="override config/brain-runtime.json engine")
     legacy = subcommands.add_parser("create-case", help="create a durable case locally (legacy)")
     legacy.add_argument("url"); legacy.add_argument("--name"); legacy.add_argument("--scope", action="append"); legacy.add_argument("--policy", choices=["interactive", "guided", "autopilot"], default="guided"); legacy.add_argument("--lane", default="web")
     def case_args(command: str):

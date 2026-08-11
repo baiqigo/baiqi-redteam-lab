@@ -7,16 +7,17 @@
 
 ## 核心认知
 
-**OpenTgtyLab 和 Hunter 是一体的**，必须搭配安装，缺一不可：
+**baiqi-redteam-lab 和 Hunter 是一体的**，必须搭配安装，缺一不可：
 
 | 项目 | 作用 | 安装位置 |
 |---|---|---|
-| **OpenTgtyLab** | 安全研究工作台：逆向工具、知识库、增强版 CLAUDE.md 配置、MCP 服务 | 工作目录（用户指定或当前目录） |
+| **baiqi-redteam-lab** | Baiqi 安全研究实验室：逆向工具、知识库、增强版 CLAUDE.md 配置、MCP 服务、Brain | 工作目录（用户指定或当前目录） |
 | **Hunter** | Web/API 安全评估框架：179 个核心 MCP 工具（含 12 个 CVE 扫描器） | `~/.agents/skills/hunter` |
+| **baiqi-attack-graph-rag** | 多 Agent / 攻击图核心（可选 companion） | 独立 clone 或本仓 `attack-graph` remote |
 
 **连接方式（装到约定位置即自动连接）：**
-- Hunter 必须装到 `~/.agents/skills/hunter` —— OpenTgtyLab 的 `.mcp.json` 从这里启动 `hunter_tools`
-- Hunter 通过环境变量 `OPEN_TGTYLAB_ROOT` 找 OpenTgtyLab 里的 `reverse_lab_tools`（105 个逆向工具）
+- Hunter 必须装到 `~/.agents/skills/hunter` —— lab 的 `.mcp.json` 从这里启动 `hunter_tools`
+- Hunter 通过环境变量 `OPEN_TGTYLAB_ROOT` 找 lab 里的 `reverse_lab_tools`（105 个逆向工具；环境变量名保持兼容）
 - 双方共用 Python MCP SDK（**必须 `mcp>=1.20,<1.29`**，新版移除了 `mcp.server.fastmcp` 旧路径）
 - 外部扫描器（nuclei / dalfox / sqlmap）共享 `~/hunter-bin/`（或系统 PATH）
 
@@ -31,15 +32,15 @@ echo "=== 检测 ==="
 test -f ~/.claude/CLAUDE.md && echo "CLAUDE.md: 存在" || echo "CLAUDE.md: 无"
 grep -q "tgty\|§-1" ~/.claude/CLAUDE.md 2>/dev/null && echo "CLAUDE.md: 增强版" || echo "CLAUDE.md: 旧版/无"
 test -f ~/.agents/skills/hunter/mcp_server.py && echo "Hunter: 已装" || echo "Hunter: 未装"
-ls <工作目录>/Open-tgtylab/README.md 2>/dev/null && echo "OpenTgtyLab: 已clone" || echo "OpenTgtyLab: 未clone"
+ls <工作目录>/baiqi-redteam-lab/README.md 2>/dev/null && echo "baiqi-redteam-lab: 已clone" || echo "baiqi-redteam-lab: 未clone"
 python3 -c "import mcp" 2>/dev/null && echo "mcp: 已装" || echo "mcp: 未装"
 ```
 
 | 检测结果 | 情况 | 走哪个分支 |
 |---|---|---|
 | 都无 | 全新安装 | **A 全新** |
-| OpenTgtyLab 有旧 CLAUDE.md + Hunter 无 | 只装过工作台旧版 | **B 补全 + 升级** |
-| Hunter 有 + OpenTgtyLab 无 | 只装过 Hunter | **C 补全工作台** |
+| baiqi-redteam-lab 有旧 CLAUDE.md + Hunter 无 | 只装过工作台旧版 | **B 补全 + 升级** |
+| Hunter 有 + baiqi-redteam-lab 无 | 只装过 Hunter | **C 补全工作台** |
 | 都是增强版 + 工具就位 | 已完整安装 | **D 更新** |
 
 ---
@@ -47,12 +48,14 @@ python3 -c "import mcp" 2>/dev/null && echo "mcp: 已装" || echo "mcp: 未装"
 ## 分支 A：全新安装
 
 ```bash
-# 1. clone 两个仓库
-git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
+# 1. clone lab + Hunter
+git clone https://github.com/baiqigo/baiqi-redteam-lab.git
 git clone https://github.com/GeniusHu-tgty/Hunter.git ~/.agents/skills/hunter
+# 可选：多 Agent 核心 companion
+# git clone https://github.com/baiqigo/baiqi-attack-graph-rag.git
 
-# 2. 部署 OpenTgtyLab 配置
-cd Open-tgtylab
+# 2. 部署 baiqi-redteam-lab 配置
+cd baiqi-redteam-lab
 # 运行官方安装器（macOS/Linux）
 bash tgtylab-files/install.sh
 # 或 Windows：双击 启动.bat
@@ -73,8 +76,8 @@ cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak-$(date +%Y%m%d)
 git clone https://github.com/GeniusHu-tgty/Hunter.git ~/.agents/skills/hunter 2>/dev/null \
   || (cd ~/.agents/skills/hunter && git pull)
 
-# 3. 更新 OpenTgtyLab 到最新
-cd <OpenTgtyLab 目录>
+# 3. 更新 baiqi-redteam-lab 到最新
+cd <baiqi-redteam-lab 目录>
 git pull
 
 # 4. 重跑安装器（会备份旧配置 + 部署增强版）
@@ -86,11 +89,11 @@ bash tgtylab-files/install.sh
 ## 分支 C：只装了 Hunter（补工作台）
 
 ```bash
-# 1. clone OpenTgtyLab
-git clone https://github.com/GeniusHu-tgty/Open-tgtylab.git
+# 1. clone baiqi-redteam-lab
+git clone https://github.com/baiqigo/baiqi-redteam-lab.git
 
 # 2. 部署配置
-cd Open-tgtylab
+cd baiqi-redteam-lab
 bash tgtylab-files/install.sh
 
 # 3. Hunter 已装，安装器会自动检测并跳过重复安装
@@ -104,8 +107,8 @@ bash tgtylab-files/install.sh
 # 1. 更新 Hunter
 cd ~/.agents/skills/hunter && git pull
 
-# 2. 更新 OpenTgtyLab
-cd <OpenTgtyLab 目录> && git pull
+# 2. 更新 baiqi-redteam-lab
+cd <baiqi-redteam-lab 目录> && git pull
 
 # 3. 补依赖（如果有新增）
 python3 -m pip install "mcp>=1.20,<1.29" dnspython
@@ -137,7 +140,7 @@ assert len(cve) >= 12, 'CVE 工具不足 12'
 
 # 3. reverse_lab_tools 能被找到（互连验证）
 cd ~/.agents/skills/hunter
-OPEN_TGTYLAB_ROOT=<OpenTgtyLab 目录> python3 -c "
+OPEN_TGTYLAB_ROOT=<baiqi-redteam-lab 目录> python3 -c "
 import sys; sys.path.insert(0, '.')
 import mcp_server
 # 触发 reverse_lab_tools 加载
@@ -165,7 +168,7 @@ done
 | 环境 | 注意 |
 |---|---|
 | **Windows** | 用 `启动.bat` 部署；`~/.agents/skills/hunter` 在 `C:\Users\<user>\.agents\skills\hunter` |
-| **WSL** | 与 Linux 相同；若 `/mnt/c` 只读，把 OpenTgtyLab clone 到 WSL 内（如 `~/Open-tgtylab`） |
+| **WSL** | 与 Linux 相同；若 `/mnt/c` 只读，把 lab clone 到 WSL 内（如 `~/baiqi-redteam-lab`） |
 | **macOS** | `./tgtylab-files/install.sh`；无 sudo |
 | **Python** | 必须 3.11+，建议 3.12 |
 | **mcp 版本** | 必须 `>=1.20,<1.29`（新版移除了 `mcp.server.fastmcp`） |
@@ -176,5 +179,5 @@ done
 
 - **"mcp.server.fastmcp" 找不到** → 装错版本，`pip install "mcp>=1.20,<1.29"`
 - **Hunter 契约检查失败** → `cd ~/.agents/skills/hunter && git pull` 再重试
-- **reverse_lab_tools 找不到** → 确认 `OPEN_TGTYLAB_ROOT` 指向 OpenTgtyLab 目录
+- **reverse_lab_tools 找不到** → 确认 `OPEN_TGTYLAB_ROOT` 指向 baiqi-redteam-lab 目录
 - **nuclei/dalfox 没有** → 下载到 `~/hunter-bin/` 或 `go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest`

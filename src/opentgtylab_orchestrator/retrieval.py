@@ -7,6 +7,8 @@ from typing import Any
 from opentgtylab_knowledge.contracts import AttackGraph
 from opentgtylab_knowledge.graph_retrieval import bounded_attack_paths
 
+from .contracts import sha256_value
+
 
 @dataclass(frozen=True)
 class AttackGraphRetriever:
@@ -48,7 +50,22 @@ class AttackGraphRetriever:
                 capability = nodes[node_id].properties.get("verification_capability")
                 if capability:
                     next_capabilities.append(str(capability))
+        knowledge_body = {
+            "case_id": case_state.get("slug", ""),
+            "map_revision": case_state.get("map_revision", ""),
+            "scope_revision": case_state.get("scope_revision", ""),
+            "observed_ids": sorted(observed_ids),
+            "paths": [list(path.node_ids) for path in paths],
+            "next_capabilities": list(dict.fromkeys(next_capabilities)),
+            "source": "attack_graph",
+        }
         return {
+            "knowledge_completed": True,
+            "knowledge_source": "attack_graph",
+            "knowledge_hash": sha256_value(knowledge_body),
+            "case_id": knowledge_body["case_id"],
+            "map_revision": knowledge_body["map_revision"],
+            "scope_revision": knowledge_body["scope_revision"],
             "paths": [
                 {
                     "node_ids": list(path.node_ids),

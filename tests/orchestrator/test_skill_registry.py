@@ -27,7 +27,15 @@ def test_skill_manifest_schema_and_instances_are_valid():
 def test_registry_loads_vertical_slice_and_stable_index():
     registry = SkillRegistry.load(ROOT / "skills-src")
     index = registry.index()
-    assert [item["skill_id"] for item in index] == ["evidence.verifier", "web.recon", "web.sqli-validation"]
+    assert [item["skill_id"] for item in index] == [
+        "evidence.verifier",
+        "recon.asset-mapping",
+        "recon.url-case",
+        "validation.evidence-merge",
+        "validation.identity-isolated",
+        "web.recon",
+        "web.sqli-validation",
+    ]
     assert all(len(item["digest"]) == 64 for item in index)
 
 

@@ -33,7 +33,16 @@ class CaseBlackboard:
             "state": state,
         }
 
-    def ingest(self, result: WorkerResult, dispatch_snapshot: dict[str, Any] | None = None) -> tuple[bool, dict[str, Any]]:
+    def ingest(self, result: WorkerResult, dispatch_snapshot: dict[str, Any] | None = None, *, task: Any | None = None) -> tuple[bool, dict[str, Any]]:
+        if task is not None:
+            try:
+                result.validate_against(task, case_root=self.case_dir)
+            except ValueError:
+                snapshot = self.snapshot()
+                board = deepcopy(snapshot["state"].get("blackboard", {}))
+                board.setdefault("quarantined_result_hashes", []).append(result.result_hash)
+                _, state = self.store.append("blackboard.updated", {"blackboard": board}, actor="supervisor")
+                return False, state
         snapshot = self.snapshot()
         anchors = dispatch_snapshot or snapshot
         board = deepcopy(snapshot["state"].get("blackboard", {}))

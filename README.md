@@ -2,7 +2,7 @@
 
 # 🐙 baiqi-redteam-lab
 
-> Baiqi-maintained OpenTgtyLab distribution — full security research lab with Hunter, Kali, multi-agent orchestration, and hybrid attack-graph knowledge
+> Baiqi security research lab — Hunter · Kali · multi-agent Brain · hybrid attack-graph knowledge
 
 Web-first MCP stack · 208 knowledge base articles · 15 automated pipelines · 12 CVE-specific scanners
 
@@ -16,7 +16,7 @@ Web-first MCP stack · 208 knowledge base articles · 15 automated pipelines · 
 
 ---
 
-> [中文版](README.zh.md) · [Source & Attribution](SOURCE.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter) · [Multi-Agent Attack Brain](README.orchestrator.md)
+> [中文版](README.zh.md) · [Repos map](REPOS.md) · [Source & Attribution](SOURCE.md) · [Hunter](https://github.com/GeniusHu-tgty/Hunter) · [Multi-Agent core](https://github.com/baiqigo/baiqi-attack-graph-rag) · [Brain docs](README.orchestrator.md)
 
 > **New:** Pi master-agent host + LangGraph supervisor + Temporal durable CLI workers + Qdrant/Neo4j multi-hop attack graph. See the [architecture, Kali requirements, privacy boundaries, and quick start](README.orchestrator.md).
 
@@ -25,16 +25,16 @@ Web-first MCP stack · 208 knowledge base articles · 15 automated pipelines · 
 **Option A — single command (recommended, no AI review needed):**
 
 ```
-bash <(curl -fsSL https://raw.githubusercontent.com/GeniusHu-tgty/Open-tgtylab/main/tgtylab-files/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/baiqigo/baiqi-redteam-lab/main/tgtylab-files/install.sh)
 ```
 
-This installs both OpenTgtyLab and Hunter, wires them together, and verifies everything — fully automated. You can run it yourself in a terminal, or ask any AI assistant to run it.
+This installs **baiqi-redteam-lab** and Hunter, wires them together, and verifies everything — fully automated. You can run it yourself in a terminal, or ask any AI assistant to run it.
 
 **Option B — AI prompt (aihot-style):**
 
 ```
-Install the OpenTgtyLab security research workbench and the Hunter security framework (they are one system, install and connect them together):
-https://github.com/GeniusHu-tgty/Open-tgtylab
+Install the baiqi-redteam-lab security research workbench and the Hunter security framework (they are one system, install and connect them together):
+https://github.com/baiqigo/baiqi-redteam-lab
 https://github.com/GeniusHu-tgty/Hunter
 Tell me when it's done and whether I need to start a new session.
 ```
@@ -52,7 +52,14 @@ The AI will read [AI-INSTALL.md](AI-INSTALL.md) (the install protocol), detect y
 
 ## What Is This
 
-**OpenTgtyLab** is a security research workbench. **Hunter** is its Web/API assessment engine. They are **one system split into two repos** — OpenTgtyLab provides the workbench, knowledge base, agent protocol and reverse-engineering tools; Hunter provides the MCP security assessment framework; at this checkout the integration registers 303 tools, with a contract minimum of 198, including 12 CVE-specific scanners.
+**baiqi-redteam-lab** is Baiqi's full security research lab. **Hunter** is the Web/API assessment engine integrated into this workbench. **baiqi-attack-graph-rag** is the companion multi-agent / attack-graph core. Together: workbench + knowledge base + agent protocol + reverse tooling + MCP assessment + Brain orchestration. At this checkout the Hunter integration registers 303 tools, with a contract minimum of 198, including 12 CVE-specific scanners.
+
+Clone / remotes:
+
+| Repo | URL |
+|---|---|
+| Lab (this tree) | https://github.com/baiqigo/baiqi-redteam-lab |
+| Multi-agent core | https://github.com/baiqigo/baiqi-attack-graph-rag |
 
 ## Features
 
@@ -71,8 +78,8 @@ The AI will read [AI-INSTALL.md](AI-INSTALL.md) (the install protocol), detect y
 
 | Convention | Connection |
 |---|---|
-| Hunter → `~/.agents/skills/hunter` | OpenTgtyLab's `.mcp.json` launches `hunter_tools` from here |
-| `OPEN_TGTYLAB_ROOT` env | Hunter binds case/KB/evidence operations to the current OpenTgtyLab workspace |
+| Hunter → `~/.agents/skills/hunter` | Lab `.mcp.json` launches `hunter_tools` from here |
+| `OPEN_TGTYLAB_ROOT` env | Hunter binds case/KB/evidence operations to the current lab workspace (env name kept for compatibility) |
 | `mcp>=1.20,<1.29` | Shared MCP SDK version (newer versions removed `mcp.server.fastmcp`) |
 | `~/hunter-bin/` | Shared external scanners (nuclei / dalfox / sqlmap) |
 
@@ -136,7 +143,7 @@ Burp and Chrome stay on the host because their UI, profile, extension and debugg
 
 ## Hunter MCP Integration
 
-OpenTgtyLab and [Hunter](https://github.com/GeniusHu-tgty/Hunter) are one system. At this checkout, `hunter_tools` registers **303 MCP tools** and the integration contract requires at least 198, including:
+**baiqi-redteam-lab** and [Hunter](https://github.com/GeniusHu-tgty/Hunter) are one system. At this checkout, `hunter_tools` registers **303 MCP tools** and the integration contract requires at least 198, including:
 
 - JavaScript bundle unpacking, conservative deobfuscation, API/route extraction, signature reconstruction, JSHook handoff plans.
 - Encrypted persistent attack sessions, checkpoint-safe chain recovery, authorization-scoped requests, evidence-gated post-exploitation planning.
@@ -147,7 +154,7 @@ OpenTgtyLab and [Hunter](https://github.com/GeniusHu-tgty/Hunter) are one system
 ## File Structure
 
 ```
-open-tgtylab/
+baiqi-redteam-lab/
 ├── AI-INSTALL.md                  AI install protocol (fresh / upgrade / complete / update)
 ├── tgtylab-files/
 │   ├── deploy.ps1                 Windows deploy engine
@@ -179,7 +186,9 @@ open-tgtylab/
 
 ## Related Projects
 
+- [baiqi-attack-graph-rag](https://github.com/baiqigo/baiqi-attack-graph-rag) — Baiqi multi-agent attack-graph / RAG core
 - [Hunter](https://github.com/GeniusHu-tgty/Hunter) — MCP-first security assessment framework (current registered count is verified dynamically; 12 CVE scanners, RequestBroker-gated)
+- Upstream lineage / licenses: [SOURCE.md](SOURCE.md)
 
 ## License
 
@@ -191,9 +200,9 @@ This project is for educational and authorized security research purposes only. 
 
 See [DISCLAIMER.md](DISCLAIMER.md) for the full disclaimer.
 
-## Hunter MCP Integration
+## Hunter MCP Integration (detail)
 
-OpenTgtyLab supports the independent [Hunter](https://github.com/GeniusHu-tgty/Hunter) repository through one complete MCP server named `hunter_tools`. It shares case state, project KB search, evidence, notes, and reports. Reverse-engineering sources remain optional and are merged by Hunter as `re_*` tools instead of starting a second `reverse_lab_tools` server.
+This lab supports the independent [Hunter](https://github.com/GeniusHu-tgty/Hunter) repository through one complete MCP server named `hunter_tools`. It shares case state, project KB search, evidence, notes, and reports. Reverse-engineering sources remain optional and are merged by Hunter as `re_*` tools instead of starting a second `reverse_lab_tools` server.
 
 The current integration is verified against the Hunter contract; the registered count is reported by `verify_hunter_tools_integration.py` and may change with the upstream revision. It includes:
 

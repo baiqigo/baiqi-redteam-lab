@@ -1,0 +1,360 @@
+{
+  "canonical_vectors": [
+    {
+      "name": "null",
+      "input": null,
+      "canonical_json": "null",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "name": "true",
+      "input": true,
+      "canonical_json": "true",
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    {
+      "name": "false",
+      "input": false,
+      "canonical_json": "false",
+      "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    },
+    {
+      "name": "0",
+      "input": 0,
+      "canonical_json": "0",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "name": "1",
+      "input": 1,
+      "canonical_json": "1",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "name": "-1",
+      "input": -1,
+      "canonical_json": "-1",
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+      "name": "1.5",
+      "input": 1.5,
+      "canonical_json": "1.5",
+      "sha256": "9f29a130438b81170b92a42650f9a94291ecad60bd47af2a3886e75f7f728725"
+    },
+    {
+      "name": "empty_str",
+      "input": "",
+      "canonical_json": "\"\"",
+      "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    {
+      "name": "hello",
+      "input": "hello",
+      "canonical_json": "\"hello\"",
+      "sha256": "5aa762ae383fbb727af3c7a36d4940a5b8c40a989452d2304fc958ff3f354e7a"
+    },
+    {
+      "name": "zh",
+      "input": "你好",
+      "canonical_json": "\"你好\"",
+      "sha256": "0922515335495b677fa44d53bcf0f33d9fbfc8fda4aba447afa805f0f206a8b9"
+    },
+    {
+      "name": "empty_list",
+      "input": [],
+      "canonical_json": "[]",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "list",
+      "input": [
+        1,
+        2,
+        3
+      ],
+      "canonical_json": "[1,2,3]",
+      "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4"
+    },
+    {
+      "name": "empty_obj",
+      "input": {},
+      "canonical_json": "{}",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "obj",
+      "input": {
+        "b": 2,
+        "a": 1
+      },
+      "canonical_json": "{\"a\":1,\"b\":2}",
+      "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+    },
+    {
+      "name": "nested",
+      "input": {
+        "nested": {
+          "z": 1,
+          "a": [
+            3,
+            2,
+            1
+          ]
+        },
+        "x": "y"
+      },
+      "canonical_json": "{\"nested\":{\"a\":[3,2,1],\"z\":1},\"x\":\"y\"}",
+      "sha256": "cc5577a0d34c15fdeb387dc39cd37603c07c7067da76c4d2504e98532055f78d"
+    }
+  ],
+  "task_keys": [
+    {
+      "workflow_id": "wf-demo",
+      "round": 1,
+      "capability": "recon",
+      "input": {},
+      "scope_snapshot_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "task_key": "cf6d6b61eed74ed2999ea1a408afcb040fc11c60ca3e9508fefd30e6a4f990dd"
+    },
+    {
+      "workflow_id": "wf-demo",
+      "round": 2,
+      "capability": "scan",
+      "input": {
+        "target": "https://example.com"
+      },
+      "scope_snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "task_key": "27a1b5a2a9859dfeefb525d539952bb2a1976b194b4984da41c0e6b2159b5bfa"
+    },
+    {
+      "workflow_id": "wf-中文",
+      "round": 1,
+      "capability": "map",
+      "input": {
+        "k": "v",
+        "n": 1
+      },
+      "scope_snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "task_key": "a1b9f78b062773fd4f198654f78edb9a5d4d61f6be98fa686effb7f8e3d84a0f"
+    }
+  ],
+  "worker": {
+    "task": {
+      "workflow_id": "wf-1",
+      "round": 1,
+      "capability": "web.recon.surface",
+      "input": {
+        "x": 1
+      },
+      "case_revision": 1,
+      "case_state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope_snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "required_skills": {
+        "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "task_id": "task-1",
+      "task_key": "999ca83027469144675f7e7538f36b18be25eb5573cf87404d140f4dfdba86fd",
+      "task_mode": "automated",
+      "role_group": "mapper",
+      "identity": {
+        "group_id": "anonymous",
+        "session_ref": "",
+        "browser_ref": "",
+        "proxy_ref": "",
+        "evidence_namespace": "anonymous"
+      },
+      "map_revision": "",
+      "scope_revision": "",
+      "lease": null,
+      "budget": {
+        "requests": 0,
+        "seconds": 0,
+        "bytes": 0,
+        "tool_calls": 0,
+        "browser_actions": 0,
+        "provider_units": 0
+      },
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "attempt": 1,
+      "contract_version": "1.0",
+      "message_type": "worker.task"
+    },
+    "task_key": "999ca83027469144675f7e7538f36b18be25eb5573cf87404d140f4dfdba86fd",
+    "result_dict": {
+      "run_id": "run-1",
+      "task_id": "task-1",
+      "task_key": "999ca83027469144675f7e7538f36b18be25eb5573cf87404d140f4dfdba86fd",
+      "worker_id": "w1",
+      "case_revision": 1,
+      "case_state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope_snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "skill_digests": {
+        "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "ok",
+      "summary": "done",
+      "identity_group": "anonymous",
+      "map_revision": "",
+      "scope_revision": "",
+      "lease_id": "",
+      "budget_used": {
+        "requests": 0,
+        "seconds": 0,
+        "bytes": 0,
+        "tool_calls": 0,
+        "browser_actions": 0,
+        "provider_units": 0
+      },
+      "handoffs": [],
+      "observations": [
+        {
+          "observation_id": "o1",
+          "note": "n"
+        }
+      ],
+      "hypotheses": [],
+      "evidence": [],
+      "artifacts": [],
+      "graph_updates": [],
+      "suggested_tasks": [],
+      "metrics": {},
+      "errors": [],
+      "started_at": "",
+      "finished_at": "",
+      "contract_version": "1.0",
+      "message_type": "worker.result"
+    },
+    "result_hash": "945543fdfd97fbd49559c610f6f36f0c6efc2a3155aae4c8ac7a5f65518cd7ef",
+    "progress_encoded": "{\"contract_version\":\"1.0\",\"message\":\"go\",\"message_type\":\"worker.progress\",\"metrics\":{},\"phase\":\"running\",\"run_id\":\"run-1\",\"task_id\":\"task-1\",\"task_key\":\"999ca83027469144675f7e7538f36b18be25eb5573cf87404d140f4dfdba86fd\"}",
+    "result_encoded": "{\"artifacts\":[],\"budget_used\":{\"browser_actions\":0,\"bytes\":0,\"provider_units\":0,\"requests\":0,\"seconds\":0,\"tool_calls\":0},\"case_revision\":1,\"case_state_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"contract_version\":\"1.0\",\"errors\":[],\"evidence\":[],\"finished_at\":\"\",\"graph_updates\":[],\"handoffs\":[],\"hypotheses\":[],\"identity_group\":\"anonymous\",\"lease_id\":\"\",\"map_revision\":\"\",\"message_type\":\"worker.result\",\"metrics\":{},\"observations\":[{\"note\":\"n\",\"observation_id\":\"o1\"}],\"run_id\":\"run-1\",\"scope_revision\":\"\",\"scope_snapshot_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"skill_digests\":{\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"started_at\":\"\",\"status\":\"ok\",\"suggested_tasks\":[],\"summary\":\"done\",\"task_id\":\"task-1\",\"task_key\":\"999ca83027469144675f7e7538f36b18be25eb5573cf87404d140f4dfdba86fd\",\"worker_id\":\"w1\"}"
+  },
+  "termination": [
+    {
+      "name": "done",
+      "state": {
+        "objective": {
+          "success_conditions": [
+            "c1"
+          ]
+        },
+        "blackboard": {
+          "evidence": [
+            {
+              "evidence_id": "e1",
+              "reproducibility": "reproduced",
+              "supports": [
+                "c1"
+              ]
+            }
+          ]
+        }
+      },
+      "executable_tasks": 0,
+      "round_number": 1,
+      "max_rounds": 4,
+      "status": "DONE",
+      "reason": "all success conditions have evidence",
+      "satisfied": [
+        "c1"
+      ],
+      "missing": []
+    },
+    {
+      "name": "continue",
+      "state": {
+        "objective": {
+          "success_conditions": [
+            "c1"
+          ]
+        },
+        "blackboard": {
+          "evidence": []
+        }
+      },
+      "executable_tasks": 2,
+      "round_number": 1,
+      "max_rounds": 4,
+      "status": "CONTINUE",
+      "reason": "proof is incomplete",
+      "satisfied": [],
+      "missing": [
+        "c1"
+      ]
+    },
+    {
+      "name": "exhausted_no_task",
+      "state": {
+        "objective": {
+          "success_conditions": [
+            "c1"
+          ]
+        },
+        "blackboard": {
+          "evidence": []
+        }
+      },
+      "executable_tasks": 0,
+      "round_number": 1,
+      "max_rounds": 4,
+      "status": "EXHAUSTED",
+      "reason": "no executable task remains",
+      "satisfied": [],
+      "missing": [
+        "c1"
+      ]
+    },
+    {
+      "name": "exhausted_budget",
+      "state": {
+        "objective": {
+          "success_conditions": [
+            "c1"
+          ]
+        },
+        "blackboard": {
+          "evidence": []
+        }
+      },
+      "executable_tasks": 0,
+      "round_number": 4,
+      "max_rounds": 4,
+      "status": "EXHAUSTED",
+      "reason": "round budget exhausted with no executable task",
+      "satisfied": [],
+      "missing": [
+        "c1"
+      ]
+    }
+  ],
+  "merge": {
+    "accepted_merge_id": "merge-742378d5d67b9986",
+    "accepted": [
+      "945543fdfd97fbd49559c610f6f36f0c6efc2a3155aae4c8ac7a5f65518cd7ef"
+    ],
+    "quarantine_unknown": [
+      {
+        "result_hash": "945543fdfd97fbd49559c610f6f36f0c6efc2a3155aae4c8ac7a5f65518cd7ef",
+        "reason": "unknown_task"
+      }
+    ]
+  },
+  "fixed_event": {
+    "event_id": "evt-fixed",
+    "schema_version": "1.0",
+    "workflow_id": "wf-demo",
+    "type": "supervisor.updated",
+    "timestamp": "2026-01-01T00:00:00+00:00",
+    "actor": "supervisor",
+    "revision": 2,
+    "previous_event_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "payload": {
+      "supervisor": {
+        "status": "planned",
+        "round_number": 0
+      }
+    },
+    "event_hash": "5135a0e780a5cc1cbae8888288d54e744ee810fb5f9693813aab9b7349ff40d7"
+  }
+}

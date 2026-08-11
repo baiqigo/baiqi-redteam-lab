@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "name": "pi-brain-grok-executor-kali",
+  "brain": {
+    "provider": "pi-brain",
+    "model": "openai/gpt-5.6-sol",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "credential_env": "PI_BRAIN_API_KEY"
+  },
+  "executor": {
+    "provider": "grok-executor",
+    "model": "grok-4.5",
+    "base_url": "http://127.0.0.1:8319/v1",
+    "credential_env": "PI_EXEC_API_KEY"
+  },
+  "tools": {
+    "backend": "kali_docker_tools",
+    "container": "kali-tools",
+    "catalog": "tools/skills/mcp/KaliDockerMCP/kali_tools.json",
+    "high_risk_default": "blocked"
+  },
+  "case_fixture": "cases/qiuqiufaka-cn",
+  "execution_policy": {
+    "brain_plans": true,
+    "executor_runs_catalogued_kali_tools_only": true,
+    "write_case_state": false,
+    "read_only_smoke_test": true
+  }
+}

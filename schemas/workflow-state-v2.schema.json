@@ -152,6 +152,33 @@
     "proof_materializations": {
       "type": "array"
     },
+    "map": {
+      "type": "object"
+    },
+    "map_revision": {
+      "type": "string"
+    },
+    "scope_revision": {
+      "type": "string"
+    },
+    "identity_groups": {
+      "type": "object"
+    },
+    "tasks": {
+      "type": "object"
+    },
+    "leases": {
+      "type": "object"
+    },
+    "handoffs": {
+      "type": "array"
+    },
+    "merge_decisions": {
+      "type": "array"
+    },
+    "operator_tasks": {
+      "type": "object"
+    },
     "slug": {
       "type": "string",
       "minLength": 1

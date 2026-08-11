@@ -63,7 +63,7 @@ def test_brain_api_cancel_waits_for_terminal_status(tmp_path, monkeypatch):
         assert cancelled.json()["run"]["status"] == "cancelled"
 
 
-def test_brain_api_orchestrator_runs_fake_pi_two_round_replan(tmp_path, monkeypatch):
+def test_brain_api_orchestrator_runs_professional_map_workflow(tmp_path, monkeypatch):
     monkeypatch.setenv("OPEN_TGTYLAB_ROOT", str(tmp_path))
     import brain_backend.app.main as main
     from brain_backend.app.domain import CaseRepository
@@ -72,7 +72,7 @@ def test_brain_api_orchestrator_runs_fake_pi_two_round_replan(tmp_path, monkeypa
     main.REPO_ROOT = tmp_path
     main.repository = CaseRepository(tmp_path)
     main.supervisor = RuntimeSupervisor(main.repository)
-    objective = {"text": "prove fake chain", "success_conditions": [{"id": "proof-chain"}]}
+    objective = {"text": "map the declared target", "success_conditions": [{"id": "runtime-proof"}]}
 
     with TestClient(main.app) as client:
         created = client.post("/api/v1/cases", json={"target_url": "https://orchestrator.example", "name": "orchestrator-case", "objective": objective})
@@ -90,13 +90,17 @@ def test_brain_api_orchestrator_runs_fake_pi_two_round_replan(tmp_path, monkeypa
                 break
             time.sleep(0.1)
         assert current["status"] == "succeeded", current
-        assert current["metadata"]["decision"] == "DONE"
-        assert current["metadata"]["rounds"] == 2
-        assert set(current["metadata"]["completed_capabilities"]) == {"web.recon.surface", "web.sqli.validate"}
+        assert current["metadata"]["decision"] == "EXHAUSTED"
+        assert current["metadata"]["rounds"] == 1
+        assert set(current["metadata"]["completed_capabilities"]) == {"web.recon.surface"}
+        assert current["metadata"]["map_revision"].startswith("map-")
+        assert current["metadata"]["scope_revision"].startswith("scope-")
+        assert current["metadata"]["merge_count"] == 1
 
         state = client.get(f"/api/v1/cases/{case_id}").json()["state"]
-        assert state["retrieval"]["cards"][0]["advisory"] is True
-        assert state["last_proof_materialization"]["status"] == "DONE"
+        assert state["retrieval"]["advisory"] is True
+        assert state["map"]["status"] == "frozen"
+        assert state["last_proof_materialization"]["status"] == "EXHAUSTED"
         events = client.get(f"/api/v1/cases/{case_id}/timeline").json()["events"]
-        assert {"blackboard.updated", "retrieval.completed", "proof.materialized"}.issubset({event["type"] for event in events})
+        assert {"map.frozen", "task.created", "merge.applied", "blackboard.updated", "retrieval.completed", "proof.materialized"}.issubset({event["type"] for event in events})
         assert "orchestrator" in {item["id"] for item in client.get("/api/v1/capabilities").json()["capabilities"]}

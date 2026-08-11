@@ -1,0 +1,181 @@
+{
+  "version": "1.1",
+  "runtime": "brain",
+  "engine": "go",
+  "go_binary": "braind/braind.exe",
+  "planner": {
+    "provider": "pi",
+    "model_env": "BRAIN_PLANNER_MODEL",
+    "base_url_env": "BRAIN_PLANNER_BASE_URL",
+    "credential_env": "PI_BRAIN_API_KEY",
+    "prompt": "prompts/brain/pi-main.md"
+  },
+  "executor": {
+    "provider": "grok",
+    "model_env": "BRAIN_EXECUTOR_MODEL",
+    "base_url_env": "BRAIN_EXECUTOR_BASE_URL",
+    "credential_env": "PI_EXEC_API_KEY",
+    "prompt": "prompts/brain/grok-executor.md"
+  },
+  "verifier": {
+    "prompt": "prompts/brain/validator.md"
+  },
+  "knowledge": {
+    "required_before_plan": true,
+    "case_bound": true,
+    "external_reference_only": true,
+    "approved_hosts_env": "BRAIN_KNOWLEDGE_APPROVED_HOSTS"
+  },
+  "executor_boundary": {
+    "backend": "kali_docker_tools",
+    "catalog": "tools/skills/mcp/KaliDockerMCP/kali_tools.json",
+    "arbitrary_commands": false,
+    "high_risk_default": "blocked"
+  },
+  "policy_mode": "guided",
+  "round_budget": 4,
+  "default_budget": {
+    "requests": 100,
+    "seconds": 900,
+    "bytes": 5000000,
+    "tool_calls": 30,
+    "browser_actions": 100,
+    "provider_units": 100
+  },
+  "identity_groups": [
+    {
+      "id": "anonymous",
+      "evidence_namespace": "anonymous"
+    },
+    {
+      "id": "user_a",
+      "evidence_namespace": "user-a",
+      "availability": "operator_bound"
+    },
+    {
+      "id": "user_b",
+      "evidence_namespace": "user-b",
+      "availability": "operator_bound"
+    },
+    {
+      "id": "admin_test",
+      "evidence_namespace": "admin-test",
+      "availability": "operator_bound"
+    }
+  ],
+  "role_groups": [
+    {
+      "id": "scope_guardian",
+      "prompt": "prompts/brain/scope-guardian.md",
+      "capabilities": [
+        "scope.evaluate"
+      ],
+      "task_mode": "automated",
+      "concurrency": 1
+    },
+    {
+      "id": "mapper",
+      "prompt": "prompts/brain/mapper.md",
+      "capabilities": [
+        "recon.asset-map.freeze",
+        "web.recon.surface"
+      ],
+      "task_mode": "automated",
+      "concurrency": 4
+    },
+    {
+      "id": "surface",
+      "prompt": "prompts/brain/surface.md",
+      "capabilities": [
+        "web.recon.surface"
+      ],
+      "task_mode": "automated",
+      "concurrency": 4
+    },
+    {
+      "id": "identity_authz",
+      "prompt": "prompts/brain/identity-authz.md",
+      "capabilities": [
+        "validation.identity.compare"
+      ],
+      "task_mode": "semi_automated",
+      "concurrency": 2
+    },
+    {
+      "id": "stack_cve",
+      "prompt": "prompts/brain/stack-cve.md",
+      "capabilities": [
+        "knowledge.recommend"
+      ],
+      "task_mode": "automated",
+      "concurrency": 2
+    },
+    {
+      "id": "synthesizer",
+      "prompt": "prompts/brain/synthesizer.md",
+      "capabilities": [
+        "validation.evidence.merge"
+      ],
+      "task_mode": "automated",
+      "concurrency": 1
+    },
+    {
+      "id": "validator",
+      "prompt": "prompts/brain/validator.md",
+      "capabilities": [
+        "validation.evidence.merge"
+      ],
+      "task_mode": "automated",
+      "concurrency": 2
+    },
+    {
+      "id": "reporter",
+      "prompt": "prompts/brain/reporter.md",
+      "capabilities": [
+        "report.materialize"
+      ],
+      "task_mode": "manual",
+      "concurrency": 1
+    }
+  ],
+  "adapters": {
+    "kali": {
+      "status": "ready",
+      "catalog_only": true
+    },
+    "hunter": {
+      "status": "external_unavailable",
+      "required_env": "OPEN_TGTYLAB_ROOT"
+    },
+    "arl": {
+      "status": "external_unavailable",
+      "required_env": "BRAIN_ARL_ENDPOINT"
+    },
+    "fofa": {
+      "status": "external_unavailable",
+      "required_env": "BRAIN_FOFA_CREDENTIAL_REF"
+    },
+    "dns": {
+      "status": "external_unavailable"
+    },
+    "http": {
+      "status": "external_unavailable"
+    },
+    "js": {
+      "status": "external_unavailable"
+    },
+    "burp": {
+      "status": "external_unavailable"
+    },
+    "chrome": {
+      "status": "external_unavailable"
+    }
+  },
+  "terminal_conditions": [
+    "proof_satisfied",
+    "no_executable_tasks",
+    "round_budget_exhausted",
+    "cancelled",
+    "hard_blocker"
+  ]
+}
